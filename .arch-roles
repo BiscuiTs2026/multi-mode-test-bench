@@ -1,0 +1,35 @@
+# .arch-roles — 本仓真实分层（两层 + 厂商底座），供 tools/check_layering.py 使用
+#
+# 依赖方向（自下而上）：third_party → platform / src/port (bsp) → src/osal → src/core、src/components → src/app
+# 本仓没有独立的 OSAL 层：src/osal 只有 Cortex-M3 时基与临界区实现，按 osal 角色登记；
+# src/core 是与硬件无关的模型（可在主机编译），按 components 角色登记。
+
+# 扫描范围（检查器 3.2.0 的 ignore 指令）：厂商 HAL/CMSIS 与构建目录不参与扫描。
+# 原先把 third_party 登记成 bsp，升级后改用 ignore：厂商包在最底层、不会反调上层，
+# 扫它只花时间（22.8 s → 亚秒级）。代价：厂商宏不再进宏索引，见 README「静态分层检查」。
+# 只忽略这两类，不扩大范围。
+ignore = third_party/
+ignore = build-*/
+# 板级：引脚表、时钟树、启动文件、HAL 配置
+platform/*           = bsp
+# 端口层：HAL 后端、UART ISR、pm_port_get()
+src/port/*           = bsp
+# Cortex-M3 时基与临界区
+src/osal/*           = osal
+# 硬件无关模型（GPIO/UART/环形缓冲/事件）
+src/core/*           = components
+# 器件驱动：CH1116 OLED，总线访问由回调注入
+src/components/*     = components
+# 公共契约头：类型、常量、函数原型，任何层可包含
+include/pm/*         = common
+# 入口胶水：仅初始化顺序与主循环调度（S10 起）。
+# 命令表与命令适配器在 src/app/app_wiring.c，按 app 角色判定，不计入胶水行数。
+# 胶水行数闸门在 .github/workflows/layering.yml，按实测值只降不升，理由见 PATCHES.md §37。
+src/app/main.c       = glue
+
+# 第 28 项 feature_gate：sonar 在本仓真实停用（CMake 默认 PM_ENABLE_SONAR=OFF，
+# main.c 不调用 pm_sonar_init()，sonar_dev 的脉冲/快照调用都在 #if PM_ENABLE_SONAR 内）。
+# 显式声明停用与入口符号/中断号，供检查器核对“停用了但还在无条件编译路径”。
+feature sonar = off
+feature-symbol sonar = pm_sonar_init
+feature-irq sonar = EXTI15_10_IRQn
