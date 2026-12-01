@@ -72,6 +72,7 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 docs/00-contract.md     接口契约（规范，先读这个）
 docs/01-layering.md     目录、依赖、时序、移植
 docs/PROTOCOL.md        串口命令协议：分帧、响应约定、命令表、判读陷阱
+docs/FINAL-REPORT.md    收尾实现报告：22 项覆盖表、10 条验收、时间台账、两条演示脚本
 include/pm/             公共头，无厂商类型
 src/core/               与硬件无关的模型（可在主机编译）
 src/osal/               Cortex-M3 的时基与临界区
