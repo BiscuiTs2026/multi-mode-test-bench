@@ -75,6 +75,7 @@ docs/00-contract.md     接口契约（规范，先读这个）
 docs/01-layering.md     目录、依赖、时序、移植
 docs/PROTOCOL.md        串口命令协议：分帧、响应约定、命令表、判读陷阱
 docs/FINAL-REPORT.md    收尾实现报告：22 项覆盖表、10 条验收、时间台账、两条演示脚本
+docs/MANUAL-ACCEPTANCE.md 人工验收流程：只用板子 + USB + 串口助手/手机，逐项动作/现象/判据/留证
 include/pm/             公共头，无厂商类型
 src/core/               与硬件无关的模型（可在主机编译）
 src/common/             模型里的纯算法/工具（pm_time、pm_pwm_math、pm_m2_math 等）

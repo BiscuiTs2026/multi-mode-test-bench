@@ -270,4 +270,5 @@ MODE enter=IDLE
 - 协议与回包：`docs/PROTOCOL.md`；
 - 硬件引脚与限制：`HARDWARE.md`；
 - 各阶段证据索引：`evidence/20261201-d/` … `20261201-i/INDEX.md`；
+- 人工验收：`docs/MANUAL-ACCEPTANCE.md`（22 项 + 10 条逐项动作、现象、判据与留证）；
 - 任务与决策：`coordination/tasks/`、`coordination/decisions/`。
