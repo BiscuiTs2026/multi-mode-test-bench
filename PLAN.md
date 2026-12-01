@@ -140,7 +140,7 @@
 
 ### 阶段 J：收尾文档（2026-12-01）
 
-- [x] `docs/FINAL-REPORT.md`：22 项功能覆盖表（归属、零外接验证方法、证据等级）；
+- [x] `docs/FINAL-REPORT.md`：22 项功能覆盖表（归属、零外接验证方法、证据等级）；编号、名称、引脚/参数与 10 条验收已按飞书原文逐字校准（题目 `M64gd6JTjoolUaxZK9ocrAv6ngg` revision 1，参考答案 `FB8hdjLkGonnGXxeD6Xc8mHcnGb` revision 1）；
 - [x] 10 条验收逐条对照（实现、证据路径、缺口）；
 - [x] 时间台账（git 提交 + evidence 目录，按日期/阶段）；
 - [x] 实现报告与两条演示脚本：A 纯本地按键 + OLED，B 串口助手模拟手机蓝牙；

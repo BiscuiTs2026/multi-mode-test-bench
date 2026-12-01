@@ -5,6 +5,8 @@
 远端：`https://github.com/BiscuiTs2026/multi-mode-test-bench`
 本阶段只写文档，不改 `src/`、`tests/`、`CMakeLists.txt`。
 
+> 校准说明（2026-12-01）：第 1、2 节已按飞书原文重新编号与措辞，此前按功能面自排的 22 项顺序作废。题目原文：<https://xcnekngwn329.feishu.cn/docx/M64gd6JTjoolUaxZK9ocrAv6ngg>（revision 1）；参考答案：<https://xcnekngwn329.feishu.cn/docx/FB8hdjLkGonnGXxeD6Xc8mHcnGb>（revision 1）。
+
 ## 0. 口径与证据等级
 
 | 等级 | 定义 |
@@ -13,53 +15,57 @@
 | 目视 | 只有人眼/耳确认，或只有继承自 `v1.0.0` 的旧证据，本树未复验 |
 | 未验证 | 本树没有可复核证据，或需要外部器件/工具才能确认 |
 
-“零外接验证”指只用板卡、USB 线、板载按键/编码器/OLED 和串口终端，不焊接、不接额外仪器。需要舵机、电机、继电器负载、HC-SR04、蓝牙模块才能确认的物理动作，零外接方法只能做到寄存器/状态回读。
+“零外接验证”按原文“二、硬件条件”的口径：只允许 USB 线、ST-LINK、电脑串口助手、若干杜邦线、板上 5V / 3.3V 供电输出；不允许外接任何传感器、显示屏、电机、蓝牙模块等额外器件。接口类模块无实物时，须用板上资源自环或软件模拟来验证链路。需要舵机、电机、继电器负载、HC-SR04、蓝牙模块才能确认的物理动作，零外接方法只能做到寄存器/状态回读或杜邦线自环。
 
 ---
 
-## 1. 22 项功能覆盖表
+## 1. 22 项板载资源覆盖表（按题目原文编号、名称、措辞）
 
-| # | 功能项 | 归属 | 零外接验证方法 | 当前证据等级与依据 |
-| --- | --- | --- | --- | --- |
-| 1 | USART2 调试命令口 | 常驻服务 | USB 接 CH343，发 `HELP`/`PING`/`TEL` | **实测**：`evidence/20261201-f/serial.log`、`20261201-i/serial-m4.log` |
-| 2 | USART3 蓝牙命令口 | 常驻服务 | 用 USART2 同一解析器回归；物理链路需 DX-BT24 | **实测（继承）**：`evidence/bt-verify2.log`，本树未复验物理链路 |
-| 3 | 命令解析、HELP/STAT/PING/I2C | 常驻服务 | 逐条发命令看回包；未知命令回 `ERR unknown=` | **实测**：`20261201-g/serial-help.log`、`20261201-i/serial-m4.log` |
-| 4 | OLED 四行显示与 live | 常驻服务 | 看屏 + `OLED dump` 读显存文本 | **实测（文本）**：`20261201-h/serial-oled-m2-m3.log`、`20261201-i/serial-m4.log`；像素未目视 |
-| 5 | TEL 遥测帧 | 常驻服务 | `TEL`、`SET tel 500`、`GET tel` | **实测**：`20261201-f/serial.log`、`20261201-h/serial-m3.log` |
-| 6 | AHT20 温湿度 | 常驻服务 | 板载 AHT20，发 `AHT`，看 OLED 行 2 | **实测**：`20261201-f/serial.log` |
-| 7 | ADC 双通道（NTC + 电位器，扫描 + DMA） | 常驻服务 | `ADC`、OLED 行 3、`TEL` 的 `ntc/pot` | **实测（静态）**：`20261201-f1/INDEX.md`；电位器转动未验证 |
-| 8 | RTC/BKP 日历与掉电域 | 常驻服务 | `TIME`；按复位键看 `boot` 递增；`SET param` | **实测（走时/跨复位）**：`20261201-i/reg-rtc*.log`；断电/VBAT 保持未验证 |
-| 9 | 本地输入 KEY1/KEY2/编码器按键 | 常驻服务 | 物理按键；无串口时看 OLED 模式与选中项 | **实测（事件复放）**：`20261201-g/serial-control.log`、`20261201-h/serial-m2-local2.log`；物理按压未重测 |
-| 10 | 编码器正交计数 | 常驻服务 | `ENC`，手转编码器看 `count/dir/btn` | **实测（继承）**：`evidence/manual-m8-encoder.log`；本树未复测动态 |
-| 11 | 模式调度与安全态 | 常驻服务 | KEY1 循环 IDLE→M1→M2→M3→M4；退出 M2 看输出归零 | **实测**：`20261201-g/h/i` 串口与寄存器 |
-| 12 | M1 四阈值设置与选择 | M1 | KEY2 选 T/RH/N/P，旋钮改值，OLED 行 3 跟随 | **实测（EVENT）**：`20261201-g/serial-select.log` |
-| 13 | M1 告警联动（继电器/蜂鸣器/RGB/OLED/TEL） | M1 | `SET temp/rh/ntc/pot` 超限，看 OLED、`RELAY`、`PWM`、`RGB`、`TEL` 同步 | **实测（串口/寄存器）**：`20261201-g/serial-alarm.log`；LED 颜色/触点/声音未目视 |
-| 14 | M2 舵机角度 | M2 | `M2 SERVO 45` + `PWM dbg`/TIM4 CCR；机械角度需舵机 | **实测（寄存器）**：`20261201-h/reg-tim4.log`；机械角度未验证 |
-| 15 | M2 电机双路调速 | M2 | `M2 MOTOR FWD 30` + `MOTOR stat`/TIM2 CCR；实际转动需电机 | **实测（寄存器）**：`20261201-h/reg-tim2.log`；实际转动未验证 |
-| 16 | M2 RGB 调色 | M2 | `M2 RGB 100 0 0` + `RGB stat`/TIM3 CCR；颜色需目视 | **实测（寄存器）**：`20261201-f1/INDEX.md`、`20261201-h/reg-tim3.log`；颜色/亮度未目视 |
-| 17 | M2 继电器通断 | M2 | `M2 RELAY ON` + `RELAY stat`/GPIOB ODR；触点需负载 | **实测（锁存）**：`20261201-h/reg-gpiob-on.log`；触点/吸合声未验证 |
-| 18 | M2 蜂鸣器短响安全 | M2 | `M2 BUZ 100`，立即 `M2` 看 `buz=1`，下一轮 `buz=0` | **实测（状态/ODR）**：`20261201-h/serial-m2.log`；声音未采集 |
-| 19 | M3 超声测距 | M3 | `M3 stat dist=`/`TEL`；手或纸板在传感器前移动 | **实测（读数）**：`20261201-h/serial-m3.log`；未用尺子校准 |
-| 20 | M3 循迹电平 | M3 | 手指/卡片遮 PB14，看 `TRK` 0/1 变化 | **实测（静态）**：`20261201-f1/INDEX.md`；遮挡动态本轮未复测 |
-| 21 | M3 聚合显示与遥测（dist/trk/enc） | M3 | `M3`、`TEL`、`OLED dump` 三处对照 | **实测**：`20261201-h/serial-m3.log`、`serial-oled-m2-m3.log` |
-| 22 | M4 万年历显示与校时 | M4 | `MODE 4`、`TIME`、`OLED dump`；KEY2 选时/分，旋钮改值 | **实测**：`20261201-i/serial-m4.log`、`reg-rtc.log`；物理旋钮未转 |
+来源：飞书文档《综合项目题目：STM32F103 学习板「多模式综合实验台」》，文档 token `M64gd6JTjoolUaxZK9ocrAv6ngg`，`revision_id=1`，2026-12-01 读取；编号、功能名、引脚/参数逐字取自原文“二、硬件条件”的 22 项表。归属与证据列是本树实现口径，不是原文内容。
+
+| 编号 | 功能（原文） | 关键引脚 / 参数（原文） | 归属（模式 / 常驻服务） | 零外接验证方法 | 当前证据等级与依据 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 电源指示灯 | 上电常亮 | 常驻（硬件） | 上电看灯亮，无固件参与 | **目视（未记录）**；本树未拍照/登记 |
+| 2 | USB 串口 | USART2，TX=PA2，RX=PA3 | 常驻 USART2 | USB 接 CH343，发 `HELP`/`PING`/`TEL` | **实测**：`20261201-f/serial.log`、`20261201-i/serial-m4.log` |
+| 3 | ST-LINK 接口 | SWDIO=PA13，SWCLK=PA14 | 系统辅助（烧录 / 调试） | CLI 2.24 `-v` 烧录、寄存器读回 | **实测**：`20261201-f1`、`h`、`i/flash-verify.log` |
+| 4 | 舵机接口 | 5V，PWM=PB8 | M2 | `M2 SERVO 45` 读 TIM4 `CCR3`；无舵机时看寄存器/角度显示 | **实测（寄存器）**：`20261201-h/reg-tim4.log`；机械角度未验证 |
+| 5 | 循迹模块接口 | 高低电平，PB14 | M3 | 手指/卡片遮 PB14，看 `TRK` 0/1 | **实测（静态）**：`20261201-f1/INDEX.md`；遮挡动态未复测 |
+| 6 | 超声测距接口 | TRIG=PA11，ECHO=PA10 | M3 | 手/纸板改变距离，看 `M3 stat`/`TEL`；可杜邦线自环 | **实测（读数）**：`20261201-h/serial-m3.log`；未用尺子校准 |
+| 7 | 蓝牙模块接口 | USART3，TX=PB10，RX=PB11 | 常驻 USART3 | 串口助手 9600 发同一命令；无模块时 USART2 镜像/替身 | **实测（继承）**：`evidence/bt-verify2.log`；本树物理链路未复验 |
+| 8 | 电机驱动接口 | DRV8833，PWM1=PA0，PWM2=PA1 | M2 | `M2 MOTOR FWD 30` 读 TIM2 `CCR1/CCR2` | **实测（寄存器）**：`20261201-h/reg-tim2.log`；实际转动未验证 |
+| 9 | OLED 显示屏 | I2C，8 位地址 0x7A，SCL=PB6，SDA=PB7 | 常驻 OLED | 看屏 + `OLED dump` 读显存文本 | **实测（文本）**：`20261201-h/serial-oled-m2-m3.log`、`20261201-i/serial-m4.log`；像素未目视 |
+| 10 | 轻触按键 | KEY1=PB12，KEY2=PB13 | 常驻输入 | 按 KEY1 循环模式、KEY2 选择 | **实测（EVENT 复放）**：`20261201-g/serial-control.log`、`20261201-h/serial-m2-local2.log`；物理按压未重测 |
+| 11 | 旋转编码器 | A=PA8，B=PA9，按键=PB15 | 常驻输入（M1/M2/M4 调参） | 转轮看 `ENC` 与 OLED 参数，按键切模式 | **实测（继承 + EVENT）**：`evidence/manual-m8-encoder.log`；本树物理动态未复测 |
+| 12 | BOOT 选择 | BOOT0 接 L 正常启动，接 H 下载模式 | 系统辅助（启动 / 下载） | BOOT0=L 正常启动；H 用于串口下载 | **实测（正常启动）**：banner/串口日志；H 下载未单独记录 |
+| 13 | 单片机复位 | 硬件复位按键 | 系统辅助（复位） | 按复位看 banner 与 `boot` 递增 | **实测**：`20261201-f/serial.log`、`20261201-i/serial-m4.log` |
+| 14 | 供电输出口 | 5V / 3.3V | 系统辅助（零外接供电） | 给自环/模块供电；本树未单独测量 | **未验证**：未测量电压/负载 |
+| 15 | 彩色 LED | 蓝=PA6，绿=PA7，红=PB0 | 常驻/M1/M2 | `RGB stat` + TIM3 `CCR1/2/3`；M1 报警、M2 调色 | **实测（寄存器）**：`20261201-f1/INDEX.md`、`20261201-h/reg-tim3.log`；颜色/亮度未目视 |
+| 16 | I2C 接口 | 可外接 I2C 模块，SCL=PB6，SDA=PB7 | 常驻 I2C1（OLED + AHT20 共用） | `I2C` 扫描 0x70/0x7A；外扩模块需实物 | **部分实测**：`I2C found=0x70,0x7A`；外扩设备未接 |
+| 17 | 自定义 I/O | 未使用的排针 | **未归属（当前固件未分配）** | 无 | **未验证（缺口）**：没有使用、没有现象 |
+| 18 | NTC 传感器 | β3950，R10K@25℃，ADC=PA4 | 常驻 ADC（M1 的 NTC 通道） | `ADC`/`TEL` 看 `ntc`；手握升温 | **实测（静态）**：`20261201-f1/INDEX.md`；升温动态未复测 |
+| 19 | 电位器 | ADC=PA5 | 常驻 ADC（M1 的 POT 通道） | `ADC`/`TEL` 看 `pot`；旋转需螺丝刀 | **实测（静态）**：`20261201-f1/INDEX.md`；旋转未验证 |
+| 20 | 无源蜂鸣器 | PWM=PB9，建议占空比保持 20% | M1 报警 / M2 短响 | `M2 BUZ 100` 看 `buz=1→0`；`PWM stat` 看 200Hz/20% | **实测（状态/ODR）**：`20261201-h/serial-m2.log`；声音未采集 |
+| 21 | 温湿度传感器 | I2C，8 位地址 0x70，SCL=PB6，SDA=PB7 | 常驻 AHT20 | `AHT` + OLED 行 2 | **实测**：`20261201-f/serial.log` |
+| 22 | 继电器输出 | 控制脚=PB5，常闭 / COM / 常开 | M1 报警 / M2 | `RELAY stat`/`M2 RELAY` 读 `pb5` 与 GPIOB ODR | **实测（锁存）**：`20261201-h/reg-gpiob-on.log`；触点/吸合声未验证 |
 
 ---
 
-## 2. 10 条验收逐条对照
+## 2. 10 条验收逐条对照（按原文逐字）
 
-| # | 验收条目 | 对应实现 | 证据路径 | 还差什么 |
+来源同上，逐字取自原文“六、验收标准（可观测现象）”。最后一列是本树对照结论，不是原文。
+
+| # | 验收原文（逐字） | 对应实现 | 证据路径 | 还差什么 / 本树结论 |
 | --- | --- | --- | --- | --- |
-| 1 | 四层依赖与静态分层检查 | `src/app`、`src/components`、`src/osal`、`src/port`、`platform`；检查器 3.4.1 | 各阶段 `layering.log` | 0 ERROR / 4 WARN；4 条是既有 UART/EXTI ISR 钩子，“回调只在主循环执行”未改 |
-| 2 | OFF/ON 双构建与体积 | `CMakeLists.txt`、`cmake/arm-gcc-toolchain.cmake` | `evidence/20261201-i/build-off.log`、`build-on.log` | OFF 50916/7184 B，ON 51868/7208 B；均低于 64 KB/20 KB |
-| 3 | 主机单测全过 | `tests/host`、`src/core`、`src/common` | `evidence/20261201-i/host-tests.log` | 295 checks / 0 failure；新增闰年与星期断言 |
-| 4 | 模式切换与统一输入入口 | `mode_dev.c`：`MODE_EVT_KEY/ENC/ENC_BTN/CMD` | `20261201-g/h/i` 串口 | KEY1/MODE 循环 0..4；物理按键/旋钮未人工复测 |
-| 5 | M1 环境监控与四阈值告警 | `env_mon_dev.c` | `evidence/20261201-g/INDEX.md` | 四路 `alm=1/2/4/8`、继电器/蜂鸣器/RGB/TEL 同步；LED 与触点未目视 |
-| 6 | M2 执行器与蜂鸣器短响 | `m2_dev.c`、`pwm_dev/motor_dev/rgb_dev` | `evidence/20261201-h/INDEX.md` | 寄存器与安全态通过；电机/舵机/LED/继电器/蜂鸣器物理表现未验证 |
-| 7 | M3 感知进显示与遥测 | `m3_dev.c`、`sonar_dev/track_dev/encoder_dev` | `evidence/20261201-h/INDEX.md` | `dist/trk/enc` 通过；编码器未转、循迹未遮挡、距离未尺校 |
-| 8 | M4 万年历与校时 | `m4_dev.c`、`cal_dev_set_epoch()` | `evidence/20261201-i/INDEX.md` | 日期/时间/星期/RTC 状态通过；物理旋钮与跨日翻转未验证 |
-| 9 | OLED 常驻信息与命令协议 | `oled_ui_page.c`、`docs/PROTOCOL.md` | `20261201-h/serial-oled-m2-m3.log`、`20261201-i/serial-m4.log` | 行 1 模式与上电时间保留；像素未拍照目视 |
-| 10 | 上板烧录、寄存器证据与安全态 | Programmer CLI 2.24.0 `-v`；M2 `safe_outputs()` | `20261201-f1`、`h`、`i/flash-verify.log` | F1/H/I 均 `Download verified successfully`；阶段 E 因当时没找到 CLI，用了 OpenOCD verify |
+| 1 | 上电后 OLED 立即显示模式、上电时间、温湿度，且全程不黑屏 | `mode_dev` + `oled_ui` + `aht20_dev` | `20261201-f/serial.log`、`20261201-i/serial-m4.log` | 模式/上电时间立即显示；AHT20 约 2 s 才出数，此前显 `--.-`，严格“立即显示温湿度”**未满足**；长时不黑屏未长时间目视 |
+| 2 | 旋转编码器 / 按键切换模式，OLED 第 1 行与第 4 行同步变化，RGB 颜色对应改变 | `mode_dev` 的 KEY/ENC 入口；`rgb_dev` | `20261201-g/h/i` 串口与 OLED dump | 行 1/行 4 同步通过；RGB 只在 M1 报警与 M2 用户调色时动作，模式本身不统一变色；物理旋钮未复测 → **部分** |
+| 3 | 通过蓝牙（或其镜像通道）下发切模式指令，效果与本地操作一致 | USART3/USART2 共用解析器与 `mode_dev` | `20261201-g/h/i` 的 `MODE`/`EVENT` 对照；`evidence/bt-verify2.log` | USART2 镜像通道通过；USART3 物理链路为继承证据，本树未复验 → **部分** |
+| 4 | 下发设参数指令后，OLED 立即显示新值，且下一帧上报数据包含新值 | `SET`/`GET`；`TEL` 含 `thr_t/thr_rh/thr_ntc/thr_pot` | `20261201-g/serial-select.log`、`serial-alarm.log` | 下一帧 `TEL` 含新阈值；OLED 为 200 ms 周期刷新，不是严格“立即” → **基本通过** |
+| 5 | 拔插 / 半帧 / 连续多发指令后，链路仍能正常解析 | `pm_linebuf` 分帧、`pm_cmd` 解析 | `20261201-e/host-tests.log`、`20261201-f/serial.log` | 半帧/粘包/溢出断包有主机单测；USB 拔插、蓝牙断连本树未实测 → **部分** |
+| 6 | 用手握 NTC 或旋转电位器，OLED 数值与上行数据同步变化 | `adc_dev` + `TEL` + OLED 行 3 | `20261201-f1/INDEX.md`、`20261201-f/serial.log` | 静态 ADC 与 DMA 缓冲一致；本树未手握/旋转复测，电位器缺螺丝刀 → **部分** |
+| 7 | 触发超阈值时，继电器、蜂鸣器、RGB、OLED 报警行与蓝牙上报同时动作 | `env_mon_dev` 四阈值联动 | `20261201-g/serial-alarm.log`、`serial-short-alarm.log` | 串口/寄存器四路同步通过；蓝牙侧未接，LED/蜂鸣器/触点物理表现未目视 → **部分** |
+| 8 | 每个模式下至少有一个独占执行器或独占显示内容可被观察 | M1 继电器/报警、M2 舵机/电机/RGB/蜂鸣器、M3 超声/循迹/编码器、M4 日历 | `20261201-g/h/i/INDEX.md` | M1–M4 均有独占项；**IDLE 没有独占执行器或独占显示**（只有常驻信息）→ 若 IDLE 计入“每个模式”则**不满足** |
+| 9 | 从任一模式切回，OLED 常驻信息不丢失、I2C 不卡死、PWM 频率正确 | `mode_dev` 模式表 + M2 `safe_outputs()` | `20261201-h/serial-safe-check.log`、`reg-*-safe.log` | M2 退出后 TIM2/3 CCR=0、TIM4 90°、PB5/PB9=0；未做全模式两两切换 100 次与长时间 I2C 压测；**M3/M4 期间行 2/3 被模式内容占用，温湿度/ADC 不在屏上**，按原文 4.1 的“常驻信息”严格口径存在缺口 → **部分** |
+| 10 | 22 项资源在报告映射表中逐条有归属、有验证方法 | 本报告第 1 节 | `docs/FINAL-REPORT.md` | 表已逐条；但 **#17 自定义 I/O 未归属**、#14 供电输出未测量、#16 外扩设备未接、#1/#3/#12/#13 仅系统辅助 → **未完全满足** |
 
 ---
 
@@ -78,7 +84,7 @@
 | 2026-12-01 | G | `2f5fcc5` | M1 四阈值告警联动；OFF 45516/6912 B、ON 46372/6936 B；276 checks | `evidence/20261201-g/` |
 | 2026-12-01 | H | `2b8e165` | M2 执行器、M3 感知；OFF 49900/7184 B、ON 50852/7208 B；286 checks | `evidence/20261201-h/` |
 | 2026-12-01 | I | `ee03270` | M4 万年历；OFF 50916/7184 B、ON 51868/7208 B；295 checks | `evidence/20261201-i/` |
-| 2026-12-01 | J | 本报告提交 | 22 项覆盖表、10 条验收、时间台账、实现报告、两条演示脚本 | `docs/FINAL-REPORT.md`、`coordination/tasks/20261201-j.md` |
+| 2026-12-01 | J | 本报告提交 | 按飞书原文校准 22 项覆盖表与 10 条验收，时间台账、实现报告、两条演示脚本 | `docs/FINAL-REPORT.md`、`coordination/tasks/20261201-j.md` |
 
 模型仓同步：
 
@@ -134,14 +140,17 @@
 6. **M4 跨日/跨月/跨年未现场观察**：闰年与星期只由主机单测覆盖。
 7. **蜂鸣器纪律**：默认静音；`M2 BUZ` 单次 ≤500 ms；M1 告警连续音只允许在有人看管的短窗口内测试，测后立即 `MODE 0` 或恢复阈值。
 8. **早期烧录工具差异**：阶段 E 使用 OpenOCD `verify`（当时未找到 Programmer CLI），F1/H/I 使用 CLI 2.24.0 `-v`。
+9. **22 项中的未闭环项**：#17 自定义 I/O 当前固件未分配、无现象；#14 供电输出未测量；#16 I2C 外扩设备未接；#1 电源灯、#3 ST-LINK、#12 BOOT、#13 复位只在系统辅助层面使用。按验收第 10 条，报告表已逐条，但这几项未达到“有归属、有验证方法”的完整要求。
+10. **验收第 2、8 条的严格口径**：RGB 只在 M1 报警与 M2 调色时动作，模式本身不统一变色；IDLE 没有独占执行器或独占显示内容。若按原文“每个模式”把 IDLE 计入，第 8 条不满足。
+11. **OLED 常驻信息完整性**：M1/M2 保留 RH/T/NTC/POT；M3 行 2/3 显示距离与 TRK/ENC，M4 行 2/3 显示日期与时间，温湿度与 ADC 不在屏上。按原文 4.1“OLED 至少同时显示当前模式、上电时间、温湿度、至少一项 ADC、一行状态”的严格口径，M3/M4 存在缺口。
 
 ---
 
 ## 5. 演示脚本
 
-### 脚本 A：纯本地按键 + OLED（不接串口）
+### 脚本 A：纯本地按键 + OLED（对应交付物“路径 A”）
 
-目标：只用手按和旋钮，走完 IDLE→M1→M2→M3→M4，并确认 M2 安全退出。
+目标：只用手按和旋钮，走完 IDLE→M1→M2→M3→M4，并确认 M2 安全退出。原文路径 A 允许同时开串口助手看日志；本脚本刻意不依赖串口，是更严的本地版本。
 
 准备：只插 USB 供电/看屏；舵机、电机、继电器负载可接可不接（不接时看 OLED 与状态即可）。
 
@@ -189,7 +198,7 @@
 
 安全提醒：M2 电机/继电器演示后必须回 IDLE；蜂鸣器只允许短响；M1 告警连续音不要无人看管。
 
-### 脚本 B：串口助手模拟手机蓝牙下发
+### 脚本 B：串口助手模拟手机蓝牙下发（对应交付物“路径 B”）
 
 目标：用串口助手按手机 BLE 的方式发 ASCII 命令，走完 M1→M2→M3→M4。
 
