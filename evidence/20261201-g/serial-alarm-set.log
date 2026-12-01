@@ -1,0 +1,7 @@
+﻿### CMD SET temp 100
+DIST live cm=76.0 us=4408
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+SET ok temp=100
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

@@ -1,0 +1,33 @@
+MODE
+MODE 1
+GET
+AHT
+ADC
+OLED dump
+SET temp 100
+TEL
+GET
+RELAY stat
+PWM stat
+RGB stat
+OLED dump
+SET temp 300
+TEL
+RELAY stat
+PWM stat
+RGB stat
+OLED dump
+SET rh 500
+TEL
+SET rh 700
+SET ntc 1000
+TEL
+SET ntc 3500
+SET pot 1000
+TEL
+SET pot 4000
+TEL
+RELAY stat
+RGB stat
+PWM stat
+OLED dump

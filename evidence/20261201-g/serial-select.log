@@ -1,0 +1,47 @@
+﻿### CMD MODE 1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.6 us=5719
+MODE exit=IDLE
+MODE enter=M1
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD SET temp 300
+SET ok temp=300
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=92 up=90101 mode=1 name=M1 now=820546091 rh10=502 t10=227 ntc=2277 pot=2451 ev=12 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 1 257
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=59.9 us=3475
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD GET sel
+GET sel=1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 3 1
+EVENT ok
+TEL seq=93 up=91101 mode=1 name=M1 now=820546092 rh10=502 t10=227 ntc=2277 pot=2451 ev=15 alm=0 out=0 rgb=0 sel=RH thr_t=300 thr_rh=701 thr_ntc=3500 thr_pot=4000
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.2 us=5695
+### CMD GET rh
+GET rh=701
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD SET rh 700
+SET ok rh=700
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=94 up=92101 mode=1 name=M1 now=820546093 rh10=502 t10=226 ntc=2279 pot=2451 ev=17 alm=0 out=0 rgb=0 sel=RH thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD MODE 0
+MODE exit=M1
+MODE enter=IDLE
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.7 us=5722
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

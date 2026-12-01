@@ -1,0 +1,7 @@
+MODE 1
+SET temp 100
+MODE 0
+TEL
+RELAY stat
+PWM stat
+RGB stat

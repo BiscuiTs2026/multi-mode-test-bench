@@ -3,9 +3,12 @@
  */
 #include "encoder_dev.h"
 
+#include "mode_dev.h"
 #include "pm_encoder.h"
 
 #define ENC_REPLY_MAX 72u
+#define ENC_DEBOUNCE_MS 20u
+#define ENC_COUNTS_PER_DETENT 4
 
 static char    s_reply[ENC_REPLY_MAX];
 static uint8_t s_ready;
@@ -17,6 +20,11 @@ static int32_t s_last_dir;
 
 #if PM_ENABLE_ENCODER
 static pm_encoder_t s_encoder;
+static int32_t  s_svc_count;
+static int32_t  s_acc;
+static uint8_t  s_btn_raw;
+static uint8_t  s_btn_stable;
+static uint32_t s_btn_since;
 #endif
 
 static char *put_s(char *p, const char *s)
@@ -140,10 +148,58 @@ void encoder_dev_init(void)
     s_ready      = (pm_encoder_init(&s_encoder, &cfg) == PM_OK) ? 1u : 0u;
     s_last_count = 0;
     s_last_dir   = 0;
+    s_svc_count  = 0;
+    s_acc        = 0;
+    s_btn_raw    = 0u;
+    s_btn_stable = 0u;
+    s_btn_since  = 0u;
 #else
     /* Module not built (decision 0018 §6): no init, no EXTI9_5 ISR. Staying
      * "not ready" reuses the existing ENC err=init reply. */
     s_ready = 0u;
+#endif
+}
+
+void encoder_dev_service(uint32_t now)
+{
+#if PM_ENABLE_ENCODER
+    int32_t count;
+    int32_t delta;
+    int32_t steps;
+    bool    down = false;
+
+    if (s_ready == 0u) {
+        return;
+    }
+
+    count = pm_encoder_count(&s_encoder);
+    delta = count - s_svc_count;
+    if (delta != 0) {
+        s_svc_count = count;
+        s_acc += delta;
+        steps = s_acc / ENC_COUNTS_PER_DETENT;
+        s_acc -= steps * ENC_COUNTS_PER_DETENT;
+        if (steps != 0) {
+            (void)mode_dev_post(MODE_EVT_ENC, (uint32_t)(int32_t)steps);
+        }
+    }
+
+    if (pm_encoder_button(&s_encoder, &down) == PM_OK) {
+        uint8_t pressed = (down != false) ? 1u : 0u;
+
+        if (pressed != s_btn_raw) {
+            s_btn_raw   = pressed;
+            s_btn_since = now;
+        } else if ((pressed != s_btn_stable) &&
+                   ((uint32_t)(now - s_btn_since) >= ENC_DEBOUNCE_MS)) {
+            s_btn_stable = pressed;
+            if (pressed != 0u) {
+                (void)mode_dev_post(MODE_EVT_ENC_BTN, 1u);
+            }
+        }
+    }
+#else
+    (void)now;
 #endif
 }
 

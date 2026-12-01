@@ -80,6 +80,18 @@ void rgb_dev_init(void)
     s_ready = ok;
 }
 
+int rgb_dev_set(uint8_t r, uint8_t g, uint8_t b)
+{
+    if ((r > 100u) || (g > 100u) || (b > 100u)) {
+        return -1;
+    }
+    s_pct[0] = r;
+    s_pct[1] = g;
+    s_pct[2] = b;
+    apply();
+    return (s_ready != 0u) ? 0 : -1;
+}
+
 const char *rgb_dev_cmd(const char *line)
 {
     const char *p;

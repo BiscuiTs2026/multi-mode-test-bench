@@ -12,6 +12,7 @@
 
 #include "aht20_dev.h"
 #include "adc_dev.h"
+#include "env_mon_dev.h"
 #include "pm_cmd.h"
 #include "pm_cmd_out.h"
 #include "pm_osal.h"
@@ -24,7 +25,7 @@
 #define MODE_TEL_MS_MIN  100u
 #define MODE_TEL_MS_MAX  10000u
 #define MODE_PARAM_DEF   0u
-#define MODE_REPLY_MAX   192u
+#define MODE_REPLY_MAX   256u
 
 struct mode_dev {
     uint8_t  index;
@@ -129,36 +130,38 @@ static void on_idle_exit(mode_dev_t *m, uint32_t now)
     log_mode("exit", "IDLE");
 }
 
-static void on_run_enter(mode_dev_t *m, uint32_t now)
+static void on_m1_enter(mode_dev_t *m, uint32_t now)
 {
     PM_UNUSED(m);
     PM_UNUSED(now);
-    log_mode("enter", "RUN");
+    env_mon_enter();
+    log_mode("enter", "M1");
 }
 
-static void on_run_event(mode_dev_t *m, const mode_evt_t *e, uint32_t now)
+static void on_m1_event(mode_dev_t *m, const mode_evt_t *e, uint32_t now)
 {
     PM_UNUSED(m);
     PM_UNUSED(e);
     PM_UNUSED(now);
 }
 
-static void on_run_tick(mode_dev_t *m, uint32_t now)
+static void on_m1_tick(mode_dev_t *m, uint32_t now)
 {
     PM_UNUSED(m);
-    PM_UNUSED(now);
+    env_mon_tick(now);
 }
 
-static void on_run_exit(mode_dev_t *m, uint32_t now)
+static void on_m1_exit(mode_dev_t *m, uint32_t now)
 {
     PM_UNUSED(m);
     PM_UNUSED(now);
-    log_mode("exit", "RUN");
+    env_mon_exit();
+    log_mode("exit", "M1");
 }
 
 static const mode_ops_t s_modes[MODE_COUNT] = {
     { "IDLE", on_idle_enter, on_idle_event, on_idle_tick, on_idle_exit },
-    { "RUN",  on_run_enter,  on_run_event,  on_run_tick,  on_run_exit  },
+    { "M1",   on_m1_enter,   on_m1_event,   on_m1_tick,   on_m1_exit   },
 };
 
 static void mode_enter(uint8_t index, uint32_t now_ms)
@@ -176,11 +179,61 @@ static void mode_exit(uint8_t index, uint32_t now_ms)
     }
 }
 
+static void mode_switch(uint8_t index, uint32_t now_ms)
+{
+    if (index == s_dev.index) {
+        return;
+    }
+    mode_exit(s_dev.index, now_ms);
+    mode_enter(index, now_ms);
+}
+
+static void mode_next(uint32_t now_ms)
+{
+    mode_switch((uint8_t)((s_dev.index + 1u) % s_dev.count), now_ms);
+}
+
+/* Keys and the encoder are mode-agnostic: they enter through the same queue as
+ * MODE/SET/EVENT, but are consumed here so no business mode has to repeat the
+ * navigation rules. */
+static int handle_control(const mode_evt_t *e, uint32_t now_ms)
+{
+    if (e->id == MODE_EVT_KEY) {
+        uint8_t id = (uint8_t)(e->arg & 0xFFu);
+        uint8_t pressed = ((e->arg & 0x100u) != 0u) ? 1u : 0u;
+
+        if (pressed == 0u) {
+            return 1;
+        }
+        if (id == 0u) {
+            mode_next(now_ms);
+        } else if (id == 1u) {
+            env_mon_select_next();
+        }
+        return 1;
+    }
+    if (e->id == MODE_EVT_ENC_BTN) {
+        if ((e->arg & 1u) != 0u) {
+            mode_next(now_ms);
+        }
+        return 1;
+    }
+    if (e->id == MODE_EVT_ENC) {
+        env_mon_adjust((int32_t)e->arg);
+        return 1;
+    }
+    return 0;
+}
+
 static void dispatch(const mode_evt_t *e, uint32_t now_ms)
 {
-    const mode_ops_t *op = &s_modes[s_dev.index];
+    const mode_ops_t *op;
 
     s_dev.events++;
+    if (handle_control(e, now_ms) != 0) {
+        return;
+    }
+    op = &s_modes[s_dev.index];
     if (op->on_event != NULL) {
         op->on_event(&s_dev, e, now_ms);
     }
@@ -249,6 +302,22 @@ static void tel_emit(uint32_t now_ms)
     p = (adc != 0) ? put_i32(p, (int32_t)pot) : put_i32(p, -1);
     p = put_s(p, " ev=");
     p = pm_cmd_sput_u32(p, s_dev.events);
+    p = put_s(p, " alm=");
+    p = pm_cmd_sput_u32(p, env_mon_alarm_mask());
+    p = put_s(p, " out=");
+    p = pm_cmd_sput_u32(p, (uint32_t)env_mon_output_on());
+    p = put_s(p, " rgb=");
+    p = pm_cmd_sput_u32(p, (uint32_t)env_mon_rgb_on());
+    p = put_s(p, " sel=");
+    p = put_s(p, env_mon_selected_name());
+    p = put_s(p, " thr_t=");
+    p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_TEMP));
+    p = put_s(p, " thr_rh=");
+    p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_RH));
+    p = put_s(p, " thr_ntc=");
+    p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_NTC));
+    p = put_s(p, " thr_pot=");
+    p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_POT));
     p = put_s(p, "\r\n");
     *p = '\0';
 
@@ -271,6 +340,7 @@ void mode_dev_init(uint32_t (*epoch_fn)(void))
     s_dev.param = MODE_PARAM_DEF;
     s_dev.epoch_fn = epoch_fn;
 
+    env_mon_init();
     mode_enter(0u, now_ms);
 }
 
@@ -344,15 +414,13 @@ const char *mode_dev_cmd(const char *line)
             return "MODE err=range\r\n";
         }
         (void)mode_dev_post(MODE_EVT_CMD, MODE_CMD_ARG(MODE_CMD_MODE, v));
-        if ((uint8_t)v != s_dev.index) {
-            mode_exit(s_dev.index, pm_osal_now_ms());
-            mode_enter((uint8_t)v, pm_osal_now_ms());
-        }
+        mode_switch((uint8_t)v, pm_osal_now_ms());
         return "MODE ok\r\n";
     }
     if (pm_cmd_ci_starts(line, "SET ", &rest)) {
         char     name[8];
         uint32_t val = 0u;
+        int      rc;
 
         if (!parse_name_value(rest, name, sizeof(name), &val)) {
             return "SET err=usage\r\n";
@@ -364,15 +432,26 @@ const char *mode_dev_cmd(const char *line)
             s_dev.tel_ms = val;
             s_dev.next_tel_ms = pm_osal_now_ms();
         } else if (pm_cmd_ci_equal(name, "thr")) {
+            if (env_mon_set_selected(val) != 0) {
+                return "SET err=range\r\n";
+            }
             s_dev.param = val;
+        } else if ((pm_cmd_ci_equal(name, "temp") != 0) ||
+                   (pm_cmd_ci_equal(name, "rh") != 0) ||
+                   (pm_cmd_ci_equal(name, "ntc") != 0) ||
+                   (pm_cmd_ci_equal(name, "pot") != 0)) {
+            rc = env_mon_set_threshold(name, val);
+            if (rc == -2) {
+                return "SET err=name\r\n";
+            }
+            if (rc != 0) {
+                return "SET err=range\r\n";
+            }
         } else if (pm_cmd_ci_equal(name, "mode")) {
             if (val >= MODE_COUNT) {
                 return "SET err=range mode=0..1\r\n";
             }
-            if ((uint8_t)val != s_dev.index) {
-                mode_exit(s_dev.index, pm_osal_now_ms());
-                mode_enter((uint8_t)val, pm_osal_now_ms());
-            }
+            mode_switch((uint8_t)val, pm_osal_now_ms());
         } else {
             return "SET err=name\r\n";
         }
@@ -390,8 +469,6 @@ const char *mode_dev_cmd(const char *line)
         p = s_reply;
         p = put_s(p, "GET tel=");
         p = pm_cmd_sput_u32(p, s_dev.tel_ms);
-        p = put_s(p, " thr=");
-        p = pm_cmd_sput_u32(p, s_dev.param);
         p = put_s(p, " mode=");
         p = pm_cmd_sput_u32(p, s_dev.index);
         p = put_s(p, " name=");
@@ -400,6 +477,22 @@ const char *mode_dev_cmd(const char *line)
         p = pm_cmd_sput_u32(p, pm_osal_now_ms());
         p = put_s(p, " ev=");
         p = pm_cmd_sput_u32(p, s_dev.events);
+        p = put_s(p, " sel=");
+        p = put_s(p, env_mon_selected_name());
+        p = put_s(p, " thr=");
+        p = pm_cmd_sput_u32(p, env_mon_threshold(env_mon_selected()));
+        p = put_s(p, " temp=");
+        p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_TEMP));
+        p = put_s(p, " rh=");
+        p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_RH));
+        p = put_s(p, " ntc=");
+        p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_NTC));
+        p = put_s(p, " pot=");
+        p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_POT));
+        p = put_s(p, " alm=");
+        p = pm_cmd_sput_u32(p, env_mon_alarm_mask());
+        p = put_s(p, " out=");
+        p = pm_cmd_sput_u32(p, (uint32_t)env_mon_output_on());
         p = put_s(p, "\r\n");
         *p = '\0';
         (void)mode_dev_post(MODE_EVT_CMD, MODE_CMD_ARG(MODE_CMD_GET, 0u));
@@ -411,10 +504,22 @@ const char *mode_dev_cmd(const char *line)
         }
         if (pm_cmd_ci_equal(rest, "tel")) {
             v = s_dev.tel_ms;
-        } else if (pm_cmd_ci_equal(rest, "thr")) {
-            v = s_dev.param;
+        } else if ((pm_cmd_ci_equal(rest, "thr")) ||
+                   (pm_cmd_ci_equal(rest, "temp")) ||
+                   (pm_cmd_ci_equal(rest, "rh")) ||
+                   (pm_cmd_ci_equal(rest, "ntc")) ||
+                   (pm_cmd_ci_equal(rest, "pot"))) {
+            if (env_mon_get_threshold(rest, &v) != 0) {
+                v = env_mon_threshold(env_mon_selected());
+            }
         } else if (pm_cmd_ci_equal(rest, "mode")) {
             v = s_dev.index;
+        } else if (pm_cmd_ci_equal(rest, "sel")) {
+            v = env_mon_selected();
+        } else if (pm_cmd_ci_equal(rest, "alm")) {
+            v = env_mon_alarm_mask();
+        } else if (pm_cmd_ci_equal(rest, "out")) {
+            v = (uint32_t)env_mon_output_on();
         } else if (pm_cmd_ci_equal(rest, "up")) {
             v = pm_osal_now_ms();
         } else {

@@ -21,12 +21,12 @@
 | 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 WARN（`evidence/20261201-e/layering.log`） |
 | 模型仓升级 | 已实测（模型仓本地） | `v0.9.0` / `9b9856b`（+ RSF 修正）；主机 772 checks、0 ERROR / 20 WARN、FLASH 29156 B（`evidence/20261201-d/model-*.log`） |
 | RTC/BKP 闭环 | 已实测（主机） | `pm_rtc`/`pm_bkp`/`pm_time` 回灌；`TIME`/`TIMESET`/`PARAM` 命令；LSE 日历与启动计数未上板 |
-| 模式层骨架 | 已实测（主机/编译） | `mode_dev` OnEnter/OnEvent/Tick/OnExit、统一 `mode_dev_post()`、`TEL` 帧；未上板 |
-| OLED 四行仪表盘 | 已实测（编译） | 200 ms 刷新，21 字符整行重写 + 4 行空白；未上板看屏 |
-| 传感器采样服务 | 已实测（主机/编译） | AHT20 沿用后台读取；ADC PA4/PA5 每 200 ms 采样缓存；字段进 `TEL` |
+| 模式层骨架 | 已实测（主机/编译/上板） | `mode_dev` OnEnter/OnEvent/Tick/OnExit、统一 `mode_dev_post()`、`TEL` 帧；2026-12-01 上板通过 |
+| OLED 四行仪表盘 | 已实测（上板串口） | 200 ms 刷新，21 字符整行重写 + 4 行空白；M1 行 3 为告警状态行；像素未目视 |
+| 传感器采样服务 | 已实测（上板） | AHT20 沿用后台读取；ADC PA4/PA5 每 200 ms 采样缓存；字段进 `TEL` |
 | USART3 分帧 | 已实测（主机） | `pm_linebuf` 64 B：半帧/粘包/溢出断包 28 项断言；两路串口共用 |
-| 按键与命令统一入口 | 已实测（编译） | 按键边沿与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()` |
-| 业务模式 | 未开始 | 当前只有 IDLE/RUN 两个空壳模式 |
+| 按键与命令统一入口 | 已实测（编译 + `EVENT` 复放） | 按键边沿、编码器档数/按键与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()`；物理输入未重测 |
+| 业务模式 | M1 已落地 | `IDLE`/`M1`；M1 四阈值告警联动，见阶段 G |
 | CubeMX 生成物与平台层 diff | 完成 | `cubemx/PLATFORM-DIFF.md`；只吸收 LSE，其余保留手写 |
 | LSE 手写使能 | 完成 | `platform/stm32f103/pm_platform.c` 在 72 MHz 后单独开 LSE，失败不回退 |
 | 固件 banner 身份 | 完成 | `src/app/main.c` 改为 `multi-mode-test-bench` |
@@ -70,7 +70,7 @@
 - [x] 模式层骨架 `mode_dev`：OnEnter/OnEvent/Tick/OnExit，统一事件队列 `mode_dev_post()`，`TEL` 最小遥测帧；
 - [x] OFF/ON 构建、238 项主机单测、分层检查 0 ERROR / 4 WARN；
 - [ ] 上板验证 LSE 起振、复位后走时、VBAT 保持、`TIME`/`TEL` 串口原文；
-- [ ] 用真实题目替换 IDLE/RUN 空壳，新增业务组件时继续走 `pm_*` 契约。
+- [x] 用 `M1` 替换 IDLE/RUN 空壳（阶段 G），新增业务组件继续走 `pm_*` 契约。
 
 题目要求确定后，在 `src/components/` 与 `src/app/app_wiring.c` 增加模式；
 每模式一条命令/一个状态机，不把业务塞回 `main.c`；新外设优先走 `pm_*` 契约，契约不够先回模型仓改，再升版本。
@@ -104,6 +104,17 @@
 - [x] 上板核对 ADC 扫描 + DMA、RGB、蜂鸣器、TIM1 超声、PB14（Programmer CLI 2.24.0，`-v` 回读；LED/声音/触点未目视）；
 - [x] 推送两仓并用 `ls-remote` 核对哈希（应用 `main` = `ae661d5`，模型 `main`/`v0.10.0` = `24839b9`）。
 
+### 阶段 G：M1 环境监控（2026-12-01）
+
+- [x] `MODE 1` 进入 M1，`GET`/`TEL`/OLED 行 0 显示 `M1`；
+- [x] AHT20 温湿度、NTC、电位器读数进 OLED 行 1/2 与 `TEL`；
+- [x] 四路阈值默认 300/700/3500/4000，`SET temp|rh|ntc|pot` 可改、`GET` 可读，0=禁用；
+- [x] 超限同时驱动继电器 PB5、蜂鸣器 200 Hz/20%、RGB 红 100/0/0、OLED 行 3 `M1 ALM ...` 与 `TEL alm=/out=/rgb=`；
+- [x] KEY1/编码器按键切 IDLE↔M1，KEY2 选阈值，旋钮调阈值；按键、编码器、串口同走 `mode_dev_post()`；
+- [x] OFF 45516/6912 B、ON 46372/6936 B；host 276/0；分层 0 ERROR / 4 WARN；
+- [x] Programmer CLI 2.24.0 `-v` 烧录；四路告警分别复现并回读 TIM3 CCR/GPIOB ODR；`EVENT` 复放按键/编码器路径；物理按键/旋钮未人工操作；
+- [x] 蜂鸣器验证纪律写入 `AGENTS.md` §8：默认静音、单响 ≤500 ms、测后立即 `MODE 0`/恢复阈值。
+
 ## 4. 验收标准（阶段 E）
 
 - [x] OFF/ON 构建：41000/6592、41836/6616 B；
@@ -127,6 +138,6 @@
 ## 6. 下一步
 
 1. 上板验证 LSE 起振、`TIME` 走时、复位后计数保持、`PARAM` 掉电保持；
-2. 上板验证 F1 的 ADC 扫描 + DMA、TIM1 超声、RGB 三路、SysTick 蜂鸣器与 PB14 循迹；
-3. 题目细化后替换 IDLE/RUN 空壳，业务只加在 `src/components/`；
-4. 新增外设先回模型仓改契约并升版本，再逐字回灌。模型仓 `v0.10.0`、应用仓本笔改动待推送；推送按“连续两次失败即停”执行。
+2. 上板验证 F1 的 ADC 扫描 + DMA、TIM1 超声、RGB 三路、SysTick 蜂鸣器与 PB14 循迹（已完成）；
+3. M1 物理按键/旋钮、LED 颜色、继电器触点由人复验；题目细化后继续 M2/M3；
+4. 新增外设先回模型仓改契约并升版本，再逐字回灌；推送按“连续两次失败即停”执行。

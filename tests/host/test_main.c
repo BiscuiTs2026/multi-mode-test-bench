@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "pm_err.h"
+#include "pm_env_alarm.h"
 #include "pm_ringbuf.h"
 #include "pm_event.h"
 #include "pm_gpio.h"
@@ -781,6 +782,30 @@ static void test_linebuf(void)
     CHECK(strcmp(pm_linebuf_str(&lb), "") == 0);
 }
 
+/* ------------------------------------------------------------ env alarm */
+
+static void test_env_alarm(void)
+{
+    pm_env_thresholds_t thr = { 300u, 700u, 3500u, 4000u };
+
+    CHECK(pm_env_alarm_eval(NULL, 1, 999, 999, 1, 4095u, 4095u) == 0u);
+    CHECK(pm_env_alarm_eval(&thr, 0, 999, 999, 0, 4095u, 4095u) == 0u);
+
+    CHECK(pm_env_alarm_eval(&thr, 1, 300, 700, 1, 3500u, 4000u) == 0u);
+    CHECK(pm_env_alarm_eval(&thr, 1, 301, 700, 1, 3500u, 4000u) == PM_ENV_ALARM_TEMP);
+    CHECK(pm_env_alarm_eval(&thr, 1, 300, 701, 1, 3500u, 4000u) == PM_ENV_ALARM_RH);
+    CHECK(pm_env_alarm_eval(&thr, 1, 300, 700, 1, 3501u, 4000u) == PM_ENV_ALARM_NTC);
+    CHECK(pm_env_alarm_eval(&thr, 1, 300, 700, 1, 3500u, 4001u) == PM_ENV_ALARM_POT);
+    CHECK(pm_env_alarm_eval(&thr, 1, 301, 701, 1, 3501u, 4001u) ==
+          (PM_ENV_ALARM_TEMP | PM_ENV_ALARM_RH |
+           PM_ENV_ALARM_NTC | PM_ENV_ALARM_POT));
+
+    thr.temp_t10 = 0u;
+    CHECK(pm_env_alarm_eval(&thr, 1, 1250, 700, 1, 3500u, 4000u) == 0u);
+    thr.temp_t10 = 300u;
+    CHECK(pm_env_alarm_eval(&thr, 1, -500, 700, 1, 3500u, 4000u) == 0u);
+}
+
 int main(void)
 {
     test_ringbuf();
@@ -794,6 +819,7 @@ int main(void)
     test_cmd_table();
     test_timebase();
     test_time();
+    test_env_alarm();
     test_rtc();
     test_bkp();
     test_linebuf();

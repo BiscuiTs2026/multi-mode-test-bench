@@ -1,0 +1,33 @@
+﻿### CMD HELP
+TEL seq=15 up=14101 mode=0 name=IDLE now=820546772 rh10=527 t10=215 ntc=2288 pot=2451 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1)
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+DIST live cm=98.2 us=5696
+OLED live ok ms=181 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

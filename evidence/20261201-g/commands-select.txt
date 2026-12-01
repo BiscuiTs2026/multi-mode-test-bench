@@ -1,0 +1,8 @@
+MODE 1
+SET temp 300
+EVENT 1 257
+GET sel
+EVENT 3 1
+GET rh
+SET rh 700
+MODE 0

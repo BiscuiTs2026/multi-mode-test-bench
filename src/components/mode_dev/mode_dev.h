@@ -4,7 +4,7 @@
  * Every mode implements OnEnter / Tick / OnExit (plus OnEvent). All input
  * that a mode can see is funnelled through one entry, mode_dev_post(), and
  * the main loop drains the queue from mode_dev_tick(). The scheduler is
- * deliberately tiny: a fixed queue and two built-in demo modes (IDLE, RUN).
+ * deliberately tiny: a fixed queue and two built-in modes (IDLE, M1).
  */
 #ifndef MODE_DEV_H
 #define MODE_DEV_H
@@ -17,6 +17,8 @@ typedef enum {
     MODE_EVT_NONE = 0,
     MODE_EVT_KEY = 1,   /* arg = MODE_KEY_ARG(id, pressed) */
     MODE_EVT_CMD = 2,   /* arg = MODE_CMD_ARG(cmd_id, value) */
+    MODE_EVT_ENC = 3,   /* arg = signed detent delta, cast to uint32_t */
+    MODE_EVT_ENC_BTN = 4, /* arg = 1 on press, 0 on release */
     MODE_EVT_USER = 16  /* application-defined events start here */
 } mode_evt_id_t;
 
@@ -55,7 +57,8 @@ int mode_dev_post(mode_evt_id_t id, uint32_t arg);
  * frame every 1000 ms. */
 void mode_dev_tick(uint32_t now_ms);
 
-/* MODE [n] / SET <tel|thr|mode> <v> / GET [tel|thr|mode|up] / TEL /
+/* MODE [n] / SET <tel|thr|temp|rh|ntc|pot|mode> <v> /
+ * GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up] / TEL /
  * EVENT <id> [arg]. NULL when the line is not ours. */
 const char *mode_dev_cmd(const char *line);
 

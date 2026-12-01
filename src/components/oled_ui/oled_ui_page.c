@@ -14,6 +14,7 @@
 #include "pm_osal.h"
 #include "adc_dev.h"
 #include "aht20_dev.h"
+#include "env_mon_dev.h"
 #include "mode_dev.h"
 
 /* Pads one staged line to exactly 21 characters, then hands it to the driver.
@@ -104,15 +105,23 @@ void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
                       : pm_cmd_sput_s(p, "----", 4u);
     stage_padded(o, 2u, b, p);
 
-    /* Row 3: sensor status + events consumed through the unified entry. */
-    p = pm_cmd_sput_s(b, "AHT=", 4u);
-    p = (have != 0) ? pm_cmd_sput_s(p, "OK", 2u)
-                    : pm_cmd_sput_s(p, "--", 2u);
-    p = pm_cmd_sput_s(p, " ADC=", 5u);
-    p = (adc_ok != 0) ? pm_cmd_sput_s(p, "OK", 2u)
-                      : pm_cmd_sput_s(p, "--", 2u);
-    p = pm_cmd_sput_s(p, " E=", 3u);
-    p = pm_cmd_sput_pad(p, mode_dev_event_count(), 3u);
+    /* Row 3: in M1 it is the alarm status line; otherwise the sensor status. */
+    if (mode_dev_current() == 1u) {
+        env_mon_status(b, sizeof(b));
+        p = b;
+        while (*p != '\0') {
+            p++;
+        }
+    } else {
+        p = pm_cmd_sput_s(b, "AHT=", 4u);
+        p = (have != 0) ? pm_cmd_sput_s(p, "OK", 2u)
+                        : pm_cmd_sput_s(p, "--", 2u);
+        p = pm_cmd_sput_s(p, " ADC=", 5u);
+        p = (adc_ok != 0) ? pm_cmd_sput_s(p, "OK", 2u)
+                          : pm_cmd_sput_s(p, "--", 2u);
+        p = pm_cmd_sput_s(p, " E=", 3u);
+        p = pm_cmd_sput_pad(p, mode_dev_event_count(), 3u);
+    }
     stage_padded(o, 3u, b, p);
 
     /* Rows 4..7 are always blank; the page push writes them too. */

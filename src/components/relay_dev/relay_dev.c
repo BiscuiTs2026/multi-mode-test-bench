@@ -112,6 +112,22 @@ void relay_dev_init(void)
     s_ready = (pm_relay_init(&s_relay, &cfg) == PM_OK) ? 1u : 0u;
 }
 
+int relay_dev_set(int on)
+{
+    if (s_ready == 0u) {
+        return -1;
+    }
+    return (pm_relay_set(&s_relay, (on != 0)) == PM_OK) ? 0 : -1;
+}
+
+int relay_dev_is_on(void)
+{
+    if (s_ready == 0u) {
+        return 0;
+    }
+    return pm_relay_is_on(&s_relay) ? 1 : 0;
+}
+
 const char *relay_dev_cmd(const char *line)
 {
     const char *p = skip_sp(line);

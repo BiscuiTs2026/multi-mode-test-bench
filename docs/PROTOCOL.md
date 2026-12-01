@@ -137,9 +137,9 @@ HELP KEYS=key press counters, clears them
 HELP TIME=calendar, uptime and boot count
 HELP TIMESET <epoch>=set seconds since 2000-01-01
 HELP PARAM[ SET n]=32-bit backup-domain parameter
-HELP MODE[ n]=show or switch mode
-HELP SET <tel|thr|mode> <v>=mode-layer setting
-HELP GET [tel|thr|mode|up]=read mode-layer setting
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1)
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
 HELP TEL=emit one telemetry frame now
 HELP EVENT <id> [arg]=post one unified mode event
 ```
@@ -468,6 +468,55 @@ TIM2 整颗归电机：`PSC=0`、`ARR=3599` → **20 kHz**。控制方式是一�
   端口只负责把 `PM_ERR_BUSY` 还原成 `timer`/`remap` 两个既有文案。
 - TIM2 仍只服务电机；HC-SR04 的可选构建改用 TIM1_CH3 输入捕获，不再申请 TIM2
   （决策 0006、`docs/TIM2-CONFLICT.md`）。
+
+### 4.11 M1 环境监控模式（2026-12-01）
+
+`MODE 1` 进入 `M1`，`MODE 0` 回 `IDLE`。M1 每 200 ms 用缓存样本判定一次：
+
+| 通道 | 样本 | 默认阈值 | 单位 | 0 的含义 |
+| --- | --- | --- | --- | --- |
+| 温度 | AHT20 `t10` | 300 | 0.1 °C | 禁用 |
+| 湿度 | AHT20 `rh10` | 700 | 0.1 %RH | 禁用 |
+| NTC | ADC1 IN4 原始值 | 3500 | 12-bit | 禁用 |
+| 电位器 | ADC1 IN5 原始值 | 4000 | 12-bit | 禁用 |
+
+超限判定为 `value > threshold`；无有效样本的通道不报警。
+
+| 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
+| --- | --- | --- | --- | --- |
+| `SET temp <0..1250>` | 0.1 °C | `SET ok temp=300` | `SET err=range` | **是**：阈值并立即重判 |
+| `SET rh <0..1000>` | 0.1 %RH | `SET ok rh=700` | `SET err=range` | **是** |
+| `SET ntc <0..4095>` | 12-bit | `SET ok ntc=3500` | `SET err=range` | **是** |
+| `SET pot <0..4095>` | 12-bit | `SET ok pot=4000` | `SET err=range` | **是** |
+| `SET thr <v>` | 当前选中通道 | `SET ok thr=300` | `SET err=range` | **是** |
+| `GET` | 无 | `GET tel=1000 mode=1 name=M1 up=<ms> ev=<n> sel=T thr=300 temp=300 rh=700 ntc=3500 pot=4000 alm=0 out=0` | — | 否 |
+| `GET temp|rh|ntc|pot|thr|sel|alm|out` | 无 | `GET temp=300` | `GET err=name` | 否 |
+
+告警联动（`alm != 0` 时同时发生）：
+
+- 继电器 `RELAY stat` → `pb5=1`；
+- 蜂鸣器 → `PWM stat` 的 `buz=200Hz/20%`；
+- RGB → `RGB stat` 的 `RGB 100 0 0`；
+- OLED 行 3 → `M1 ALM T RH N P RLY=1`（只列触发位）；
+- `TEL` 增加 `alm=<mask> out=<0|1> rgb=<0|1> sel=<T|RH|N|P> thr_t= thr_rh= thr_ntc= thr_pot=`，mask 位：bit0 温度、bit1 湿度、bit2 NTC、bit3 电位器。
+
+告警解除后继电器/蜂鸣器关闭，RGB 变绿 `0 100 0`；`MODE 0` 退出时三者全部关闭。
+**蜂鸣器验证纪律**：只允许短促单响，最长 500 ms；测完立即 `MODE 0` 或恢复阈值后再
+`PWM buz off`，不能只发 `PWM buz off` 而让 M1 仍处于告警（200 ms 后会被重新打开）。
+上电默认 `IDLE`，不会长鸣。详见 `AGENTS.md` §8。
+
+按键/编码器与串口走同一入口 `mode_dev_post()`：
+
+| 输入 | 事件 | M1 行为 |
+| --- | --- | --- |
+| KEY1 按下 | `MODE_EVT_KEY id=0 pressed=1` | `IDLE ↔ M1` 切换 |
+| KEY2 按下 | `MODE_EVT_KEY id=1 pressed=1` | 阈值选择 `T → RH → N → P → T` |
+| 编码器旋钮 | `MODE_EVT_ENC`，arg 为带符号档数 | 选中阈值 ±1（T/RH）或 ±32（NTC/POT） |
+| 编码器按键按下 | `MODE_EVT_ENC_BTN` | `IDLE ↔ M1` 切换 |
+
+`EVENT 1 256`（KEY1 按下）、`EVENT 1 257`（KEY2 按下）、`EVENT 4 1`（编码器按键）、
+`EVENT 3 <n>`（旋钮档数）可复放同一队列；2026-12-01 上板用 `EVENT` 复放通过，
+**物理按键/旋钮本轮未由人操作**。
 
 #### 定时器占用表（pm_timer v0.8.0）
 

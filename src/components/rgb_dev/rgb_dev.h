@@ -4,8 +4,14 @@
 #ifndef RGB_DEV_H
 #define RGB_DEV_H
 
+#include <stdint.h>
+
 /* Opens the three channels at 1 kHz with 0% duty. */
 void rgb_dev_init(void);
+
+/* Programmatic colour for the M1 alarm. Components 0..100. Returns 0 on
+ * success, -1 when the three channels did not all open. */
+int rgb_dev_set(uint8_t r, uint8_t g, uint8_t b);
 
 /* "RGB" / "RGB <r> <g> <b>" (0..100) / "RGB off" / "RGB stat". */
 const char *rgb_dev_cmd(const char *line);

@@ -61,9 +61,9 @@ static const pm_cmd_entry_t s_cmds[] = {
     { "TIME",  "TIME=calendar, uptime and boot count",            PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
     { "TIMESET", "TIMESET <epoch>=set seconds since 2000-01-01",  PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
     { "PARAM", "PARAM[ SET n]=32-bit backup-domain parameter",    PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
-    { "MODE",  "MODE[ n]=show or switch mode",                    PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
-    { "SET",   "SET <tel|thr|mode> <v>=mode-layer setting",       PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
-    { "GET",   "GET [tel|thr|mode|up]=read mode-layer setting",   PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
+    { "MODE",  "MODE[ n]=show or switch (0=IDLE, 1=M1)",           PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
+    { "SET",   "SET <tel|thr|temp|rh|ntc|pot|mode> <v>",          PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
+    { "GET",   "GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]", PM_CMD_TRY,  NULL, mode_dev_cmd, NULL, NULL },
     { "TEL",   "TEL=emit one telemetry frame now",                PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
     { "EVENT", "EVENT <id> [arg]=post one unified mode event",    PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
 };

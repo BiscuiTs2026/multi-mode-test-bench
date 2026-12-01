@@ -1,0 +1,19 @@
+﻿### CMD SET temp 300
+TEL seq=152 up=149101 mode=0 name=IDLE now=820546150 rh10=511 t10=224 ntc=2277 pot=2451 ev=21 alm=0 out=0 rgb=0 sel=RH thr_t=100 thr_rh=700 thr_ntc=3500 thr_pot=4000
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+SET ok temp=300
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.2 us=5694
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD PWM buz off
+PWM buz off ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD GET
+TEL seq=153 up=150101 mode=0 name=IDLE now=820546151 rh10=512 t10=224 ntc=2279 pot=2451 ev=22 alm=0 out=0 rgb=0 sel=RH thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000
+hb
+GET tel=1000 mode=0 name=IDLE up=150113 ev=22 sel=RH thr=700 temp=300 rh=700 ntc=3500 pot=4000 alm=0 out=0
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.6 us=5721

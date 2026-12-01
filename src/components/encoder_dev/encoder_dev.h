@@ -4,7 +4,14 @@
 #ifndef ENCODER_DEV_H
 #define ENCODER_DEV_H
 
+#include <stdint.h>
+
 void encoder_dev_init(void);
+
+/* Main-loop poll: converts count changes into MODE_EVT_ENC detents and the
+ * optional PB15 button into MODE_EVT_ENC_BTN, so the encoder reaches the mode
+ * layer through the same queue as the keys and serial commands. */
+void encoder_dev_service(uint32_t now);
 
 /* Handles lines starting with "ENC"; returns NULL for anything else.
  * The returned string is a complete reply including CRLF. */

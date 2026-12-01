@@ -1,0 +1,3 @@
+SET temp 300
+PWM buz off
+TEL

@@ -139,6 +139,7 @@ int main(void)
 
         pm_cmd_console_service_debug();
         keypad_dev_service(now);
+        encoder_dev_service(now);
         pm_cmd_console_service_bt();
 
         /* Fresh timestamp: the console feed stamps last_ms and aht20_start()
