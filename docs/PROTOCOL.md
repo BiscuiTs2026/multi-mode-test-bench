@@ -255,6 +255,8 @@ HELP EVENT <id> [arg]=post one unified mode event
   | M3 | 青 | 0 / 100 / 100 |
   | M4 | 白 | 100 / 100 / 100 |
 
+  颜色名按命令分量口径；板级表把 PA6/PA7/PB0 命名为蓝/绿/红，而固件 `RGB r g b` 写 R→PA6、G→PA7、B→PB0，实际发光颜色未目视，见 `HARDWARE.md` §5 第 12 条。
+
 - IDLE 独占现象：PA12 在 IDLE 下每 500 ms 翻转一次（1 Hz 方波），其他模式拉低；
   OLED 行 4 的 `IDLE HB=<n>` 与它同步递增。PA12 读法见 `HARDWARE.md` §5 第 13 条。
 
