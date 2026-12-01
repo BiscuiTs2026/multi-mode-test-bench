@@ -5,6 +5,8 @@
 
 /* Clock tree: HSE 8 MHz -> PLL x9 -> SYSCLK 72 MHz,
  * AHB /1 (72 MHz), APB1 /2 (36 MHz), APB2 /1 (72 MHz).
+ * LSE 32.768 kHz is enabled separately after the 72 MHz switch; it is not
+ * used by the core clock, but the .ioc declares it and the board fits it.
  *
  * The vendored CMSIS SystemInit() only sets the vector table; it does not
  * program the PLL, so without this the core would stay on HSI 8 MHz.
@@ -13,6 +15,7 @@
 static void pm_clock_init(void)
 {
     RCC_OscInitTypeDef osc = {0};
+    RCC_OscInitTypeDef lse = {0};
     RCC_ClkInitTypeDef clk = {0};
 
     osc.OscillatorType  = RCC_OSCILLATORTYPE_HSE;
@@ -35,6 +38,14 @@ static void pm_clock_init(void)
     clk.APB2CLKDivider = RCC_HCLK_DIV1;
 
     (void)HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2);
+
+    /* LSE is optional for the 72 MHz tree. Enable it after the HSE/PLL switch
+     * so a missing or late 32.768 kHz crystal cannot drag the core back to
+     * HSI 8 MHz. CubeMX 6.19 cannot instantiate RTC for F103C8 (missing RIF
+     * virtual pin), so this is the hand-written LSE owner. */
+    lse.OscillatorType = RCC_OSCILLATORTYPE_LSE;
+    lse.LSEState       = RCC_LSE_ON;
+    (void)HAL_RCC_OscConfig(&lse);
 }
 
 void pm_platform_init(void)

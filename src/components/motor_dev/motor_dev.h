@@ -19,7 +19,7 @@ void motor_dev_set_dbg(motor_dev_dbg_fn fn);
  * TIM2 outside the model (expect err=timer), mode 1 sets the AFIO TIM2 remap
  * field (expect err=remap). The board implementation must restore registers
  * and the claim table. *rc receives the pm_err_t classification, *bits the
- * observed probe bits, *before/*after the claim count around the operation.
+ * observed probe bits, *before / *after the claim count around the operation.
  * Returns 0 done, -1 precondition, -2 restore failed. Do not rely on this in
  * production firmware. */
 typedef int (*motor_dev_force_fn)(uint8_t mode, int *rc, uint32_t *bits,

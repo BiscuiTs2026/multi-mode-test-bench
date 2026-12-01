@@ -25,7 +25,7 @@
 | APB1 | /2 | 36 MHz |
 | APB2 | /1 | 72 MHz |
 | ADC | APB2 /6 | 12 MHz |
-| LSE | 32.768 kHz，PC14/PC15 | `.ioc` 已声明；CubeMX 6.19 不生成 LSE 初始化，由手写平台层补 |
+| LSE | 32.768 kHz，PC14/PC15 | `.ioc` 已声明；手写平台层已使能（2026-12-01），CubeMX 6.19 不生成 |
 
 ## 3. 引脚表（与 `.ioc` 逐项一致）
 
@@ -88,10 +88,10 @@
 ## 5. 已知硬件/工具限制
 
 1. **PC13 的 RIF 问题**：CubeMX 6.19 的 F103C8 数据库缺少 `VP_RIF_VS_RIF1`，PC13 配成 GPIO 时导入会报一条非致命错误；PC13 GPIO 仍正常生成，固件可正常使用。
-2. **RTC/LSE 生成缺口**：同一 RIF 缺失导致 RTC 无法实例化，CubeMX 生成的 `SystemClock_Config` 只含 HSE 72 MHz，不含 LSE。LSE 的 `RCC_OscInitStruct` 必须由手写平台层补，`.ioc` 中的 PC14/PC15 与 `RCC_RTCCLKSOURCE_LSE` 不得删除。
+2. **RTC/LSE 生成缺口**：同一 RIF 缺失导致 RTC 无法实例化，CubeMX 生成的 `SystemClock_Config` 只含 HSE 72 MHz，不含 LSE。手写平台层已在 72 MHz 切换后单独 `HAL_RCC_OscConfig(LSE_ON)`，失败不影响核心时钟；`.ioc` 中的 PC14/PC15 与 `RCC_RTCCLKSOURCE_LSE` 不得删除。本树只验证到编译，LSE 波形/频率未上板实测。
 3. **定时器时基双口径**：`.ioc` 是参考配置；固件运行时由模型 `pm_timer` claim 表重新 `retime`。排查 PWM 问题时先看代码里的 PSC/ARR，不要只看 `.ioc`。
 4. **继电器极性**：PB5 高电平吸合（板端平台注释）；触点通断与吸合声未在本树复验。
-5. **WS2812**：PB4 配成开漏输出；外部上拉/电平转换是否存在未在本树确认。
+5. **WS2812**：PB4 在 `.ioc` 中声明为开漏，但 CubeMX 生成物实际写成推挽（`GPIO_MODE_OUTPUT_PP`），且固件目前未实现 WS2812；实现时必须按开漏重新配置并确认外部上拉/电平。
 6. **超声**：PA11 TRIG、PA10 ECHO；ECHO 电平与分压未在本树实测，接入 5 V 模块前必须确认。
 7. **未接器件**：SPI 无实际从机；本树没有 SPI demo。
 

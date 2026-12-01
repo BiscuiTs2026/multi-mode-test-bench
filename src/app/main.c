@@ -112,7 +112,7 @@ int main(void)
     }
     pm_cmd_out_init(s_console.debug_uart, s_console.bt_uart);
 
-    pm_cmd_out_uart_write_str("\r\nboard-bringup\r\ncore clock = ");
+    pm_cmd_out_uart_write_str("\r\nmulti-mode-test-bench\r\ncore clock = ");
     pm_cmd_out_uart_write_u32(pm_platform_core_clock());
     pm_cmd_out_uart_write_str(" Hz\r\nUSART2 115200 8N1, command channel ready\r\n");
 

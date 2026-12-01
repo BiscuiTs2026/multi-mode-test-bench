@@ -5,7 +5,8 @@
 | 资源名 | 占用者 | 开始时间 | 预计结束 | 备注 |
 | --- | --- | --- | --- | --- |
 | CubeMX 6.19.0 | 20261130-baseline | 2026-11-30 22:40 | 长期安装 | `D:\STM32\STMicroelectronics\STM32CubeMX_6.19.0`；仅 CLI 生成，不占探针 |
-| build-arm / build-host / build-baseline | 20261130-baseline | 2026-11-30 22:40 | 本任务结束 | 构建与基线日志目录；任务间不共享 |
+| build-arm / build-host / build-baseline | 20261130-baseline | 2026-11-30 22:40 | 已归档 | 首个基线构建与日志目录 |
+| build-20261201-off / -on / -host | 20261130-baseline | 2026-12-01 | 本任务结束 | 2026-12-01 本树复跑目录；日志在 `evidence/20261201/` |
 | cubemx/generated | 20261130-baseline | 2026-11-30 23:00 | 本任务结束 | CubeMX 重生成参考，不手改 |
 
 填写示例：

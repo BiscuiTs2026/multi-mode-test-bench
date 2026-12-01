@@ -10,6 +10,9 @@
 # 只忽略这两类，不扩大范围。
 ignore = third_party/
 ignore = build-*/
+# CubeMX 生成物只作 diff 参考（决策 0002），不参与固件分层扫描：
+# 它有自己的一套 main.c/Src 结构，混进扫描会误报“多个入口”。
+ignore = cubemx/generated/
 # 板级：引脚表、时钟树、启动文件、HAL 配置
 platform/*           = bsp
 # 端口层：HAL 后端、UART ISR、pm_port_get()

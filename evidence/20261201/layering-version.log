@@ -1,0 +1,4 @@
+﻿checker-version: 3.4.1
+source-repo: https://github.com/BiscuiTs2026/firmware-four-layer-architecture
+source-commit: d62c226e60f7750eb8124e58ec6ccb00b6ca9756
+[LOCK] 与 tools/CHECKER.lock 一致

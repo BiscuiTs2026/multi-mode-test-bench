@@ -31,8 +31,8 @@
 | 项目 | 状态 | 证据 / 数字 |
 | --- | --- | --- |
 | 交叉编译 | 通过（本树已实测） | `arm-none-eabi-gcc 14.3.1`，`-Wall -Wextra -Wshadow`，项目代码无警告 |
-| 尺寸 | 部分本树实测 | **默认 `PM_ENABLE_SONAR=OFF`（本树已实测）**：Flash **35132 B / 64 KB（53.61%）**，RAM **6024 B / 20 KB（29.41%）**；**ON 35968/6048 B 为继承数字，未在本树复验**（`build-v080-force-diag`，`evidence/v080-force-diag-build.log`，2026-11-20） |
-| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（ON 35968 B；OFF 35132 B）、`.hex`、`.map` |
+| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **35164 B / 64 KB（53.66%）**，RAM **6024 B / 20 KB（29.41%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **36000 B / 64 KB（54.93%）**，RAM **6048 B / 20 KB（29.53%）**（`evidence/20261201/off-build.log`、`on-build.log`，2026-12-01） |
+| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 35164 B；ON 36000 B）、`.hex`、`.map` |
 | 主机单测 | 通过（本树已实测） | 175 项断言，0 失败（MSVC 19.51，C11；本树日志 `build-baseline/host-build.log`；旧来源 `evidence/timebase-hosttest.log`） |
 | 动态分配 | 不存在 | `nm` 中无 `malloc` / `free` / `_sbrk` |
 | 时钟 | 72 MHz | `RCC_CFGR = 0x001D040A`（HSE+PLL×9、APB1÷2）；banner `core clock = 72000000 Hz`（§2） |
@@ -107,7 +107,7 @@ cmake -S . -B build-arm -G Ninja `
 cmake --build build-arm
 ```
 
-工具链根目录没有写死默认值：设 `ARM_GCC_ROOT`，或配置时加 `-DTOOLCHAIN_ROOT=<gcc bin 目录>`；两者都没有时 configure 直接报错并提示这两种写法。产物在 `build-arm/`：`pm_f103_demo`（ELF）、`.bin`、`.hex`、`.map`，构建结束会打印 Flash/RAM 占用。**HEAD 两版实测**：最终固件 `-DPM_ENABLE_SONAR=ON` 为 **35968 B / 6048 B（54.88% / 29.53%）**（`build-v080-force-diag`，`evidence/v080-force-diag-build.log`、INDEX §145）；默认 `PM_ENABLE_SONAR=OFF` 为 **35132 B / 6024 B（53.61% / 29.41%）**（本任务新建 `build-doc-align`，`evidence/v080-off-doc-align-build.log`，2026-11-20；同日烧录验证后恢复 ON，见 INDEX §147）。两版都含 v0.8.0 claim 表与故障诊断；ON 比 OFF 多 836 B / 24 B。旧 31324 / 5448 与 32084 / 5472 是接入 claim 表之前的数字，不再代表 HEAD。
+工具链根目录没有写死默认值：设 `ARM_GCC_ROOT`，或配置时加 `-DTOOLCHAIN_ROOT=<gcc bin 目录>`；两者都没有时 configure 直接报错并提示这两种写法。产物在 `build-<task-id>/`：`pm_f103_demo`（ELF）、`.bin`、`.hex`、`.map`，构建结束会打印 Flash/RAM 占用。**本树 2026-12-01 复跑**：ON 为 **36000 B / 6048 B（54.93% / 29.53%）**，OFF 为 **35164 B / 6024 B（53.66% / 29.41%）**（`evidence/20261201/on-build.log`、`off-build.log`）；两版都含 v0.8.0 claim 表、LSE 手写使能与新 banner。
 
 烧录（ST-Link，带校验、烧完复位）：
 
@@ -137,7 +137,7 @@ cmake --build build-host --config Debug
 
 升级步骤：`git worktree add --detach <临时目录> <新提交>` → 覆盖 `tools/check_layering.py` → 改 `SOURCE_COMMIT` → 同步 `tools/CHECKER.lock` 四行 → 跑下面两条命令，确认锁校验通过、ERROR 仍为 0，并逐条解释 WARN 的变化。
 
-本仓没有独立的 OSAL 层（`src/osal` 只有 Cortex-M3 时基与临界区），角色清单 [.arch-roles](.arch-roles) 按真实目录写：`platform/`、`src/port/` = bsp；`src/osal/` = osal；`src/core/`、`src/components/` = components；`include/pm/` = common（纯类型/常量/原型，任何层可包含）；`src/app/main.c` = glue。`third_party/` 与 `build-*/` 用 `ignore` 指令排除在扫描外——厂商包在最底层、不会反调上层，扫它只花时间。**代价**：`third_party/` 里的厂商宏不再进宏索引，若将来组件层直接用 HAL 宏拼寄存器，第 14 项可能漏报；本仓目前没有这种用法。
+本仓没有独立的 OSAL 层（`src/osal` 只有 Cortex-M3 时基与临界区），角色清单 [.arch-roles](.arch-roles) 按真实目录写：`platform/`、`src/port/` = bsp；`src/osal/` = osal；`src/core/`、`src/components/` = components；`include/pm/` = common（纯类型/常量/原型，任何层可包含）；`src/app/main.c` = glue。`third_party/`、`build-*/` 与 `cubemx/generated/` 用 `ignore` 指令排除在扫描外：厂商包在最底层、不会反调上层；生成物只作 diff 参考（决策 0002），有自己的 `main.c`，混扫会误报多个入口。
 
 CI 是两步（见 [.github/workflows/layering.yml](.github/workflows/layering.yml)），任一步非零即失败；本地复跑同样两条：
 
@@ -268,7 +268,7 @@ APP → components → OSAL → BSP(本仓库的 pm_* 契约) → 芯片后端 �
 - live 模式每 500 ms 推一页（130 B ≈ 12 ms @ 100 kHz I2C），整屏 8 页约 98 ms；live 期间静态命令（`clear`/`test`/`show`/`frame`）照常接管，3 s 后自动交回；
 - **测距默认关闭、可编译启用**：默认 `PM_ENABLE_SONAR=OFF`，`DIST` 回 `DIST err=disabled`；`-DPM_ENABLE_SONAR=ON` 时 1 µs 时基换成 `DWT->CYCCNT`（不再占用 TIM2），`EXTI15_10` 优先级 5 低于编码器 `EXTI9_5` 的 4（决策 0020）。ON 构建的绝对距离**已由用户现场验收（2026-11-20 晚，“没有问题，可通过”）**，但未与物理尺子逐点对照、精度未量化；编码器与 sonar 并发也已由用户口述通过（无记录文件，§142）；
 - 电机：TIM2 `PSC=0 / ARR=3599` → 20 kHz，只有一路通道出 PWM、另一路恒 0（DRV8833 单向驱动）；`duty 0` 与 `stop` 电气等价（两路 CCR=0、全低滑行），`dir` 字段只是状态记忆；`MOTOR brake` 是新增的独立命令（两路 1000‰ → CCR=3600/3600，低边双开），`stop` 仍是滑行、回包不变（M4 基线）；brake 后 `fwd/rev/duty` 会立即退出且不残留 1000‰；**"电机是否真的制动、制动多快"未验证**（需人看转子），`fwd/rev` 对应轴的哪个方向也未验证；电机未接时只能验证寄存器与回包；TIM2/TIM4 的 owner 与时基由 `pm_timer` claim 表仲裁，`PM_ERR_BUSY` 是模型外占用（板端不可修、别重试），`PM_ERR_CONFLICT` 是表内冲突（可修）；隐藏的 `MOTOR claims/conflict/busy/force` 只用于取证，不在 `HELP`、生产不依赖；
-- 分层检查：本仓用 `tools/check_layering.py`（3.4.1，`tools/CHECKER.lock` 固定 `d62c226`）扫描，当前 0 ERROR / 4 WARN（2026-11-21，`--glue-max-lines 86`；第 4 条为编码器 EXTI 钩子，与 UART 三条同类）；从 3.3.1 升到 3.4.0 只新增第 28 项 `feature_gate`；本仓已在 `.arch-roles` 声明 `feature sonar = off` 并挂 `pm_sonar_init` / `EXTI15_10_IRQn`，该项复跑报 0、无误报（INDEX §131），其余输出不变；3.4.1 复跑与 3.4.0 在同一棵树上逐行相同、无少报（INDEX §149），升级细节、复跑结果与"是否继续跟随上游"记在 `TECH_DEBT.md` D25；
+- 分层检查：本仓用 `tools/check_layering.py`（3.4.1，`tools/CHECKER.lock` 固定 `d62c226`）扫描，**本树 2026-12-01 复跑 0 ERROR / 4 WARN**（`--glue-max-lines 86`，`evidence/20261201/layering.log`；第 4 条为编码器 EXTI 钩子，与 UART 三条同类）；`.arch-roles` 已把 `cubemx/generated/` 加入 ignore，避免生成物被误判为固件入口；
 - 无行尾命令有 100 ms 判定窗口，碎片间隔小于它会被当成同一条命令的延续；
 - 默认（OFF）构建里 `DIST` 在启动前就返回 `err=disabled`，不会进入测量。ON 构建的可达现象保留在案：自动测距结束后 60 ms 内手动 `DIST` 可能回 `err=timeout`，是 HC-SR04 余振，不是故障；输入侧抓包里未发任何 PWM/BUZ 命令也出现过 3.9–45.8 cm 短读数与一次 `err=timeout`（与手/黑物靠近超声视场时间重合，归因未确认，§31.6）；
 - 没有 CMake presets；CI 只有静态分层检查一步（`.github/workflows/layering.yml`）；对象结构体布局不承诺 ABI 稳定。
