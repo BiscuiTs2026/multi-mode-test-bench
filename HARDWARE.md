@@ -83,12 +83,14 @@
 | I2C1 | 100 kHz，PB6/PB7 | AHT20（0x70）与 CH1116 OLED（0x7A）；地址为继承证据，未在本树复验 |
 | ADC1 | 12 bit，扫描 2 通道，55.5 cycles | PA5 电位器、PA4 NTC |
 | EXTI | EXTI9_5（PA8/PA9）、EXTI15_10（PA10） | 编码器 A/B、超声 Echo |
+| RTC | LSE 32.768 kHz，32767 分频 → 1 Hz，32 位秒计数 | 日历/上电时间；模型 v0.9.0，未上板 |
+| BKP | `BKP_DR1..DR10`，10×16 位 | 启动次数、32 位参数；模型 v0.9.0，未上板 |
 | NVIC | EXTI9_5 优先级 4；EXTI15_10 优先级 5；USART2/3 优先级 6；TIM3 优先级 3 | 与 `.ioc` 一致 |
 
 ## 5. 已知硬件/工具限制
 
 1. **PC13 的 RIF 问题**：CubeMX 6.19 的 F103C8 数据库缺少 `VP_RIF_VS_RIF1`，PC13 配成 GPIO 时导入会报一条非致命错误；PC13 GPIO 仍正常生成，固件可正常使用。
-2. **RTC/LSE 生成缺口**：同一 RIF 缺失导致 RTC 无法实例化，CubeMX 生成的 `SystemClock_Config` 只含 HSE 72 MHz，不含 LSE。手写平台层已在 72 MHz 切换后单独 `HAL_RCC_OscConfig(LSE_ON)`，失败不影响核心时钟；`.ioc` 中的 PC14/PC15 与 `RCC_RTCCLKSOURCE_LSE` 不得删除。本树只验证到编译，LSE 波形/频率未上板实测。
+2. **RTC/LSE 生成缺口**：同一 RIF 缺失导致 RTC 无法实例化，CubeMX 生成的 `SystemClock_Config` 只含 HSE 72 MHz，不含 LSE。手写平台层已在 72 MHz 切换后单独 `HAL_RCC_OscConfig(LSE_ON)`，失败不影响核心时钟；`.ioc` 中的 PC14/PC15 与 `RCC_RTCCLKSOURCE_LSE` 不得删除。阶段 D 已把手写 RTC/BKP port 接到模型（LSE 32767 分频、`BKP_DR1..DR10`），但 **LSE 起振、走时、掉电保持仍未上板实测**。
 3. **定时器时基双口径**：`.ioc` 是参考配置；固件运行时由模型 `pm_timer` claim 表重新 `retime`。排查 PWM 问题时先看代码里的 PSC/ARR，不要只看 `.ioc`。
 4. **继电器极性**：PB5 高电平吸合（板端平台注释）；触点通断与吸合声未在本树复验。
 5. **WS2812**：PB4 在 `.ioc` 中声明为开漏，但 CubeMX 生成物实际写成推挽（`GPIO_MODE_OUTPUT_PP`），且固件目前未实现 WS2812；实现时必须按开漏重新配置并确认外部上拉/电平。

@@ -1,0 +1,24 @@
+﻿[WARN ] src/port/stm32f1/pm_port_stm32f1.c:29 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_uart.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:33 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_spi.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:36 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_i2c.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:39 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_adc.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:42 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_pwm.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:45 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_tone.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:48 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_track.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:51 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_encoder.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:54 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_rtc.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:57 反向依赖（仅类型/钩子头）：bsp/ 包含 components/ 的 pm_bkp.h；确认只使用类型与 ISR 钩子
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:397 端口层调用组件 ISR 钩子：pm_uart_hw_rx_byte（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:407 端口层调用组件 ISR 钩子：pm_uart_hw_tx_complete（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:419 端口层调用组件 ISR 钩子：pm_uart_hw_error（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:786 端口层调用组件 ISR 钩子：pm_spi_hw_done（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:798 端口层调用组件 ISR 钩子：pm_spi_hw_error（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:1167 端口层调用组件 ISR 钩子：pm_i2c_hw_error（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:1171 端口层调用组件 ISR 钩子：pm_i2c_hw_done（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:1391 端口层调用组件 ISR 钩子：pm_adc_hw_done（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:1400 端口层调用组件 ISR 钩子：pm_adc_hw_error（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[WARN ] src/port/stm32f1/pm_port_stm32f1.c:2467 端口层调用组件 ISR 钩子：pm_encoder_hw_edge（按 *_hw_* 命名识别，确认仅中断上下文使用）
+[NOTE ] 已按角色清单 D:\All the work\TRAEwork\AI-STM32F1-1\2026-11-18\peripheral-model\work\.arch-roles 判定层归属
+[NOTE ] 忽略路径：third_party/, build-*/
+
+合计 0 ERROR / 20 WARN（扫描目录：D:\All the work\TRAEwork\AI-STM32F1-1\2026-11-18\peripheral-model\work）

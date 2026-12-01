@@ -32,6 +32,8 @@
 #include "encoder_dev.h"
 #include "relay_dev.h"
 #include "motor_dev.h"
+#include "rtc_dev.h"
+#include "mode_dev.h"
 #include "app_wiring.h"
 
 static const pm_gpio_cfg_t s_led_cfg = {
@@ -126,7 +128,7 @@ int main(void)
 #endif
     /* The second hook is debug-only (MOTOR force timer|remap); kept on this
      * line because the glue file is at its code-line cap. */
-    track_dev_init(); encoder_dev_init(); relay_dev_init(); motor_dev_init(); motor_dev_set_dbg(pm_platform_motor_dbg); motor_dev_set_force(pm_platform_motor_force);
+    track_dev_init(); encoder_dev_init(); relay_dev_init(); motor_dev_init(); motor_dev_set_dbg(pm_platform_motor_dbg); motor_dev_set_force(pm_platform_motor_force); cal_dev_init(); mode_dev_init(cal_dev_epoch);
 
     next_led_ms = next_hb_ms = pm_osal_now_ms();
 
@@ -147,7 +149,7 @@ int main(void)
         aht20_bg_tick(t);
         aht20_service(t);
         sonar_dev_service(t);
-        oled_ui_service();
+        oled_ui_service(); mode_dev_tick(now);
         oled_ui_live_tick(pm_osal_now_ms());
 
         if ((uint32_t)(now - next_led_ms) >= 500u) {

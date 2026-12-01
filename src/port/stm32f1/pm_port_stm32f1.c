@@ -402,6 +402,9 @@ void USART3_IRQHandler(void)
 
 /* ---------------------------------------------------------- port registry */
 
+extern const pm_rtc_ops_t pm_f1_rtc_ops;
+extern const pm_bkp_ops_t pm_f1_bkp_ops;
+
 static const pm_port_t s_port = {
     .gpio           = &s_gpio_ops,
     .gpio_ctx       = (void *)&pm_f1_gpio_ctx,
@@ -420,6 +423,12 @@ static const pm_port_t s_port = {
     .encoder_ctx    = NULL,
     .encoder_count  = 1u,
 #endif
+    .rtc            = &pm_f1_rtc_ops,
+    .rtc_ctx        = NULL,
+    .rtc_count      = 1u,
+    .bkp            = &pm_f1_bkp_ops,
+    .bkp_ctx        = NULL,
+    .bkp_count      = 1u,
 };
 
 const pm_port_t *pm_port_get(void)

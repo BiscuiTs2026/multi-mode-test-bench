@@ -171,6 +171,39 @@ typedef struct {
     pm_err_t (*read_button)(void *ctx, pm_encoder_t *e, bool *pressed);
 } pm_encoder_ops_t;
 
+/* ------------------------------------------------------------------- RTC */
+
+typedef struct {
+    uint8_t  hw_id;           /* logical RTC instance, board-defined */
+    uint32_t fallback_epoch;  /* seconds since 2000-01-01, used when cold */
+} pm_rtc_cfg_t;
+
+typedef struct pm_rtc pm_rtc_t;
+
+typedef struct {
+    pm_err_t (*open)(void *ctx, pm_rtc_t *r, const pm_rtc_cfg_t *cfg,
+                     bool *was_running);
+    void     (*close)(void *ctx, pm_rtc_t *r);
+    pm_err_t (*get_seconds)(void *ctx, pm_rtc_t *r, uint32_t *seconds);
+    pm_err_t (*set_seconds)(void *ctx, pm_rtc_t *r, uint32_t seconds);
+} pm_rtc_ops_t;
+
+/* ------------------------------------------------------------------- BKP */
+
+typedef struct {
+    uint8_t hw_id;   /* logical backup block, board-defined */
+    uint8_t count;   /* number of 16-bit data registers */
+} pm_bkp_cfg_t;
+
+typedef struct pm_bkp pm_bkp_t;
+
+typedef struct {
+    pm_err_t (*open)(void *ctx, pm_bkp_t *b, const pm_bkp_cfg_t *cfg);
+    void     (*close)(void *ctx, pm_bkp_t *b);
+    pm_err_t (*read)(void *ctx, pm_bkp_t *b, uint8_t index, uint16_t *value);
+    pm_err_t (*write)(void *ctx, pm_bkp_t *b, uint8_t index, uint16_t value);
+} pm_bkp_ops_t;
+
 /* ----------------------------------------------------------- port registry */
 
 typedef struct {
@@ -193,6 +226,14 @@ typedef struct {
     const pm_encoder_ops_t *encoder;
     void                   *encoder_ctx;
     uint8_t                 encoder_count; /* valid hw_id are [0, count) */
+
+    const pm_rtc_ops_t *rtc;
+    void               *rtc_ctx;
+    uint8_t             rtc_count;         /* valid hw_id are [0, count) */
+
+    const pm_bkp_ops_t *bkp;
+    void               *bkp_ctx;
+    uint8_t             bkp_count;         /* valid hw_id are [0, count) */
 } pm_port_t;
 
 const pm_port_t *pm_port_get(void);

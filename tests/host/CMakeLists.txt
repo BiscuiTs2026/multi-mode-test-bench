@@ -20,6 +20,9 @@ add_executable(pm_host_tests
     ../../src/core/pm_uart.c
     ../../src/core/pm_cmd.c
     ../../src/core/pm_cmd_table.c
+    ../../src/common/pm_time.c
+    ../../src/core/pm_rtc.c
+    ../../src/core/pm_bkp.c
     ../../src/components/pm_cmd/pm_cmd_out.c
 )
 

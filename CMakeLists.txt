@@ -54,12 +54,15 @@ add_library(pm_core STATIC
     src/core/pm_cmd.c
     src/core/pm_cmd_table.c
     src/common/pm_pwm_math.c
+    src/common/pm_time.c
     src/common/pm_timer.c
     src/core/pm_pwm.c
     src/core/pm_motor.c
     src/core/pm_encoder.c
     src/core/pm_relay.c
     src/core/pm_track.c
+    src/core/pm_rtc.c
+    src/core/pm_bkp.c
 )
 target_include_directories(pm_core PUBLIC ${PM_ROOT}/include/pm ${PM_ROOT}/include)
 target_compile_options(pm_core PRIVATE
@@ -115,6 +118,8 @@ add_library(pm_port_stm32f1 STATIC
     src/port/stm32f1/pm_i2c1_stm32f1.c
     src/port/stm32f1/pm_adc1_stm32f1.c
     src/port/stm32f1/pm_keypad_stm32f1.c
+    src/port/stm32f1/pm_rtc_stm32f1.c
+    src/port/stm32f1/pm_bkp_stm32f1.c
     ${PM_PLATFORM}/board_f103c8.c
     ${PM_PLATFORM}/pm_platform.c
 )
@@ -156,6 +161,8 @@ add_library(pm_components STATIC
     src/components/sonar_dev/sonar_dev.c
     src/components/motor_dev/motor_dev.c
     src/components/sys_cmds/sys_cmds.c
+    src/components/rtc_dev/rtc_dev.c
+    src/components/mode_dev/mode_dev.c
 )
 target_include_directories(pm_components
     PUBLIC  ${PM_ROOT}/src/components/oled_ch1116
@@ -171,6 +178,8 @@ target_include_directories(pm_components
             ${PM_ROOT}/src/components/sonar_dev
             ${PM_ROOT}/src/components/motor_dev
             ${PM_ROOT}/src/components/sys_cmds
+            ${PM_ROOT}/src/components/rtc_dev
+            ${PM_ROOT}/src/components/mode_dev
             ${PM_ROOT}/include/pm
     PRIVATE ${PM_PLATFORM}
 )

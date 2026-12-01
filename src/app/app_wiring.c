@@ -22,6 +22,8 @@
 #include "encoder_dev.h"
 #include "relay_dev.h"
 #include "motor_dev.h"
+#include "rtc_dev.h"
+#include "mode_dev.h"
 
 static void run_help(cmd_port_t *c, const char *line);
 static void run_ping(cmd_port_t *c, const char *line);
@@ -54,6 +56,12 @@ static const pm_cmd_entry_t s_cmds[] = {
     { "RELAY", "RELAY=on/off/stat, PB5 relay coil",               PM_CMD_TRY,    NULL, relay_dev_cmd,   NULL, NULL },
     { "MOTOR", "MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM", PM_CMD_TRY, NULL, motor_dev_cmd,   NULL, NULL },
     { "KEYS",  "KEYS=key press counters, clears them",            PM_CMD_EXACT,  run_keys,  NULL, NULL, NULL },
+    { "TIME",  "TIME=calendar, uptime and boot count",            PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
+    { "TIMESET", "TIMESET <epoch>=set seconds since 2000-01-01",  PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
+    { "PARAM", "PARAM[ SET n]=32-bit backup-domain parameter",    PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
+    { "MODE",  "MODE[ n]=show or switch mode",                    PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
+    { "TEL",   "TEL=emit one telemetry frame now",                PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
+    { "EVENT", "EVENT <id> [arg]=post one unified mode event",    PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },
 };
 
 static void run_help(cmd_port_t *c, const char *line)

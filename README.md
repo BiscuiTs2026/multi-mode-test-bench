@@ -1,4 +1,4 @@
-# 多模式综合实验台（multi-mode-test-bench）
+﻿# 多模式综合实验台（multi-mode-test-bench）
 
 ## 定位
 
@@ -11,6 +11,7 @@
 编码器链同源接入提交 **`69a578d`**（v0.7.0）的 `pm_encoder` core，逐字并入 `include/pm/pm_encoder.h`、`src/core/pm_encoder.c`，并把 `include/pm/pm_err.h`、`src/core/pm_err.c` 同步到同一提交（补 `PM_ERR_DISABLED` / `PM_ERR_NACK` / `PM_ERR_BUS`），共 4 个文件按 git blob 双向核对一致；板端 port 为自有实现（EXTI9_5 优先级仍为 4），组件层改调模型 API，`ENC` 回包文本不变。
 继电器与循迹同样接入 `69a578d` 的 `pm_relay` / `pm_track` core，逐字并入 `include/pm/pm_relay.h`、`src/core/pm_relay.c`、`include/pm/pm_track.h`、`src/core/pm_track.c`（4 个文件 blob 双向一致）；继电器走 `pm_gpio`，PB5 作为 `BOARD_GPIO_RELAY` 加入板级逻辑引脚表，循迹 port 改为读 PB14 原始电平，组件回包文本不变。
 定时器仲裁于 2026-11-20 接入模型 **`0e56b1c`**（v0.8.0）的 `pm_timer` claim 表，逐字并入 `include/pm/pm_timer.h`（blob `53c9403…`）、`src/common/pm_timer.c`（blob `43b4043…`）；TIM2（电机）与 TIM4（舵机）走 `claim/release/retime`，板端只读探测保留用于把 `PM_ERR_BUSY` 细分为 `err=timer` / `err=remap`，可见回包不变（决策 0023、INDEX §144）。
+RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `include/pm/pm_rtc.h`、`pm_bkp.h`、`pm_time.h` 与 `src/core/pm_rtc.c`、`pm_bkp.c`、`src/common/pm_time.c`；板端 port 为自有寄存器实现（LSE 32768 分频、`BKP_DR1..DR10`），组件 `cal_dev`/`mode_dev` 只调 `pm_*` 契约（决策 0025）。
 板端原有舵机/蜂鸣器 API 已整体迁到 `include/pm/pm_servo.h`（仅改 include guard 与 `pm_pwm_init`→`pm_servo_init`，函数语义不变）。
 早期 GPIO/UART 复制发生在 `aa342e5` 成型前的工作树中间态——7 个 GPIO/UART 文件与该提交逐字节相同，
 `include/pm/pm_port.h` 少 167 行 SPI 声明；凡涉及 `pm_*` 契约的漂移，**以模型仓为准**，按 `PATCHES.md` 回同步。
@@ -31,9 +32,9 @@
 | 项目 | 状态 | 证据 / 数字 |
 | --- | --- | --- |
 | 交叉编译 | 通过（本树已实测） | `arm-none-eabi-gcc 14.3.1`，`-Wall -Wextra -Wshadow`，项目代码无警告 |
-| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **35164 B / 64 KB（53.66%）**，RAM **6024 B / 20 KB（29.41%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **36000 B / 64 KB（54.93%）**，RAM **6048 B / 20 KB（29.53%）**（`evidence/20261201/off-build.log`、`on-build.log`，2026-12-01） |
-| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 35164 B；ON 36000 B）、`.hex`、`.map` |
-| 主机单测 | 通过（本树已实测） | 175 项断言，0 失败（MSVC 19.51，C11；本树日志 `build-baseline/host-build.log`；旧来源 `evidence/timebase-hosttest.log`） |
+| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **39452 B / 64 KB（60.20%）**，RAM **6440 B / 20 KB（31.45%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **40292 B / 64 KB（61.48%）**，RAM **6464 B / 20 KB（31.56%）**（`evidence/20261201-d/off-build.log`、`on-build.log`，2026-12-01 阶段 D；较阶段 C 的 35164/6024 与 36000/6048 分别 +4288/+416 与 +4292/+416） |
+| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 39452 B；ON 40292 B）、`.hex`、`.map` |
+| 主机单测 | 通过（本树已实测） | 238 项断言，0 失败（MSVC 19.51，C11；`evidence/20261201-d/host-tests.log`，2026-12-01） |
 | 动态分配 | 不存在 | `nm` 中无 `malloc` / `free` / `_sbrk` |
 | 时钟 | 72 MHz | `RCC_CFGR = 0x001D040A`（HSE+PLL×9、APB1÷2）；banner `core clock = 72000000 Hz`（§2） |
 | USART2 调试口 | 通过 | 115200 8N1 双向收发，`hb` 每秒一行（§5） |
@@ -127,7 +128,7 @@ cmake --build build-host --config Debug
 ./build-host/Debug/pm_host_tests.exe
 ```
 
-输出形如 `175 checks, 0 failure(s)`，退出码 0 表示全过（数字取自 `evidence/timebase-hosttest.log`，2026-11-20；新增测试时同步更新此处）。
+输出形如 `238 checks, 0 failure(s)`，退出码 0 表示全过（数字取自 `evidence/20261201-d/host-tests.log`，2026-12-01；新增测试时同步更新此处）。
 
 ---
 
@@ -164,7 +165,7 @@ USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，�
 
 | 命令 | 作用 |
 | --- | --- |
-| `HELP` | 列出全部命令（15 行；ON 660 B / OFF 654 B） |
+| `HELP` | 列出全部命令（21 行；新增 6 行未上板量字节，旧 15 行为 ON 660 B / OFF 654 B） |
 | `PING` | 回 `PONG` |
 | `STAT` | 时钟、运行秒数、按键计数、串口累计字节 |
 | `I2C` | 扫描 I2C1，列 8 位写地址（本板 `0x70`、`0x7A`） |
@@ -177,6 +178,12 @@ USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，�
 | `ENC` | 读编码器 32 位计数、最后方向、A/B 电平与 PB15 按键（`1`=松开）；`ENC clear` 清零 |
 | `RELAY` | `on` / `off` 驱动 PB5 继电器线圈，`stat` 读回 PB5 实际电平（`pb5=0\|1`） |
 | `MOTOR` | `fwd [duty]` / `rev [duty]` / `stop` / `brake` / `duty <0..100>` / `stat`；PA0/PA1 = TIM2_CH1/CH2，20 kHz，回包带 `hz/arr/ccr1/ccr2` 寄存器读回；TIM2/TIM4 由模型 `pm_timer` claim 表仲裁（open claim / close release / 改频 retime）。另有隐藏诊断 `claims/conflict/busy/force timer\|remap`：只用于调试，不在 `HELP`，不影响正常启动与 `fwd/stat/stop` 回包，生产固件不得依赖 |
+| `TIME` | 读 LSE 日历与运行时间：`y/mo/d/h/mi/s/wd/epoch/up_ms/boot`；RTC 不可用时回 `TIME err=rtc` |
+| `TIMESET <epoch>` | 把 RTC 设为 2000-01-01 起的秒数；`0` 与非法值回 `TIMESET err` |
+| `PARAM` / `PARAM SET <u32>` | 读/写备份域里的一个 32 位参数（`BKP_DR3/DR4`），并显示启动次数 `boot` |
+| `MODE` / `MODE <n>` | 显示或切换模式（内置 `0=IDLE`、`1=RUN`），切换时打印 `MODE enter/exit` |
+| `TEL` | 立即输出一帧 `TEL seq= up= mode= name= now= ev=` 遥测行 |
+| `EVENT <id> [arg]` | 统一事件入口：把事件投进模式队列，下一轮 `mode_dev_tick()` 消费 |
 | `OLED on\|off\|clear\|test\|show\|frame\|col\|live\|dump` | 显示开关、清屏、测试页、静态文字、边框图案、列偏移、500 ms live（live 期间 1 Hz 自动测距仅在 `PM_ENABLE_SONAR=ON` 时启用） |
 
 参数、成功/失败回包原文、是否改变设备状态、蓝牙端的判读陷阱（回包被拆成多个气泡等），见 **[docs/PROTOCOL.md](docs/PROTOCOL.md)**。

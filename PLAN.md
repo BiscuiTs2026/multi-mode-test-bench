@@ -1,6 +1,6 @@
-# PLAN.md — 多模式综合实验台
+﻿# PLAN.md — 多模式综合实验台
 
-更新时间：2026-11-30。状态只写“已实测 / 未验证 / 未开始”。
+更新时间：2026-12-01。状态只写“已实测 / 未验证 / 未开始”。
 
 ## 1. 项目目标
 
@@ -15,10 +15,14 @@
 | 底座复制 | 完成 | `stm32f103-bringup v1.0.0`（`91a4f49`）457 个跟踪文件，四层结构保留 |
 | CubeMX `.ioc` | 完成 | `cubemx/multi_mode_test_bench.ioc`；两轮重载/重生成，应用文件哈希一致 |
 | CubeMX 生成参考 | 完成 | `cubemx/generated/multi_mode_test_bench/`（Src/Inc、CMake、启动/链接；Drivers 已剔除） |
-| 交叉编译（默认 OFF） | 已实测 | Flash 35164 B / 53.66%，RAM 6024 B / 29.41%（`evidence/20261201/off-build.log`） |
-| 主机单测 | 已实测 | 175 checks，0 failure（`evidence/20261201/host-tests.log`） |
-| 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 WARN（`evidence/20261201/layering.log`） |
-| 完整特性版（ON） | 已实测 | Flash 36000 B / 54.93%，RAM 6048 B / 29.53%（`evidence/20261201/on-build.log`） |
+| 交叉编译（默认 OFF） | 已实测 | Flash 39452 B / 60.20%，RAM 6440 B / 31.45%（`evidence/20261201-d/off-build.log`） |
+| 完整特性版（ON） | 已实测 | Flash 40292 B / 61.48%，RAM 6464 B / 31.56%（`evidence/20261201-d/on-build.log`） |
+| 主机单测 | 已实测 | 238 checks，0 failure（`evidence/20261201-d/host-tests.log`） |
+| 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 WARN（`evidence/20261201-d/layering.log`） |
+| 模型仓升级 | 已实测（模型仓本地） | `v0.9.0` / `9b9856b`（+ RSF 修正）；主机 772 checks、0 ERROR / 20 WARN、FLASH 29156 B（`evidence/20261201-d/model-*.log`） |
+| RTC/BKP 闭环 | 已实测（主机） | `pm_rtc`/`pm_bkp`/`pm_time` 回灌；`TIME`/`TIMESET`/`PARAM` 命令；LSE 日历与启动计数未上板 |
+| 模式层骨架 | 已实测（主机/编译） | `mode_dev` OnEnter/OnEvent/Tick/OnExit、统一 `mode_dev_post()`、`TEL` 帧；未上板 |
+| 业务模式 | 未开始 | 当前只有 IDLE/RUN 两个空壳模式 |
 | CubeMX 生成物与平台层 diff | 完成 | `cubemx/PLATFORM-DIFF.md`；只吸收 LSE，其余保留手写 |
 | LSE 手写使能 | 完成 | `platform/stm32f103/pm_platform.c` 在 72 MHz 后单独开 LSE，失败不回退 |
 | 固件 banner 身份 | 完成 | `src/app/main.c` 改为 `multi-mode-test-bench` |
@@ -54,11 +58,18 @@
 
 验收：`platform/` 手写代码不被生成物覆盖；LSE 配置存在；0 ERROR；单测 175 项不退化。
 
-### 阶段 D：多模式业务（未开始）
+### 阶段 D：多模式业务（部分开始，2026-12-01）
 
-- 题目要求确定后，在 `src/components/` 与 `src/app/app_wiring.c` 增加模式；
-- 每模式一条命令/一个状态机，不把业务塞回 `main.c`；
-- 新外设优先走 `pm_*` 契约；契约不够先回模型仓改，再升版本。
+- [x] 模型仓从 `8342580` 快进到 `9b9856b`（v0.9.0），新增 `pm_rtc`、`pm_bkp`、`pm_time` 与 67 项主机断言；
+- [x] 应用仓逐字回灌 `include/pm/pm_rtc.h`、`pm_bkp.h`、`pm_time.h` 与 `src/core/pm_rtc.c`、`pm_bkp.c`、`src/common/pm_time.c`；
+- [x] 板端 RTC/BKP port：LSE 32768 分频到 1 Hz，`BKP_DR1..DR10`；`cal_dev` 提供 `TIME`/`TIMESET`/`PARAM`；
+- [x] 模式层骨架 `mode_dev`：OnEnter/OnEvent/Tick/OnExit，统一事件队列 `mode_dev_post()`，`TEL` 最小遥测帧；
+- [x] OFF/ON 构建、238 项主机单测、分层检查 0 ERROR / 4 WARN；
+- [ ] 上板验证 LSE 起振、复位后走时、VBAT 保持、`TIME`/`TEL` 串口原文；
+- [ ] 用真实题目替换 IDLE/RUN 空壳，新增业务组件时继续走 `pm_*` 契约。
+
+题目要求确定后，在 `src/components/` 与 `src/app/app_wiring.c` 增加模式；
+每模式一条命令/一个状态机，不把业务塞回 `main.c`；新外设优先走 `pm_*` 契约，契约不够先回模型仓改，再升版本。
 
 ### 阶段 E：验证与发布（未开始）
 
@@ -67,16 +78,14 @@
 - 全特性构建体积、单测、检查器三项留日志；
 - 推送远端；连续两次失败即停。
 
-## 4. 验收标准（本轮）
+## 4. 验收标准（阶段 D 第一笔）
 
-- [x] `.ioc` 存在且可被 CubeMX 6.19 重载/重生成；
-- [x] 默认构建通过（35164 B，较上游 35132 B 的增量来自 LSE 与 banner，已记录）；
-- [x] 主机单测 175 checks / 0 failure；
-- [x] 分层检查 0 ERROR / 4 WARN；
-- [x] `AGENTS.md`、`HARDWARE.md`、`PLAN.md` 落盘；
-- [x] README 身份与继承证据标注完成；
-- [x] git 基线提交完成；
-- [x] 决策 0001 / 0002、首张任务卡、资源表完成。
+- [x] 模型仓 v0.9.0：772 checks / 0 failure，0 ERROR / 20 WARN，FLASH 29128 B；
+- [x] 应用仓逐字回灌 RTC/BKP/日历，port 为自有实现；
+- [x] `TIME` / `TIMESET` / `PARAM` / `MODE` / `TEL` / `EVENT` 进入命令表；
+- [x] 模式层骨架与统一事件入口落地；
+- [x] OFF/ON 构建、238 项主机单测、0 ERROR / 4 WARN；
+- [ ] LSE 与备份域上板验证（未验证）。
 
 ## 5. 风险与停点
 
@@ -89,6 +98,6 @@
 
 ## 6. 下一步
 
-1. 完成本轮剩余项并提交；
-2. 下一轮从阶段 C 开始，先 diff，不直接覆盖；
-3. 业务模式等题目细化后另开任务卡。
+1. 上板验证 LSE 起振、`TIME` 走时、复位后计数保持、`PARAM` 掉电保持；
+2. 题目细化后替换 IDLE/RUN 空壳，业务只加在 `src/components/`；
+3. 新增外设先回模型仓改契约并升版本，再逐字回灌。本轮未推送远端。
