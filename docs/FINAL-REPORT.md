@@ -41,7 +41,7 @@
 | 14 | 供电输出口 | 5V / 3.3V | 系统辅助（零外接供电） | 3.3V 用杜邦线接 PA5，`ADC pot_mv` 应约 3300；5V 不得直接进 ADC | **未验证**：本树未接线测量 |
 | 15 | 彩色 LED | 蓝=PA6，绿=PA7，红=PB0 | 常驻/M1/M2 | `RGB stat` + TIM3 `CCR1/2/3`；每模式固定色 | **实测（寄存器）**：`20261201-k/reg-rgb-modes.log`；颜色/亮度未目视 |
 | 16 | I2C 接口 | 可外接 I2C 模块，SCL=PB6，SDA=PB7 | 常驻 I2C1（OLED + AHT20 共用） | `I2C` 扫描 0x70/0x7A，证明 PB6/PB7 总线和上拉可用；外扩模块需实物 | **实测（总线扫描）**：`I2C found=0x70,0x7A`；外扩设备未接 |
-| 17 | 自定义 I/O | 未使用的排针 | IDLE（本树选 PA12） | IDLE 下读 `GPIOA ODR` bit12 翻转；`GPIOA CRH` PA12 nibble=`0x2` | **实测（寄存器）**：`20261201-k/reg-pa12.log`；`0xA308/0xB308` 交替 |
+| 17 | 自定义 I/O | 未使用的排针 | IDLE（本树选 PA12） | IDLE 下读 `GPIOA ODR` bit12 翻转；`GPIOA CRH` PA12 nibble=`0x2` | **实测（寄存器）**：`20261201-k/reg-pa12.log`，`GPIOA CRH=0x88822488`，`ODR` 在 `0xA308/0xB308` 交替；IDLE 1 Hz 心跳，其他模式恒低（`reg-m2-idle.log`） |
 | 18 | NTC 传感器 | β3950，R10K@25℃，ADC=PA4 | 常驻 ADC（M1 的 NTC 通道） | `ADC`/`TEL` 看 `ntc`；手握升温 | **实测（静态）**：`20261201-f1/INDEX.md`；升温动态未复测 |
 | 19 | 电位器 | ADC=PA5 | 常驻 ADC（M1 的 POT 通道） | `ADC`/`TEL` 看 `pot`；旋转需螺丝刀 | **实测（静态）**：`20261201-f1/INDEX.md`；旋转未验证 |
 | 20 | 无源蜂鸣器 | PWM=PB9，建议占空比保持 20% | M1 报警 / M2 短响 | `M2 BUZ 100` 看 `buz=1→0`；`PWM stat` 看 200Hz/20% | **实测（状态/ODR）**：`20261201-h/serial-m2.log`；声音未采集 |
@@ -58,15 +58,15 @@
 
 | # | 验收原文（逐字） | 对应实现 | 证据路径 | 还差什么 / 本树结论 |
 | --- | --- | --- | --- | --- |
-| 1 | 上电后 OLED 立即显示模式、上电时间、温湿度，且全程不黑屏 | `mode_dev` + `oled_ui` + `aht20_dev` | `20261201-k/serial-aht-boot.log`、`serial-layout.log` | 模式/上电时间立即显示；温湿度先显示固定占位 `T= --.-C RH= --.-%`，0.7–1.6 s 仍为占位，约 2.0 s 出数。按原文“立即”**不满足**；按“先占位后出数”**如实满足**；长时不黑屏未长时间目视 |
-| 2 | 旋转编码器 / 按键切换模式，OLED 第 1 行与第 4 行同步变化，RGB 颜色对应改变 | `mode_dev` 的 KEY/ENC 入口；`rgb_dev` 固定模式色 | `20261201-k/serial-layout.log`、`reg-rgb-modes.log` | 行 1/行 4 同步；RGB 固定 IDLE 蓝、M1 绿、M2 黄、M3 青、M4 白，TIM3 CCR 逐模式核对；物理旋钮未复测 → **通过（串口/寄存器）** |
+| 1 | 上电后 OLED 立即显示模式、上电时间、温湿度，且全程不黑屏 | `mode_dev` + `oled_ui` + `aht20_dev` | `20261201-k/serial-aht-boot.log`、`serial-layout.log` | **证据等级：实测（部分）**。模式/上电时间立即显示；温湿度先显示固定占位 `T= --.-C RH= --.-%`，0.7–1.6 s 仍为占位，约 2.0 s 出数。按原文“立即”**不满足**；按“先占位后出数”**如实满足**；长时不黑屏未长时间目视 |
+| 2 | 旋转编码器 / 按键切换模式，OLED 第 1 行与第 4 行同步变化，RGB 颜色对应改变 | `mode_dev` 的 KEY/ENC 入口；`rgb_dev` 固定模式色 | `20261201-k/serial-layout.log`、`reg-rgb-modes.log` | **证据等级：实测（串口 + 寄存器）**。行 1/行 4 同步；RGB 固定 IDLE 蓝、M1 绿、M2 黄、M3 青、M4 白，TIM3 CCR 逐模式核对；物理旋钮未复测，不升级为目视 |
 | 3 | 通过蓝牙（或其镜像通道）下发切模式指令，效果与本地操作一致 | USART3/USART2 共用解析器与 `mode_dev` | `20261201-g/h/i` 的 `MODE`/`EVENT` 对照；`evidence/bt-verify2.log` | USART2 镜像通道通过；USART3 物理链路为继承证据，本树未复验 → **部分** |
 | 4 | 下发设参数指令后，OLED 立即显示新值，且下一帧上报数据包含新值 | `SET`/`GET`；`TEL` 含 `thr_t/thr_rh/thr_ntc/thr_pot` | `20261201-g/serial-select.log`、`serial-alarm.log` | 下一帧 `TEL` 含新阈值；OLED 为 200 ms 周期刷新，不是严格“立即” → **基本通过** |
 | 5 | 拔插 / 半帧 / 连续多发指令后，链路仍能正常解析 | `pm_linebuf` 分帧、`pm_cmd` 解析 | `20261201-e/host-tests.log`、`20261201-f/serial.log` | 半帧/粘包/溢出断包有主机单测；USB 拔插、蓝牙断连本树未实测 → **部分** |
 | 6 | 用手握 NTC 或旋转电位器，OLED 数值与上行数据同步变化 | `adc_dev` + `TEL` + OLED 行 3 | `20261201-f1/INDEX.md`、`20261201-f/serial.log` | 静态 ADC 与 DMA 缓冲一致；本树未手握/旋转复测，电位器缺螺丝刀 → **部分** |
 | 7 | 触发超阈值时，继电器、蜂鸣器、RGB、OLED 报警行与蓝牙上报同时动作 | `env_mon_dev` 四阈值联动 | `20261201-g/serial-alarm.log`、`serial-short-alarm.log` | 串口/寄存器四路同步通过；蓝牙侧未接，LED/蜂鸣器/触点物理表现未目视 → **部分** |
-| 8 | 每个模式下至少有一个独占执行器或独占显示内容可被观察 | M1 继电器/报警、M2 舵机/电机/RGB/蜂鸣器、M3 超声/循迹/编码器、M4 日历；IDLE PA12 心跳 + `IDLE HB=` | `20261201-k/serial-layout.log`、`reg-pa12.log` | IDLE 新增 PA12 1 Hz 翻转与递增 `IDLE HB=`；M1–M4 原有独占项保留 → **通过** |
-| 9 | 从任一模式切回，OLED 常驻信息不丢失、I2C 不卡死、PWM 频率正确 | 固定四行布局 + M2 `safe_outputs()` | `20261201-k/serial-layout.log`、`reg-m2-idle.log` | 行 1/2/3 在所有模式保持模式/up、温湿度、NTC/POT；M2 退出后 TIM2/3 CCR=0、TIM4 90°、PB5/PB9=0；未做 100 次两两切换与长时 I2C 压测 → **基本通过** |
+| 8 | 每个模式下至少有一个独占执行器或独占显示内容可被观察 | M1 继电器/报警、M2 舵机/电机/RGB/蜂鸣器、M3 超声/循迹/编码器、M4 日历；IDLE PA12 心跳 + `IDLE HB=` | `20261201-k/serial-layout.log`、`reg-pa12.log` | **证据等级：实测（串口 + 寄存器）**。IDLE 新增 PA12 1 Hz 翻转与递增 `IDLE HB=`；M1–M4 原有独占项保留 |
+| 9 | 从任一模式切回，OLED 常驻信息不丢失、I2C 不卡死、PWM 频率正确 | 固定四行布局 + M2 `safe_outputs()` | `20261201-k/serial-layout.log`、`reg-m2-idle.log` | **证据等级：实测（部分）**。行 1/2/3 在所有模式保持模式/up、温湿度、NTC/POT；M2 退出后 TIM2/3 CCR=0、TIM4 90°、PB5/PB9=0；未做 100 次两两切换与长时 I2C 压测 |
 | 10 | 22 项资源在报告映射表中逐条有归属、有验证方法 | 本报告第 1 节 | `docs/FINAL-REPORT.md` | 22 项均有归属与零外接方法；#17 已由 PA12 心跳闭环，#16 用 `I2C` 总线扫描闭环；#14 供电输出**只有方法、未实测** → **通过（文档口径）**，实测缺口见 §4.4 |
 
 ---
@@ -87,7 +87,7 @@
 | 2026-12-01 | H | `2b8e165` | M2 执行器、M3 感知；OFF 49900/7184 B、ON 50852/7208 B；286 checks | `evidence/20261201-h/` |
 | 2026-12-01 | I | `ee03270` | M4 万年历；OFF 50916/7184 B、ON 51868/7208 B；295 checks | `evidence/20261201-i/` |
 | 2026-12-01 | J | 本报告提交 | 按飞书原文校准 22 项覆盖表与 10 条验收，时间台账、实现报告、两条演示脚本 | `docs/FINAL-REPORT.md`、`coordination/tasks/20261201-j.md` |
-| 2026-12-01 | K | 本次提交 | 固定四行布局、模式固定色、IDLE PA12 心跳、AHT 占位口径；OFF 50656/7216 B、ON 51612/7240 B；295 checks；CLI 2.24 `-v` | `evidence/20261201-k/` |
+| 2026-12-01 | K | `1cb6a64` | 固定四行布局、模式固定色、IDLE PA12 心跳、AHT 占位口径；OFF 50656/7216 B、ON 51612/7240 B；295 checks；CLI 2.24 `-v` | `evidence/20261201-k/` |
 
 模型仓同步：
 
