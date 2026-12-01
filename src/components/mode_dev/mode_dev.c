@@ -310,7 +310,9 @@ void mode_dev_tick(uint32_t now_ms)
         s_modes[s_dev.index].tick(&s_dev, now_ms);
     }
 
-    if ((uint32_t)(now_ms - s_dev.next_tel_ms) >= s_dev.tel_ms) {
+    /* Signed difference: `next_tel_ms` is in the future, so a plain unsigned
+     * compare would wrap and emit on every loop iteration. */
+    if ((int32_t)(now_ms - s_dev.next_tel_ms) >= 0) {
         s_dev.next_tel_ms = now_ms + s_dev.tel_ms;
         tel_emit(now_ms);
     }

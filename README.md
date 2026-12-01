@@ -4,7 +4,7 @@
 
 本目录是 **多模式综合实验台**，底座来自 `stm32f103-bringup v1.0.0`（`91a4f49`）全树复制；远程仓为 [`BiscuiTs2026/multi-mode-test-bench`](https://github.com/BiscuiTs2026/multi-mode-test-bench)。
 
-> **证据口径**：本树只复验了交叉编译、主机单测、静态分层检查三项（见 `PLAN.md`）。本节其余上板证据全部继承自 `v1.0.0`，均标注为“未在本树复验”；不得当作本树已验证结论。
+> **证据口径**：本树复验了交叉编译、主机单测、静态分层检查三项（见 `PLAN.md`），并于 2026-12-01 上板复验了启动 banner、USART2 命令、`TIME`/`TEL`、AHT20/ADC 读数、LSE/RTC/BKP 寄存器与 200 ms OLED 页面作业（`evidence/20261201-f/`）。其余上板证据仍继承自 `v1.0.0`，标注为“未在本树复验”；不得当作本树已验证结论。
 `pm_*` 源码是 `BiscuiTs2026/stm32-peripheral-model` 的快照：GPIO/UART 等早期文件对应基线 **`aa342e5`**（v0.1，GPIO + UART）；
 电机链于 2026-11-20 接入模型 **`69a578d`**（v0.7.0）的 `pm_pwm` / `pm_motor` core，逐字并入 6 个文件：
 `include/pm/pm_pwm.h`、`include/pm/pm_pwm_math.h`、`include/pm/pm_motor.h`、`src/core/pm_pwm.c`、`src/core/pm_motor.c`、`src/common/pm_pwm_math.c`（按 git blob 双向核对一致）。
@@ -32,8 +32,8 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | 项目 | 状态 | 证据 / 数字 |
 | --- | --- | --- |
 | 交叉编译 | 通过（本树已实测） | `arm-none-eabi-gcc 14.3.1`，`-Wall -Wextra -Wshadow`，项目代码无警告 |
-| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **40976 B / 64 KB（62.52%）**，RAM **6592 B / 20 KB（32.19%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **41812 B / 64 KB（63.80%）**，RAM **6616 B / 20 KB（32.30%）**（`evidence/20261201-e/off-build.log`、`on-build.log`，2026-12-01 阶段 E；较阶段 D 的 39452/6440 与 40292/6464 分别 +1524/+152 与 +1520/+152） |
-| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 40976 B；ON 41812 B）、`.hex`、`.map` |
+| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **41000 B / 64 KB（62.56%）**，RAM **6592 B / 20 KB（32.19%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **41836 B / 64 KB（63.84%）**，RAM **6616 B / 20 KB（32.30%）**（`evidence/20261201-e/off-build.log`、`on-build.log`，2026-12-01 阶段 E；较阶段 D 的 39452/6440 与 40292/6464 分别 +1524/+152 与 +1520/+152） |
+| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 41000 B；ON 41836 B）、`.hex`、`.map` |
 | 主机单测 | 通过（本树已实测） | 266 项断言，0 失败（MSVC 19.51，C11；`evidence/20261201-e/host-tests.log`，2026-12-01） |
 | 动态分配 | 不存在 | `nm` 中无 `malloc` / `free` / `_sbrk` |
 | 时钟 | 72 MHz | `RCC_CFGR = 0x001D040A`（HSE+PLL×9、APB1÷2）；banner `core clock = 72000000 Hz`（§2） |
@@ -42,9 +42,14 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | I2C1 | 通过 | 扫描到 `0x70`（AHT20）与 `0x7A`（OLED），PB6/PB7，100 kHz（§9） |
 | AHT20 温湿度 | 通过 | `AHT ok rh=40.8 t=20.4 raw=18 68 A7 F5 A3 11 rst=0`（§12） |
 | HC-SR04 测距 | 可选启用（默认 OFF） | 默认 `PM_ENABLE_SONAR=OFF`：`DIST` 固定回 `DIST err=disabled`。`-DPM_ENABLE_SONAR=ON` 时改用 `DWT->CYCCNT`（72 MHz）计宽、`EXTI15_10` 优先级 5（编码器 `EXTI9_5` 仍为 4），2026-11-20 上板连续 20+ 次 `DIST cm=5.9/6.2/7.1 us=340/358/414`、无 timeout（§133、决策 0020）；读数对应的物理遮挡物未由人现场确认 |
-| CH1116 OLED | 通过 | 文字、`frame` 图案（col=2 下 9 条竖线、四边完整）、`live` 500 ms（§15–§19）；live 期间的 1 Hz 自动测距在 `PM_ENABLE_SONAR=ON` 时恢复，默认 OFF 下静默跳过 |
-| 按键 | 通过（带限制） | 20 ms 消抖，6 组 pressed/released 无重复无漏（§7）。**限制：主循环每 500 ms 约 98 ms 被 OLED 整页 I2C 占住，短于约 100 ms 的点按可能整段丢失**（M1-e、`evidence/MANUAL-CHECKS.md`、`TECH_DEBT.md` D23） |
+| CH1116 OLED | 通过 | 文字、`frame` 图案（col=2 下 9 条竖线、四边完整）、`live` 500 ms（§15–§19，继承证据）；本树 2026-12-01 已把 live 改为 **200 ms 四行仪表盘**，页面作业实测 98 ms/帧（`serial.log`）；live 期间的 1 Hz 自动测距在 `PM_ENABLE_SONAR=ON` 时恢复，默认 OFF 下静默跳过 |
+| 按键 | 通过（带限制） | 20 ms 消抖，6 组 pressed/released 无重复无漏（§7）。**限制：主循环每 200 ms 约 98 ms 被 OLED 整页 I2C 占住（本树实测），短于约 100 ms 的点按可能整段丢失**（M1-e、`evidence/MANUAL-CHECKS.md`、`TECH_DEBT.md` D23） |
 | ADC1 | **部分通过** | PA5 电位器静态 2124–2126（30 次极差 2 LSB）；PA4 NTC 升温 raw 2293→1792、降温回升，判定 NTC 在分压低端（§28）。**电位器转动响应未验证：缺十字螺丝刀** |
+| USART2 命令（本树 2026-12-01） | 通过 | banner `multi-mode-test-bench`、`core clock = 72000000 Hz`；`TIME`、`TEL`、`SET tel 500`/`GET tel=500`、`SET mode 1`、`EVENT 1 7`、`ADC pot=4095 ntc=2277`、`AHT ok rh=59.5 t=20.9` 均有回包（`serial.log`） |
+| LSE / RTC（本树 2026-12-01） | 通过 | OpenOCD 读 `RCC_BDCR=0x8103`：LSEON=1、LSERDY=1、RTCSEL=LSE、RTCEN=1；RTC CNT 1.1 s 内 +1（`0x30E87607`→`0x30E87608`）；`TIME` 回 2026-01-01 且秒数递增（`openocd-lse.log`） |
+| BKP（本树 2026-12-01） | **部分通过** | `BKP_DR1=0xA5C3`（magic）、`DR2=0x2`（layout）、`DR3=0x2`（boot）跨复位保持；**断电/VBAT 保持未验证** |
+| OLED 四行仪表盘（本树 2026-12-01） | **部分通过** | live 页每 200 ms 推送，串口 `OLED live ok ms=98` 连续；四行内容由 `TEL` 同源数据核对（模式/up、温湿度、NTC/POT、状态）。**面板像素与残影未拍照/目视验收** |
+| USART3 分帧（本树 2026-12-01） | 通过（主机） | `pm_linebuf` 28 项断言覆盖半帧/粘包/噪声/空闲/溢出断包；USART2 实机命令走同一解析器。**USART3 物理链路本轮未接** |
 | PWM 舵机 / 蜂鸣器 | **部分通过** | PB8 五档脉宽 500/1000/1500/2000/2500 µs 与回包一致；`PWM dbg` 实测 `psc=71`、`fpwm=50.0Hz`、`CCR3` 0/180→500/2500（§32）。**舵机"有动作"已由用户目视确认；角度精度、到位抖动/回弹、带负载表现未验证；蜂鸣器听感未采集**（§30.3） |
 | 循迹 PB14 | **部分通过** | 盖黑物 2 轮：`TRACK raw=1` → `raw=0` → `raw=1`，同状态内无跳变（1.78 s 采样，§31.3）。**只有一路，单路遮挡与全黑不可区分**。2026-11-20 改走模型 `pm_track` core（port 自有实现读 PB14 原始电平，组件保持 `raw=` 语义）后，`TRACK raw=1` 与 `TRACK err=usage` 与基线逐字一致（`evidence/relay-track-20261120.log`）；本项只证明命令行为不变，遮挡动态**本轮未复测** |
 | 编码器 PA8/PA9 + 按键 PB15 | **部分通过** | `ENC` 双向计数 0→89→−32，cw 为正、ccw 为负，`ENC clear` 正常（§31.3）；2026-11-20 手转复测逆 24→−12、顺 −12→24 精确回零，`btn` 1→0→1 跟随按压约 3.5 s（`evidence/manual-m8-encoder.log`）。同日编码器链改走模型 `pm_encoder` core（板端 port 自有实现、EXTI9_5 优先级仍 4，组件改调模型 API，回包文本不变），上电 `ENC` 回包与基线逐字相同（`count=0 dir=idle a=1 b=1 btn=1`，`evidence/manual-m8-encoder-model.log`）；**本轮两次抓包窗口（60 s + 90 s）无人工转轮，改走模型后的动态计数轨迹与 `btn` 跟随未复测，记为未验证**。**符号与物理转向的对应未目视确认；`dir` 停手后保持最后一次方向、不回落 `idle`** |
@@ -269,8 +274,8 @@ APP → components → OSAL → BSP(本仓库的 pm_* 契约) → 芯片后端 �
 
 ## 已知限制
 
-- `pm_*` 契约只有 GPIO、UART、PWM、输入侧、继电器、电机与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`）；I2C1 轮询主机、HC-SR04 捕获已下沉到 `src/port/stm32f1/pm_i2c1_stm32f1.c` 与 `pm_sonar_stm32f1.c`，OLED 调度在 `src/components/oled_ui/`，`src/app/main.c` 只剩初始化与主循环；
-- SPI 只有 HAL 源和默认关闭的 `PM_DEMO_SPI` 开关，本树没有 demo 实现；RTC、Flash 编程、看门狗、DMA 均未实现（ADC1 已在 `src/components/adc_dev/` + `src/port/stm32f1/pm_adc1_stm32f1.c` 上板）；
+- `pm_*` 契约覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）；I2C1 轮询主机、HC-SR04 捕获、RTC/BKP 已下沉到 `src/port/stm32f1/`，OLED 调度在 `src/components/oled_ui/`，`src/app/main.c` 只剩初始化与主循环；
+- SPI 只有 HAL 源和默认关闭的 `PM_DEMO_SPI` 开关，本树没有 demo 实现；Flash 编程、看门狗、DMA 均未实现（ADC1 已在 `src/components/adc_dev/` + `src/port/stm32f1/pm_adc1_stm32f1.c` 上板；RTC/BKP 已于 2026-12-01 上板）；
 - PWM：TIM4 固定 50 Hz 只服务舵机 PB8；时基由模型 `pm_pwm_timing_compute` 选定为 `PSC=21`、`ARR=65453`（刻度 0.3056 µs，周期 20.00017 ms），不是早期手写驱动的 71/19999（决策 0022）；舵机五档脉宽已上板验收（§140），角度精度/到位抖动/回弹仍未采集；蜂鸣器 PB9 由 TIM3 更新中断翻转 GPIO（100–5000 Hz，回包频率是 10 µs 量化后的实际值）；`PWM sweep` 阻塞约 5.7 s，期间 live 页与 `hb` 暂停、结束后补发；
 - 输入侧：PB14 只有一路数字量，"单路遮挡"与"全黑"同为 `raw=0`，固件不可区分；编码器 x4 计数为 32 位有符号，两个方向符号相反，但符号与物理顺时针/逆时针的对应**未目视确认**；`dir` 只在有效跳变时更新、停手后不归零（已定案，决策 0022）；PB15 按键已抓到按下与松开（`btn` 1→0→1，约 3.5 s，M8），极性为 `1`=松开、`0`=按下（PB15 上拉输入）；
 - UART 是逐字节中断，没有 DMA + 空闲中断的接收路径；TX 环 512 B，超长回包靠"边发边等"（`tx_bytes_all`）；

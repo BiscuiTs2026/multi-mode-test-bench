@@ -15,8 +15,8 @@
 | 底座复制 | 完成 | `stm32f103-bringup v1.0.0`（`91a4f49`）457 个跟踪文件，四层结构保留 |
 | CubeMX `.ioc` | 完成 | `cubemx/multi_mode_test_bench.ioc`；两轮重载/重生成，应用文件哈希一致 |
 | CubeMX 生成参考 | 完成 | `cubemx/generated/multi_mode_test_bench/`（Src/Inc、CMake、启动/链接；Drivers 已剔除） |
-| 交叉编译（默认 OFF） | 已实测 | Flash 40976 B / 62.52%，RAM 6592 B / 32.19%（`evidence/20261201-e/off-build.log`） |
-| 完整特性版（ON） | 已实测 | Flash 41812 B / 63.80%，RAM 6616 B / 32.30%（`evidence/20261201-e/on-build.log`） |
+| 交叉编译（默认 OFF） | 已实测 | Flash 41000 B / 62.56%，RAM 6592 B / 32.19%（`evidence/20261201-e/off-build.log`） |
+| 完整特性版（ON） | 已实测 | Flash 41836 B / 63.84%，RAM 6616 B / 32.30%（`evidence/20261201-e/on-build.log`） |
 | 主机单测 | 已实测 | 266 checks，0 failure（`evidence/20261201-e/host-tests.log`） |
 | 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 WARN（`evidence/20261201-e/layering.log`） |
 | 模型仓升级 | 已实测（模型仓本地） | `v0.9.0` / `9b9856b`（+ RSF 修正）；主机 772 checks、0 ERROR / 20 WARN、FLASH 29156 B（`evidence/20261201-d/model-*.log`） |
@@ -33,7 +33,7 @@
 | 继承证据标注 | 完成 | README 顶部总口径 + 交叉编译/单测/尺寸逐项标注 |
 | git 基线提交 | 完成 | `d64d90e`（本地 main；远端已配置，未推送） |
 | 业务模式 | 未开始 | 题目细化后另立任务卡 |
-| 远端推送 | 未开始 | 用户明确本轮不推 |
+| 远端推送 | 阻塞 | 2026-12-01 两次尝试 `github.com:443` 超时/连接重置；本地提交 `786e964` 与模型 `v0.9.0` 标签已就绪 |
 
 ## 3. 阶段
 
@@ -93,7 +93,7 @@
 
 ## 4. 验收标准（阶段 E）
 
-- [x] OFF/ON 构建：40976/6592、41812/6616 B；
+- [x] OFF/ON 构建：41000/6592、41836/6616 B；
 - [x] 主机单测 266 checks / 0 failure；
 - [x] 分层检查 0 ERROR / 4 WARN；
 - [x] OLED 四行仪表盘 200 ms 整行重写；
@@ -115,4 +115,4 @@
 
 1. 上板验证 LSE 起振、`TIME` 走时、复位后计数保持、`PARAM` 掉电保持；
 2. 题目细化后替换 IDLE/RUN 空壳，业务只加在 `src/components/`；
-3. 新增外设先回模型仓改契约并升版本，再逐字回灌。本轮未推送远端。
+3. 新增外设先回模型仓改契约并升版本，再逐字回灌。本地提交与 `v0.9.0` 标签已就绪，推送待网络恢复后重试（连续两次失败已停）。

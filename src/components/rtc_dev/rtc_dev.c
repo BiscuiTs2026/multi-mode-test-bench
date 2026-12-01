@@ -22,12 +22,13 @@
 #define BKP_DR_COUNT     10u
 
 #define RTC_BKP_MAGIC    0xA5C3u
-#define RTC_BKP_LAYOUT   1u
+#define RTC_BKP_LAYOUT   2u
 
 static pm_rtc_t  s_rtc;
 static pm_bkp_t  s_bkp;
 static uint8_t   s_rtc_ready;
 static uint8_t   s_bkp_ready;
+static uint8_t   s_bkp_fresh;
 static uint16_t  s_boot;
 static uint32_t  s_param;
 static char      s_reply[RTC_REPLY_MAX];
@@ -87,6 +88,7 @@ static void backup_load_or_init(void)
         (void)pm_bkp_write(&s_bkp, BKP_DR_PARAM_HI, 0u);
         boot = 0u;
         s_param = 0u;
+        s_bkp_fresh = 1u;
     }
 
     s_boot = (uint16_t)(boot + 1u);
@@ -102,6 +104,11 @@ void cal_dev_init(void)
     cfg.hw_id = 0u;
     cfg.fallback_epoch = fallback_epoch();
     s_rtc_ready = (pm_rtc_init(&s_rtc, &cfg) == PM_OK) ? 1u : 0u;
+    /* The RTCEN bit can survive a reset while the counter still holds power-on
+     * garbage. A fresh BKP layout is the authority: seed the counter once. */
+    if ((s_rtc_ready != 0u) && (s_bkp_fresh != 0u)) {
+        (void)pm_rtc_set(&s_rtc, cfg.fallback_epoch);
+    }
 }
 
 uint32_t cal_dev_epoch(void)

@@ -1,0 +1,35 @@
+﻿openocd.exe : xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+所在位置 行:15 字符: 1948
++ ... enocd.exe"; & $o -f interface/stlink.cfg -f target/stm32f1x.cfg -f "$ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (xPack Open On-C...25-10-04-22:44):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Warn : DEPRECATED: auto-selecting transport "swd (dapdirect)". Use 'transport select swd' to suppress this message.
+Info : STLINK V2J48S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.241204
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : clock speed 950 kHz
+Info : SWD DPIDR 0x1ba01477
+Info : [stm32f1x.cpu] Cortex-M3 r1p1 processor detected
+Info : [stm32f1x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : [stm32f1x.cpu] Examination succeed
+Info : [stm32f1x.cpu] starting gdb server on 3333
+Info : Listening on port 3333 for gdb connections
+Warn : [stm32f1x.cpu] target was in unknown state when halt was requested
+BDCR=0x8103
+RTC_CRL=0x29
+CNT_H=0x30e8
+CNT_L=0x7607
+BKP_DR1=0xa5c3
+BKP_DR2=0x2
+BKP_DR3=0x2
+[stm32f1x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x41000000 pc: 0x08007252 msp: 0x20004f10
+CNT_H2=0x30e8
+CNT_L2=0x7608
+shutdown command invoked

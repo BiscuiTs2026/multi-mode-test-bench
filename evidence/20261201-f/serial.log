@@ -1,0 +1,123 @@
+﻿OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+multi-mode-test-bench
+core clock = 72000000 Hz
+USART2 115200 8N1, command channel ready
+BT USART3 9600 8N1, command channel ready
+ADC1 PA4=IN4 ntc, PA5=IN5 pot, 12-bit
+OLED CH1116 addr=7A init ok, col=2, clearing
+OLED ready (128x64, 6x8 font)
+MODE enter=IDLE
+TEL seq=1 up=101 mode=0 name=IDLE now=820540815 rh10=-1 t10=-1 ntc=2276 pot=4095 ev=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=2 up=1101 mode=0 name=IDLE now=820540816 rh10=-1 t10=-1 ntc=2273 pot=4095 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=3 up=2101 mode=0 name=IDLE now=820540817 rh10=593 t10=209 ntc=2275 pot=4095 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=4 up=3101 mode=0 name=IDLE now=820540818 rh10=593 t10=209 ntc=2274 pot=4095 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TIME y=2026 mo=1 d=1 h=0 mi=0 s=18 wd=3 epoch=820540818 up_ms=3205 boot=2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=5 up=3665 mode=0 name=IDLE now=820540818 rh10=593 t10=209 ntc=2270 pot=4095 ev=0
+TEL sent=1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=6 up=4101 mode=0 name=IDLE now=820540819 rh10=594 t10=210 ntc=2278 pot=4095 ev=0
+hb
+STAT clk=72000000 up=4125 tick=1 key1=0 key2=0 uart_rx=17 uart_tx=1790
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE n=0 name=IDLE
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+GET tel=1000 thr=0 mode=0 name=IDLE up=5032 ev=0
+TEL seq=7 up=5101 mode=0 name=IDLE now=820540820 rh10=594 t10=210 ntc=2277 pot=4095 ev=1
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+SET ok tel=500
+TEL seq=8 up=5485 mode=0 name=IDLE now=820540820 rh10=594 t10=210 ntc=2279 pot=4095 ev=2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+GET tel=500
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=9 up=5987 mode=0 name=IDLE now=820540820 rh10=594 t10=210 ntc=2277 pot=4095 ev=3
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE exit=IDLE
+MODE enter=RUN
+SET ok mode=1
+TEL seq=10 up=6487 mode=1 name=RUN now=820540821 rh10=595 t10=210 ntc=2277 pot=4095 ev=4
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE n=1 name=RUN
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=11 up=6999 mode=1 name=RUN now=820540821 rh10=595 t10=210 ntc=2278 pot=4095 ev=4
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=12 up=7499 mode=1 name=RUN now=820540822 rh10=595 t10=210 ntc=2279 pot=4094 ev=5
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=13 up=7762 mode=1 name=RUN now=820540822 rh10=595 t10=210 ntc=2279 pot=4095 ev=5
+TEL sent=1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=14 up=7999 mode=1 name=RUN now=820540822 rh10=595 t10=210 ntc=2273 pot=4095 ev=5
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+ADC pot=4095 pot_mv=3300 ntc=2277 ntc_mv=1835 vref=3300
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=15 up=8499 mode=1 name=RUN now=820540823 rh10=595 t10=210 ntc=2278 pot=4095 ev=5
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+AHT ok rh=59.5 t=20.9 raw=18 98 87 25 AD CF rst=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=16 up=9004 mode=1 name=RUN now=820540823 rh10=595 t10=210 ntc=2276 pot=4095 ev=5
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+hb
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=disabled, TIM2 given to motor
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch mode
+HELP SET <tel|thr|mode> <v>=mode-layer setting
+HELP GET [tel|thr|mode|up]=read mode-layer setting
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=17 up=9504 mode=1 name=RUN now=820540824 rh10=595 t10=210 ntc=2278 pot=4095 ev=5
+
