@@ -11,11 +11,22 @@
 #include "pm_common.h"
 #include "pm_cmd.h"
 #include "pm_cmd_out.h"
-#include "pm_i2c1.h"
 #include "pm_osal.h"
 #include "adc_dev.h"
 #include "aht20_dev.h"
-#include "keypad_dev.h"
+#include "mode_dev.h"
+
+/* Pads one staged line to exactly 21 characters, then hands it to the driver.
+ * Whole-line padding is what removes ghosting: every refresh rewrites all 21
+ * character cells, so a shorter value can never leave old pixels behind. */
+static void stage_padded(oled_ch1116_t *o, uint8_t page, char *b, char *p)
+{
+    while ((size_t)(p - b) < OLED_CH1116_LINE_CHARS) {
+        *p++ = ' ';
+    }
+    *p = '\0';
+    oled_ch1116_stage_line(o, page, b);
+}
 
 const char *oled_ui_page_mode_name(oled_ch1116_t *o, const oled_ui_view_t *v, uint32_t now)
 {
@@ -31,110 +42,86 @@ const char *oled_ui_page_mode_name(oled_ch1116_t *o, const oled_ui_view_t *v, ui
     return "live";
 }
 
-/* The live page, 8 rows x 21 columns. Also used by `OLED show`, so a static
- * text page is the same content the panel shows on its own. */
-
-/* Row 1 only; shared with the short-job repaint below. */
+/* Status line: rewritten when a short job starts, so the panel always says
+ * what the main loop is doing without touching the other three rows. */
 void oled_ui_page_now_row(oled_ch1116_t *o, const oled_ui_view_t *v)
 {
     char  b[OLED_CH1116_LINE_CHARS + 1u];
-    char *p = pm_cmd_sput_s(b, "NOW : ", 6u);
+    char *p = pm_cmd_sput_s(b, "ST=", 3u);
 
-    p = pm_cmd_sput_s(p, v->job, 15u);
-    *p = '\0';
-    oled_ch1116_stage_line(o, 1u, b);
+    p = pm_cmd_sput_s(p, v->job, 12u);
+    stage_padded(o, 3u, b, p);
 }
 
+/* Four-line dashboard, 8 pages x 8 rows. Rows 0..3 carry the live values and
+ * rows 4..7 are written blank every frame:
+ *   MODE=<name> UP=<s>S
+ *   T=<t>C RH=<rh>%
+ *   NTC=<raw> POT=<raw>
+ *   AHT=OK ADC=OK E=<events>
+ */
 void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
 {
     char     b[OLED_CH1116_LINE_CHARS + 1u];
     char    *p;
     uint32_t now = pm_osal_now_ms();
-    pm_i2c1_stats_t st;
+    uint32_t up_s = now / 1000u;
     int32_t  rh10 = 0;
     int32_t  t10  = 0;
     int      have = aht20_reading(&rh10, &t10);
     uint16_t ntc  = 0u;
     uint16_t pot  = 0u;
     int      adc_ok;
-    uint32_t k1   = 0u;
-    uint32_t k2   = 0u;
 
-    /* Row 0: MODE (8) + UP (8). */
+    PM_UNUSED(v);
+    if (up_s > 99999u) {
+        up_s = 99999u;
+    }
+
+    /* Row 0: mode layer name + seconds since boot. */
     p = pm_cmd_sput_s(b, "MODE=", 5u);
-    if (v->live == 0u) {
-        p = pm_cmd_sput_s(p, "OFF", 8u);
-    } else if ((v->hold_until != 0u) &&
-               ((int32_t)(v->hold_until - now) > 0)) {
-        char     m[9];
-        char    *q = m;
-
-        q = pm_cmd_sput_s(q, "STAT", 4u);
-        q = pm_cmd_sput_pad(q, ((v->hold_until - now) + 999u) / 1000u, 2u);
-        *q++ = 'S';
-        *q = '\0';
-        p = pm_cmd_sput_s(p, m, 8u);
-    } else {
-        p = pm_cmd_sput_s(p, "LIVE", 8u);
-    }
-    p = pm_cmd_sput_s(p, "UP=", 3u);
-    p = pm_cmd_sput_pad(p, now / 1000u, 4u);
+    p = pm_cmd_sput_s(p, mode_dev_current_name(), 4u);
+    p = pm_cmd_sput_s(p, " UP=", 4u);
+    p = pm_cmd_sput_pad(p, up_s, 5u);
     *p++ = 'S';
-    *p = '\0';
-    oled_ch1116_stage_line(o, 0u, b);
+    stage_padded(o, 0u, b, p);
 
-    oled_ui_page_now_row(o, v);
+    /* Row 1: AHT20 temperature/humidity in tenths. */
+    p = pm_cmd_sput_s(b, "T=", 2u);
+    p = (have != 0) ? pm_cmd_sput_f1(p, t10) : pm_cmd_sput_s(p, " --.-", 5u);
+    p = pm_cmd_sput_s(p, "C RH=", 5u);
+    p = (have != 0) ? pm_cmd_sput_f1(p, rh10) : pm_cmd_sput_s(p, " --.-", 5u);
+    *p++ = '%';
+    stage_padded(o, 1u, b, p);
 
-    p = pm_cmd_sput_s(b, "LAST: ", 6u);
-    p = pm_cmd_sput_s(p, pm_cmd_out_last(), 15u);
-    *p = '\0';
-    oled_ch1116_stage_line(o, 2u, b);
-
-    p = pm_cmd_sput_s(b, "RH=", 3u);
-    p = (have != 0) ? pm_cmd_sput_f1(p, rh10) : pm_cmd_sput_s(p, "--.-", 4u);
-    p = pm_cmd_sput_s(p, " T=", 3u);
-    p = (have != 0) ? pm_cmd_sput_f1(p, t10) : pm_cmd_sput_s(p, "--.-", 4u);
-    *p++ = 'C';
-    *p = '\0';
-    oled_ch1116_stage_line(o, 3u, b);
-
-    adc_ok = adc_dev_read_now(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
+    /* Row 2: 12-bit ADC raw values from the background sampler. */
+    adc_ok = adc_dev_last(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
     p = pm_cmd_sput_s(b, "NTC=", 4u);
-    if (adc_ok != 0) {
-        p = pm_cmd_sput_pad(p, ntc, 4u);
-    } else {
-        p = pm_cmd_sput_s(p, "----", 4u);
-    }
+    p = (adc_ok != 0) ? pm_cmd_sput_pad(p, ntc, 4u)
+                      : pm_cmd_sput_s(p, "----", 4u);
     p = pm_cmd_sput_s(p, " POT=", 5u);
-    if (adc_ok != 0) {
-        p = pm_cmd_sput_pad(p, pot, 4u);
-    } else {
-        p = pm_cmd_sput_s(p, "----", 4u);
-    }
-    *p = '\0';
-    oled_ch1116_stage_line(o, 4u, b);
+    p = (adc_ok != 0) ? pm_cmd_sput_pad(p, pot, 4u)
+                      : pm_cmd_sput_s(p, "----", 4u);
+    stage_padded(o, 2u, b, p);
 
-    keypad_dev_counts(&k1, &k2);
-    p = pm_cmd_sput_s(b, "K1=", 3u);
-    p = pm_cmd_sput_pad(p, k1, 5u);
-    p = pm_cmd_sput_s(p, " K2=", 4u);
-    p = pm_cmd_sput_pad(p, k2, 5u);
-    *p = '\0';
-    oled_ch1116_stage_line(o, 5u, b);
+    /* Row 3: sensor status + events consumed through the unified entry. */
+    p = pm_cmd_sput_s(b, "AHT=", 4u);
+    p = (have != 0) ? pm_cmd_sput_s(p, "OK", 2u)
+                    : pm_cmd_sput_s(p, "--", 2u);
+    p = pm_cmd_sput_s(p, " ADC=", 5u);
+    p = (adc_ok != 0) ? pm_cmd_sput_s(p, "OK", 2u)
+                      : pm_cmd_sput_s(p, "--", 2u);
+    p = pm_cmd_sput_s(p, " E=", 3u);
+    p = pm_cmd_sput_pad(p, mode_dev_event_count(), 3u);
+    stage_padded(o, 3u, b, p);
 
-    pm_i2c1_stats(&st);
-    p = pm_cmd_sput_s(b, "I2C af=", 7u);
-    p = pm_cmd_sput_pad(p, st.af, 2u);
-    p = pm_cmd_sput_s(p, " berr=", 6u);
-    p = pm_cmd_sput_pad(p, st.berr, 2u);
-    *p = '\0';
-    oled_ch1116_stage_line(o, 6u, b);
-
-    p = pm_cmd_sput_s(b, "LIVE ms=", 8u);
-    p = (v->last_ms != 0u) ? pm_cmd_sput_pad(p, v->last_ms, 3u)
-                           : pm_cmd_sput_s(p, "---", 3u);
-    *p = '\0';
-    oled_ch1116_stage_line(o, 7u, b);
+    /* Rows 4..7 are always blank; the page push writes them too. */
+    b[0] = '\0';
+    p = b;
+    stage_padded(o, 4u, b, p);
+    stage_padded(o, 5u, b, p);
+    stage_padded(o, 6u, b, p);
+    stage_padded(o, 7u, b, p);
 }
 
 void oled_ui_page_dump(cmd_port_t *c, oled_ch1116_t *o, const oled_ui_view_t *v,

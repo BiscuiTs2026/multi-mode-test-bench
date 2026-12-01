@@ -15,13 +15,17 @@
 | 底座复制 | 完成 | `stm32f103-bringup v1.0.0`（`91a4f49`）457 个跟踪文件，四层结构保留 |
 | CubeMX `.ioc` | 完成 | `cubemx/multi_mode_test_bench.ioc`；两轮重载/重生成，应用文件哈希一致 |
 | CubeMX 生成参考 | 完成 | `cubemx/generated/multi_mode_test_bench/`（Src/Inc、CMake、启动/链接；Drivers 已剔除） |
-| 交叉编译（默认 OFF） | 已实测 | Flash 39452 B / 60.20%，RAM 6440 B / 31.45%（`evidence/20261201-d/off-build.log`） |
-| 完整特性版（ON） | 已实测 | Flash 40292 B / 61.48%，RAM 6464 B / 31.56%（`evidence/20261201-d/on-build.log`） |
-| 主机单测 | 已实测 | 238 checks，0 failure（`evidence/20261201-d/host-tests.log`） |
-| 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 WARN（`evidence/20261201-d/layering.log`） |
+| 交叉编译（默认 OFF） | 已实测 | Flash 40976 B / 62.52%，RAM 6592 B / 32.19%（`evidence/20261201-e/off-build.log`） |
+| 完整特性版（ON） | 已实测 | Flash 41812 B / 63.80%，RAM 6616 B / 32.30%（`evidence/20261201-e/on-build.log`） |
+| 主机单测 | 已实测 | 266 checks，0 failure（`evidence/20261201-e/host-tests.log`） |
+| 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 WARN（`evidence/20261201-e/layering.log`） |
 | 模型仓升级 | 已实测（模型仓本地） | `v0.9.0` / `9b9856b`（+ RSF 修正）；主机 772 checks、0 ERROR / 20 WARN、FLASH 29156 B（`evidence/20261201-d/model-*.log`） |
 | RTC/BKP 闭环 | 已实测（主机） | `pm_rtc`/`pm_bkp`/`pm_time` 回灌；`TIME`/`TIMESET`/`PARAM` 命令；LSE 日历与启动计数未上板 |
 | 模式层骨架 | 已实测（主机/编译） | `mode_dev` OnEnter/OnEvent/Tick/OnExit、统一 `mode_dev_post()`、`TEL` 帧；未上板 |
+| OLED 四行仪表盘 | 已实测（编译） | 200 ms 刷新，21 字符整行重写 + 4 行空白；未上板看屏 |
+| 传感器采样服务 | 已实测（主机/编译） | AHT20 沿用后台读取；ADC PA4/PA5 每 200 ms 采样缓存；字段进 `TEL` |
+| USART3 分帧 | 已实测（主机） | `pm_linebuf` 64 B：半帧/粘包/溢出断包 28 项断言；两路串口共用 |
+| 按键与命令统一入口 | 已实测（编译） | 按键边沿与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()` |
 | 业务模式 | 未开始 | 当前只有 IDLE/RUN 两个空壳模式 |
 | CubeMX 生成物与平台层 diff | 完成 | `cubemx/PLATFORM-DIFF.md`；只吸收 LSE，其余保留手写 |
 | LSE 手写使能 | 完成 | `platform/stm32f103/pm_platform.c` 在 72 MHz 后单独开 LSE，失败不回退 |
@@ -71,21 +75,32 @@
 题目要求确定后，在 `src/components/` 与 `src/app/app_wiring.c` 增加模式；
 每模式一条命令/一个状态机，不把业务塞回 `main.c`；新外设优先走 `pm_*` 契约，契约不够先回模型仓改，再升版本。
 
-### 阶段 E：验证与发布（未开始）
+### 阶段 E：常驻闭环（本笔完成，2026-12-01）
 
-- 上板清单：时钟、串口、I2C、ADC、PWM、输入、继电器、超声、OLED；
-- 证据按 `evidence/` 目录登记，人工验收写清方式；
-- 全特性构建体积、单测、检查器三项留日志；
-- 推送远端；连续两次失败即停。
+- [x] OLED 四行仪表盘：模式/上电时间、温湿度、ADC、状态；200 ms 刷新，整行 21 字符 + 4 行空白重写；
+- [x] AHT20 沿用后台读取，ADC PA4/PA5 每 200 ms 采样并缓存；字段进入遥测帧；
+- [x] `pm_linebuf` 64 B 分帧：半帧、粘包、溢出断包；USART2/USART3 共用；
+- [x] 本地按键边沿与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()`；
+- [x] OFF/ON 构建、266 项主机单测、0 ERROR / 4 WARN；
+- [ ] 上板：烧录回读、启动 banner、`TIME`/`TEL`、LSE 起振、看屏验收（随后执行）；
+- [ ] 推送应用仓与模型仓（含 `v0.9.0` 标签），`ls-remote` 核对哈希。
 
-## 4. 验收标准（阶段 D 第一笔）
+### 阶段 F：上板与发布（进行中）
 
-- [x] 模型仓 v0.9.0：772 checks / 0 failure，0 ERROR / 20 WARN，FLASH 29128 B；
-- [x] 应用仓逐字回灌 RTC/BKP/日历，port 为自有实现；
-- [x] `TIME` / `TIMESET` / `PARAM` / `MODE` / `TEL` / `EVENT` 进入命令表；
-- [x] 模式层骨架与统一事件入口落地；
-- [x] OFF/ON 构建、238 项主机单测、0 ERROR / 4 WARN；
-- [ ] LSE 与备份域上板验证（未验证）。
+- [ ] STM32_Programmer_CLI 下载并 `-v` 回读校验；
+- [ ] 串口抓 banner、`TIME`、`TEL`、`LSE` 状态；
+- [ ] 能实测的项改口径并登记 `evidence/`。
+
+## 4. 验收标准（阶段 E）
+
+- [x] OFF/ON 构建：40976/6592、41812/6616 B；
+- [x] 主机单测 266 checks / 0 failure；
+- [x] 分层检查 0 ERROR / 4 WARN；
+- [x] OLED 四行仪表盘 200 ms 整行重写；
+- [x] ADC 后台采样 + AHT20 字段进 `TEL`；
+- [x] `pm_linebuf` 半帧/粘包/断包测试；
+- [x] 按键与 `MODE`/`SET`/`GET` 统一入口；
+- [ ] 上板与推送（进行中）。
 
 ## 5. 风险与停点
 

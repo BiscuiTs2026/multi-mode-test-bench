@@ -1,7 +1,7 @@
 /*
  * oled_ui_job.c - CH1116 screen job state machine (component layer).
  *
- * S9b move: state, command handling, the 500 ms refresh and the boot sequence
+ * S9b move: state, command handling, the 200 ms refresh and the boot sequence
  * come from src/app/main.c unchanged except for their state source. Page
  * content lives in oled_ui_page.c and is built from an internal view.
  *
@@ -23,7 +23,7 @@
 #include "oled_ch1116.h"
 #include "oled_ui_page.h"
 
-#define OLED_LIVE_PERIOD_MS 500u
+#define OLED_LIVE_PERIOD_MS 200u
 
 /* Live is the default after boot. A static screen holds the panel for this long
  * by pushing the two next-due timestamps forward; `OLED off` clears live. */
@@ -131,8 +131,8 @@ static void oled_view(oled_ui_view_t *v)
 }
 
 /* A DIST echo window (~20 ms) or an AHT conversion (80 ms) is far shorter than
- * the 500 ms page period, so a normal frame would almost never show it. Repaint
- * row 1 alone at job start: one page is one I2C transaction (~12 ms), so it
+ * the 200 ms page period, so a normal frame would almost never show it. Repaint
+ * row 3 alone at job start: one page is one I2C transaction (~12 ms), so it
  * still finishes well before the AHT read. Never called from the refresh tick
  * and never in the middle of another panel job. */
 void oled_ui_now_row(void)
@@ -151,7 +151,7 @@ void oled_ui_now_row(void)
     }
     oled_view(&v);
     oled_ui_page_now_row(&s_oled, &v);
-    if (oled_ch1116_start_text(&s_oled, 1u, 1u) != 0) {
+    if (oled_ch1116_start_text(&s_oled, 3u, 1u) != 0) {
         return;
     }
     s_oled_req      = s_oled_live_port;
@@ -433,7 +433,7 @@ void oled_ui_service(void)
     pm_cmd_out_tx_str(c, "\r\n");
 }
 
-/* Called once per main loop iteration. One refresh per 500 ms; when the panel
+/* Called once per main loop iteration. One refresh per 200 ms; when the panel
  * is still busy the period is skipped, never queued. */
 static void oled_live_tick(uint32_t now)
 {
@@ -458,7 +458,7 @@ static void oled_live_tick(uint32_t now)
  * second, reusing the manual path (no second copy of the sequence). It is
  * offset half an OLED period from the display refresh, so the 10 us pulse and
  * the <=23 ms echo window sit in the gap between two page transfers. The result
- * goes into the DIST last-value slots and the next refresh (<=500 ms later)
+ * goes into the DIST last-value slots and the next refresh (<=200 ms later)
  * stages it; a measurement that is still in flight just skips this period. */
 static void oled_dist_tick(uint32_t now)
 {

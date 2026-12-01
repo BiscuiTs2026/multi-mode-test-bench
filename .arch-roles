@@ -21,6 +21,8 @@ src/port/*           = bsp
 src/osal/*           = osal
 # 硬件无关模型（GPIO/UART/环形缓冲/事件）
 src/core/*           = components
+# 公共纯逻辑（日历换算、命令分帧），任何层可用，不参与依赖排序
+src/common/*         = common
 # 器件驱动：CH1116 OLED，总线访问由回调注入
 src/components/*     = components
 # 公共契约头：类型、常量、函数原型，任何层可包含

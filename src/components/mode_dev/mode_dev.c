@@ -2,20 +2,29 @@
  * mode_dev.c - fixed event queue, mode table and the minimal telemetry frame.
  *
  * Frame (one line, key=value, CRLF terminated):
- *   TEL seq=<n> up=<ms> mode=<id> name=<NAME> now=<epoch> ev=<count>
+ *   TEL seq=<n> up=<ms> mode=<id> name=<NAME> [now=<epoch>]
+ *       rh10=<v> t10=<v> ntc=<v> pot=<v> ev=<count>
  *
- * `now` is omitted when the caller did not supply an epoch source.
+ * rh10/t10 are tenths (456 = 45.6); ntc/pot are 12-bit raw values. A field
+ * that has no sample yet is -1, so the frame stays numeric and parseable.
  */
 #include "mode_dev.h"
 
+#include "aht20_dev.h"
+#include "adc_dev.h"
 #include "pm_cmd.h"
 #include "pm_cmd_out.h"
 #include "pm_osal.h"
 
+#include <stddef.h>
+
 #define MODE_COUNT       2u
 #define MODE_EVTQ_DEPTH  8u
-#define MODE_TEL_MS      1000u
-#define MODE_REPLY_MAX   96u
+#define MODE_TEL_MS_DEF  1000u
+#define MODE_TEL_MS_MIN  100u
+#define MODE_TEL_MS_MAX  10000u
+#define MODE_PARAM_DEF   0u
+#define MODE_REPLY_MAX   192u
 
 struct mode_dev {
     uint8_t  index;
@@ -26,6 +35,8 @@ struct mode_dev {
     uint32_t events;
     uint32_t dropped;
     uint32_t next_tel_ms;
+    uint32_t tel_ms;
+    uint32_t param;
     uint32_t (*epoch_fn)(void);
 };
 
@@ -175,9 +186,46 @@ static void dispatch(const mode_evt_t *e, uint32_t now_ms)
     }
 }
 
+static char *put_i32(char *p, int32_t v)
+{
+    if (v < 0) {
+        *p++ = '-';
+        return pm_cmd_sput_u32(p, (uint32_t)(-v));
+    }
+    return pm_cmd_sput_u32(p, (uint32_t)v);
+}
+
+/* Parses "<name> <u32>" into a short name and a value. Returns 1 on success. */
+static int parse_name_value(const char *s, char *name, size_t cap, uint32_t *v)
+{
+    size_t n = 0u;
+
+    while (*s == ' ') {
+        s++;
+    }
+    while ((*s != '\0') && (*s != ' ') && (n + 1u < cap)) {
+        name[n] = *s++;
+        n++;
+    }
+    name[n] = '\0';
+    if (n == 0u) {
+        return 0;
+    }
+    while (*s == ' ') {
+        s++;
+    }
+    return pm_cmd_parse_u32(s, v);
+}
+
 static void tel_emit(uint32_t now_ms)
 {
     char *p = s_reply;
+    int32_t  rh10 = 0;
+    int32_t  t10 = 0;
+    int      aht = aht20_reading(&rh10, &t10);
+    uint16_t ntc = 0u;
+    uint16_t pot = 0u;
+    int      adc = adc_dev_last(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
 
     p = put_s(p, "TEL seq=");
     p = pm_cmd_sput_u32(p, ++s_dev.seq);
@@ -191,6 +239,14 @@ static void tel_emit(uint32_t now_ms)
         p = put_s(p, " now=");
         p = pm_cmd_sput_u32(p, s_dev.epoch_fn());
     }
+    p = put_s(p, " rh10=");
+    p = (aht != 0) ? put_i32(p, rh10) : put_i32(p, -1);
+    p = put_s(p, " t10=");
+    p = (aht != 0) ? put_i32(p, t10) : put_i32(p, -1);
+    p = put_s(p, " ntc=");
+    p = (adc != 0) ? put_i32(p, (int32_t)ntc) : put_i32(p, -1);
+    p = put_s(p, " pot=");
+    p = (adc != 0) ? put_i32(p, (int32_t)pot) : put_i32(p, -1);
     p = put_s(p, " ev=");
     p = pm_cmd_sput_u32(p, s_dev.events);
     p = put_s(p, "\r\n");
@@ -211,6 +267,8 @@ void mode_dev_init(uint32_t (*epoch_fn)(void))
     s_dev.events = 0u;
     s_dev.dropped = 0u;
     s_dev.next_tel_ms = now_ms;
+    s_dev.tel_ms = MODE_TEL_MS_DEF;
+    s_dev.param = MODE_PARAM_DEF;
     s_dev.epoch_fn = epoch_fn;
 
     mode_enter(0u, now_ms);
@@ -252,8 +310,8 @@ void mode_dev_tick(uint32_t now_ms)
         s_modes[s_dev.index].tick(&s_dev, now_ms);
     }
 
-    if ((uint32_t)(now_ms - s_dev.next_tel_ms) >= MODE_TEL_MS) {
-        s_dev.next_tel_ms = now_ms + MODE_TEL_MS;
+    if ((uint32_t)(now_ms - s_dev.next_tel_ms) >= s_dev.tel_ms) {
+        s_dev.next_tel_ms = now_ms + s_dev.tel_ms;
         tel_emit(now_ms);
     }
 }
@@ -283,11 +341,92 @@ const char *mode_dev_cmd(const char *line)
         if (!pm_cmd_parse_u32(rest, &v) || (v >= MODE_COUNT)) {
             return "MODE err=range\r\n";
         }
+        (void)mode_dev_post(MODE_EVT_CMD, MODE_CMD_ARG(MODE_CMD_MODE, v));
         if ((uint8_t)v != s_dev.index) {
             mode_exit(s_dev.index, pm_osal_now_ms());
             mode_enter((uint8_t)v, pm_osal_now_ms());
         }
         return "MODE ok\r\n";
+    }
+    if (pm_cmd_ci_starts(line, "SET ", &rest)) {
+        char     name[8];
+        uint32_t val = 0u;
+
+        if (!parse_name_value(rest, name, sizeof(name), &val)) {
+            return "SET err=usage\r\n";
+        }
+        if (pm_cmd_ci_equal(name, "tel")) {
+            if ((val < MODE_TEL_MS_MIN) || (val > MODE_TEL_MS_MAX)) {
+                return "SET err=range tel=100..10000\r\n";
+            }
+            s_dev.tel_ms = val;
+            s_dev.next_tel_ms = pm_osal_now_ms();
+        } else if (pm_cmd_ci_equal(name, "thr")) {
+            s_dev.param = val;
+        } else if (pm_cmd_ci_equal(name, "mode")) {
+            if (val >= MODE_COUNT) {
+                return "SET err=range mode=0..1\r\n";
+            }
+            if ((uint8_t)val != s_dev.index) {
+                mode_exit(s_dev.index, pm_osal_now_ms());
+                mode_enter((uint8_t)val, pm_osal_now_ms());
+            }
+        } else {
+            return "SET err=name\r\n";
+        }
+        (void)mode_dev_post(MODE_EVT_CMD, MODE_CMD_ARG(MODE_CMD_SET, val));
+        p = s_reply;
+        p = put_s(p, "SET ok ");
+        p = put_s(p, name);
+        p = put_s(p, "=");
+        p = pm_cmd_sput_u32(p, val);
+        p = put_s(p, "\r\n");
+        *p = '\0';
+        return s_reply;
+    }
+    if (pm_cmd_ci_equal(line, "GET")) {
+        p = s_reply;
+        p = put_s(p, "GET tel=");
+        p = pm_cmd_sput_u32(p, s_dev.tel_ms);
+        p = put_s(p, " thr=");
+        p = pm_cmd_sput_u32(p, s_dev.param);
+        p = put_s(p, " mode=");
+        p = pm_cmd_sput_u32(p, s_dev.index);
+        p = put_s(p, " name=");
+        p = put_s(p, s_modes[s_dev.index].name);
+        p = put_s(p, " up=");
+        p = pm_cmd_sput_u32(p, pm_osal_now_ms());
+        p = put_s(p, " ev=");
+        p = pm_cmd_sput_u32(p, s_dev.events);
+        p = put_s(p, "\r\n");
+        *p = '\0';
+        (void)mode_dev_post(MODE_EVT_CMD, MODE_CMD_ARG(MODE_CMD_GET, 0u));
+        return s_reply;
+    }
+    if (pm_cmd_ci_starts(line, "GET ", &rest)) {
+        while (*rest == ' ') {
+            rest++;
+        }
+        if (pm_cmd_ci_equal(rest, "tel")) {
+            v = s_dev.tel_ms;
+        } else if (pm_cmd_ci_equal(rest, "thr")) {
+            v = s_dev.param;
+        } else if (pm_cmd_ci_equal(rest, "mode")) {
+            v = s_dev.index;
+        } else if (pm_cmd_ci_equal(rest, "up")) {
+            v = pm_osal_now_ms();
+        } else {
+            return "GET err=name\r\n";
+        }
+        (void)mode_dev_post(MODE_EVT_CMD, MODE_CMD_ARG(MODE_CMD_GET, 0u));
+        p = s_reply;
+        p = put_s(p, "GET ");
+        p = put_s(p, rest);
+        p = put_s(p, "=");
+        p = pm_cmd_sput_u32(p, v);
+        p = put_s(p, "\r\n");
+        *p = '\0';
+        return s_reply;
     }
     if (pm_cmd_ci_equal(line, "TEL")) {
         tel_emit(pm_osal_now_ms());
@@ -316,4 +455,9 @@ const char *mode_dev_current_name(void)
         return "NONE";
     }
     return s_modes[s_dev.index].name;
+}
+
+uint32_t mode_dev_event_count(void)
+{
+    return s_dev.events;
 }

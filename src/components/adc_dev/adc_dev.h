@@ -29,4 +29,11 @@ uint32_t adc_dev_to_mv(uint16_t raw);   // arch-allow: plain C prototype, not an
  * a stale or zero value. */
 int adc_dev_read_now(uint16_t *ntc, uint16_t *pot);   // arch-allow: plain C prototype, not an SPL call
 
+/* Background sampler: one PA5+PA4 pair every 200 ms. Failures keep the last
+ * good pair, so the dashboard never shows a half-updated sample. */
+void adc_dev_service(uint32_t now);   // arch-allow: plain C prototype, not an SPL call
+
+/* Last good background sample. 1 = values valid, 0 = no sample yet. */
+int adc_dev_last(uint16_t *ntc, uint16_t *pot);   // arch-allow: plain C prototype, not an SPL call
+
 #endif /* ADC_DEV_H */

@@ -12,15 +12,12 @@
 #include <stdint.h>
 
 #include "pm_uart.h"
+#include "pm_linebuf.h"
 
 /* Command channel state; the parser itself lives in the entry glue. */
-#define CMD_LINE_MAX 48u
-
 typedef struct {
-    pm_uart_t *port;
-    char       line[CMD_LINE_MAX];
-    size_t     len;
-    uint32_t   last_ms;    /* last byte seen on this port, for idle flush */
+    pm_uart_t   *port;
+    pm_linebuf_t linebuf;
 } cmd_port_t;
 
 /* Registers the debug port and the port whose replies are mirrored onto it.

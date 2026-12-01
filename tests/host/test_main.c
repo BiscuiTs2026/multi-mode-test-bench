@@ -19,6 +19,7 @@
 #include "pm_time.h"
 #include "pm_rtc.h"
 #include "pm_bkp.h"
+#include "pm_linebuf.h"
 
 void host_time_advance(uint32_t ms);
 void host_time_reset(void);
@@ -725,6 +726,61 @@ static void test_bkp(void)
     CHECK(mock_bkp_value(0u, 0u) == 0xBEEFu);
 }
 
+/* --------------------------------------------------------------- linebuf */
+
+static void test_linebuf(void)
+{
+    pm_linebuf_t lb;
+    const char  *line = NULL;
+    uint32_t     i;
+    int          r = 0;
+
+    pm_linebuf_init(&lb);
+
+    /* Half frame: four bytes, no terminator yet. */
+    CHECK(pm_linebuf_feed(&lb, 'P', 10u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 'I', 11u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 'N', 12u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 'G', 13u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, '\r', 14u, &line) == 1);
+    CHECK(strcmp(line, "PING") == 0);
+    CHECK(pm_linebuf_feed(&lb, '\n', 14u, &line) == 0);   /* paired LF swallowed */
+
+    /* Sticky: two commands in one byte stream. */
+    CHECK(pm_linebuf_feed(&lb, 'A', 20u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 'B', 21u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, '\n', 22u, &line) == 1);
+    CHECK(strcmp(line, "AB") == 0);
+    CHECK(pm_linebuf_feed(&lb, 'C', 23u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, '\r', 24u, &line) == 1);
+    CHECK(strcmp(line, "C") == 0);
+
+    /* Noise: control bytes and DEL are dropped, the command survives. */
+    CHECK(pm_linebuf_feed(&lb, 0x01u, 30u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 0x7Fu, 31u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 'X', 32u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, '\n', 33u, &line) == 1);
+    CHECK(strcmp(line, "X") == 0);
+
+    /* Idle flush: a BLE client that sends no terminator. */
+    CHECK(pm_linebuf_feed(&lb, 'A', 100u, &line) == 0);
+    CHECK(pm_linebuf_feed(&lb, 'H', 110u, &line) == 0);
+    CHECK(pm_linebuf_idle(&lb, 150u, 100u, &line) == 0);
+    CHECK(pm_linebuf_idle(&lb, 210u, 100u, &line) == 1);
+    CHECK(strcmp(line, "AH") == 0);
+
+    /* Broken frame: overflow is reported and must not be executed. */
+    for (i = 0u; i < (PM_LINEBUF_MAX + 16u); i++) {
+        r = pm_linebuf_feed(&lb, 'Z', 300u + i, &line);
+    }
+    CHECK(r == 0);
+    CHECK(pm_linebuf_feed(&lb, '\n', 400u, &line) == 2);
+    CHECK(pm_linebuf_idle(&lb, 1000u, 100u, &line) == 0);
+
+    pm_linebuf_init(&lb);
+    CHECK(strcmp(pm_linebuf_str(&lb), "") == 0);
+}
+
 int main(void)
 {
     test_ringbuf();
@@ -740,6 +796,7 @@ int main(void)
     test_time();
     test_rtc();
     test_bkp();
+    test_linebuf();
 
     printf("\n%d checks, %d failure(s)\n", s_checks, s_failures);
     return (s_failures == 0) ? 0 : 1;

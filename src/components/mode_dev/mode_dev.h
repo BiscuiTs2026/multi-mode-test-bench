@@ -15,10 +15,20 @@ typedef struct mode_dev mode_dev_t;
 
 typedef enum {
     MODE_EVT_NONE = 0,
-    MODE_EVT_KEY = 1,   /* arg = key id */
-    MODE_EVT_CMD = 2,   /* arg = command token */
+    MODE_EVT_KEY = 1,   /* arg = MODE_KEY_ARG(id, pressed) */
+    MODE_EVT_CMD = 2,   /* arg = MODE_CMD_ARG(cmd_id, value) */
     MODE_EVT_USER = 16  /* application-defined events start here */
 } mode_evt_id_t;
+
+/* Command ids carried by MODE_EVT_CMD. */
+#define MODE_CMD_SET  1u
+#define MODE_CMD_GET  2u
+#define MODE_CMD_MODE 3u
+
+#define MODE_KEY_ARG(id, pressed) \
+    (((uint32_t)(id) & 0xFFu) | ((pressed) ? 0x100u : 0u))
+#define MODE_CMD_ARG(id, value) \
+    (((uint32_t)(id) & 0xFFu) | ((uint32_t)(value) << 8))
 
 typedef struct {
     mode_evt_id_t id;
@@ -45,10 +55,12 @@ int mode_dev_post(mode_evt_id_t id, uint32_t arg);
  * frame every 1000 ms. */
 void mode_dev_tick(uint32_t now_ms);
 
-/* MODE [n] / TEL / EVENT <id> <arg>. NULL when the line is not ours. */
+/* MODE [n] / SET <tel|thr|mode> <v> / GET [tel|thr|mode|up] / TEL /
+ * EVENT <id> [arg]. NULL when the line is not ours. */
 const char *mode_dev_cmd(const char *line);
 
 uint8_t     mode_dev_current(void);
 const char *mode_dev_current_name(void);
+uint32_t    mode_dev_event_count(void);
 
 #endif /* MODE_DEV_H */

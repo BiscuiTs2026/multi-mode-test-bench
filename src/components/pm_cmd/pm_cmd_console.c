@@ -38,26 +38,18 @@ static pm_cmd_console_t *s_self;
 
 static void console_feed(cmd_port_t *c, const uint8_t *d, size_t n)
 {
-    size_t i;
+    uint32_t now = pm_osal_now_ms();
+    size_t   i;
 
     s_rx_total += (uint32_t)n;
-    c->last_ms = pm_osal_now_ms();
     for (i = 0u; i < n; i++) {
-        uint8_t b = d[i];
+        const char *line = NULL;
+        int r = pm_linebuf_feed(&c->linebuf, d[i], now, &line);
 
-        if ((b == (uint8_t)'\r') || (b == (uint8_t)'\n')) {
-            if (c->len != 0u) {
-                c->line[c->len] = '\0';
-                s_self->execute(c, c->line);
-                c->len = 0u;
-            }
-            continue;
-        }
-        if ((b >= 0x20u) && (b < 0x7Fu)) {
-            if (c->len < (CMD_LINE_MAX - 1u)) {
-                c->line[c->len] = (char)b;
-                c->len++;
-            }
+        if (r == 1) {
+            s_self->execute(c, line);       /* half/sticky frames split here */
+        } else if (r == 2) {
+            pm_cmd_out_uart_write_str("CMD drop=overflow\r\n");
         }
     }
 }
@@ -96,6 +88,8 @@ int pm_cmd_console_init(pm_cmd_console_t *out, uint8_t debug_hw, uint8_t bt_hw)
     s_bt_hw = bt_hw;
     s_debug.port = &s_uart;
     s_ble.port   = &s_bt;
+    pm_linebuf_init(&s_debug.linebuf);
+    pm_linebuf_init(&s_ble.linebuf);
 
     out->debug_uart = &s_uart;
     out->bt_uart    = &s_bt;
@@ -170,12 +164,14 @@ void pm_cmd_console_service_bt(void)
 
 static void console_flush_idle(cmd_port_t *c, uint32_t now)
 {
-    if ((c->len == 0u) || ((uint32_t)(now - c->last_ms) < CMD_IDLE_MS)) {
-        return;
+    const char *line = NULL;
+    int r = pm_linebuf_idle(&c->linebuf, now, CMD_IDLE_MS, &line);
+
+    if (r == 1) {
+        s_self->execute(c, line);
+    } else if (r == 2) {
+        pm_cmd_out_uart_write_str("CMD drop=overflow\r\n");
     }
-    c->line[c->len] = '\0';
-    c->len = 0u;
-    s_self->execute(c, c->line);
 }
 
 void pm_cmd_console_flush_idle(uint32_t now)

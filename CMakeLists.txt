@@ -53,6 +53,7 @@ add_library(pm_core STATIC
     src/core/pm_uart.c
     src/core/pm_cmd.c
     src/core/pm_cmd_table.c
+    src/common/pm_linebuf.c
     src/common/pm_pwm_math.c
     src/common/pm_time.c
     src/common/pm_timer.c

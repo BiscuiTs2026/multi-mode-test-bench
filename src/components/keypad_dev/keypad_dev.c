@@ -8,6 +8,8 @@
  */
 #include "keypad_dev.h"
 
+#include "mode_dev.h"
+
 #define KEY_DEBOUNCE_MS 20u
 
 /* Same values as the entry layer's output config; kept local so the component
@@ -88,6 +90,10 @@ void keypad_dev_service(uint32_t now)
                 s_press[i]++;
                 s_last = (int)i;
             }
+            /* Local keys enter the mode layer through the same queue as the
+             * MODE/SET/GET commands; no mode-specific code lives in the keypad. */
+            (void)mode_dev_post(MODE_EVT_KEY,
+                                MODE_KEY_ARG((uint8_t)i, (int)pressed));
             (void)pm_gpio_write(k->led,
                                 (pressed != 0u) ? PM_GPIO_LEVEL_HIGH
                                                 : PM_GPIO_LEVEL_LOW);

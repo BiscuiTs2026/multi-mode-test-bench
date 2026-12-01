@@ -146,8 +146,7 @@ int main(void)
          * idle flush and the AHT window immediately. */
         t = pm_osal_now_ms();
         pm_cmd_console_flush_idle(t);
-        aht20_bg_tick(t);
-        aht20_service(t);
+        aht20_bg_tick(t); aht20_service(t); adc_dev_service(t);
         sonar_dev_service(t);
         oled_ui_service(); mode_dev_tick(now);
         oled_ui_live_tick(pm_osal_now_ms());

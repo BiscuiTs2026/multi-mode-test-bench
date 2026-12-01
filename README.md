@@ -21,7 +21,7 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 
 一套按"接口契约优先"方式组织的 STM32F1 外设代码：上层只依赖 `include/pm/` 里的公共 API，芯片相关的一切都收敛在 port 层。目标是换板子只改一张引脚表，换芯片只换一个 port 目录，核心逻辑永远能在主机上跑单测。
 
-当前处于 **上板验证阶段**：`pm_*` 契约层覆盖 GPIO、UART、PWM、输入侧、继电器、电机与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`）。原先留在 APP 胶水里的部分已在 S3–S10 拆分中下沉：USART2/USART3 共享解析与空闲帧判定在 `src/components/pm_cmd/`，`HELP`/`PING`/`STAT`/`I2C` 回包在 `src/components/sys_cmds/`，AHT20 在 `src/components/aht20_dev/`，OLED 调度与显示在 `src/components/oled_ui/`、`oled_ch1116/`，测距作业在 `src/components/sonar_dev/`（默认 OFF、`DIST` 回 `disabled`；`PM_ENABLE_SONAR=ON` 时可用，见验证状态表）；`src/app/main.c` 只剩初始化、主循环与钩子绑定。
+当前处于 **上板验证阶段**：`pm_*` 契约层覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）。原先留在 APP 胶水里的部分已在 S3–S10 拆分中下沉：USART2/USART3 共享解析与空闲帧判定在 `src/components/pm_cmd/`（`pm_linebuf` 分帧：半帧、粘包、溢出断包），`HELP`/`PING`/`STAT`/`I2C` 回包在 `src/components/sys_cmds/`，AHT20 在 `src/components/aht20_dev/`，ADC 后台采样在 `src/components/adc_dev/`，OLED 四行仪表盘在 `src/components/oled_ui/`、`oled_ch1116/`，模式层与遥测在 `src/components/mode_dev/`，日历/BKP 在 `src/components/rtc_dev/`；测距作业在 `src/components/sonar_dev/`（默认 OFF、`DIST` 回 `disabled`；`PM_ENABLE_SONAR=ON` 时可用，见验证状态表）；`src/app/main.c` 只剩初始化、主循环与钩子绑定。
 
 ---
 
@@ -32,9 +32,9 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | 项目 | 状态 | 证据 / 数字 |
 | --- | --- | --- |
 | 交叉编译 | 通过（本树已实测） | `arm-none-eabi-gcc 14.3.1`，`-Wall -Wextra -Wshadow`，项目代码无警告 |
-| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **39452 B / 64 KB（60.20%）**，RAM **6440 B / 20 KB（31.45%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **40292 B / 64 KB（61.48%）**，RAM **6464 B / 20 KB（31.56%）**（`evidence/20261201-d/off-build.log`、`on-build.log`，2026-12-01 阶段 D；较阶段 C 的 35164/6024 与 36000/6048 分别 +4288/+416 与 +4292/+416） |
-| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 39452 B；ON 40292 B）、`.hex`、`.map` |
-| 主机单测 | 通过（本树已实测） | 238 项断言，0 失败（MSVC 19.51，C11；`evidence/20261201-d/host-tests.log`，2026-12-01） |
+| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **40976 B / 64 KB（62.52%）**，RAM **6592 B / 20 KB（32.19%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **41812 B / 64 KB（63.80%）**，RAM **6616 B / 20 KB（32.30%）**（`evidence/20261201-e/off-build.log`、`on-build.log`，2026-12-01 阶段 E；较阶段 D 的 39452/6440 与 40292/6464 分别 +1524/+152 与 +1520/+152） |
+| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 40976 B；ON 41812 B）、`.hex`、`.map` |
+| 主机单测 | 通过（本树已实测） | 266 项断言，0 失败（MSVC 19.51，C11；`evidence/20261201-e/host-tests.log`，2026-12-01） |
 | 动态分配 | 不存在 | `nm` 中无 `malloc` / `free` / `_sbrk` |
 | 时钟 | 72 MHz | `RCC_CFGR = 0x001D040A`（HSE+PLL×9、APB1÷2）；banner `core clock = 72000000 Hz`（§2） |
 | USART2 调试口 | 通过 | 115200 8N1 双向收发，`hb` 每秒一行（§5） |
@@ -128,7 +128,7 @@ cmake --build build-host --config Debug
 ./build-host/Debug/pm_host_tests.exe
 ```
 
-输出形如 `238 checks, 0 failure(s)`，退出码 0 表示全过（数字取自 `evidence/20261201-d/host-tests.log`，2026-12-01；新增测试时同步更新此处）。
+输出形如 `266 checks, 0 failure(s)`，退出码 0 表示全过（数字取自 `evidence/20261201-e/host-tests.log`，2026-12-01；新增测试时同步更新此处）。
 
 ---
 
@@ -161,11 +161,11 @@ python tools/check_layering.py . --glue-max-lines 86                 # 扫描
 
 ## 命令接口
 
-USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，两路完全等价**：命令大小写不敏感；行尾 `\r` / `\n` 可带可不带，不带时空闲 **100 ms** 自动提交；**任何命令都必有一条回包**（未知命令回 `ERR unknown=<原文>`），回包是单行 `KEY=value`，以 `\r\n` 结尾。
+USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，两路完全等价**：命令大小写不敏感；行尾 `\r` / `\n` 可带可不带，不带时空闲 **100 ms** 自动提交；**任何命令都必有一条回包**（未知命令回 `ERR unknown=<原文>`），回包是单行 `KEY=value`，以 `\r\n` 结尾。每路 UART 有独立 RX 环形缓冲，`pm_linebuf` 负责拆帧：半帧跨多次读取保留、一次读取里的多条命令按 CR/LF 逐条执行、超过 64 B 的断包整条丢弃并回 `CMD drop=overflow`。
 
 | 命令 | 作用 |
 | --- | --- |
-| `HELP` | 列出全部命令（21 行；新增 6 行未上板量字节，旧 15 行为 ON 660 B / OFF 654 B） |
+| `HELP` | 列出全部命令（23 行；新增 8 行未上板量字节，旧 15 行为 ON 660 B / OFF 654 B） |
 | `PING` | 回 `PONG` |
 | `STAT` | 时钟、运行秒数、按键计数、串口累计字节 |
 | `I2C` | 扫描 I2C1，列 8 位写地址（本板 `0x70`、`0x7A`） |
@@ -182,9 +182,11 @@ USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，�
 | `TIMESET <epoch>` | 把 RTC 设为 2000-01-01 起的秒数；`0` 与非法值回 `TIMESET err` |
 | `PARAM` / `PARAM SET <u32>` | 读/写备份域里的一个 32 位参数（`BKP_DR3/DR4`），并显示启动次数 `boot` |
 | `MODE` / `MODE <n>` | 显示或切换模式（内置 `0=IDLE`、`1=RUN`），切换时打印 `MODE enter/exit` |
-| `TEL` | 立即输出一帧 `TEL seq= up= mode= name= now= ev=` 遥测行 |
-| `EVENT <id> [arg]` | 统一事件入口：把事件投进模式队列，下一轮 `mode_dev_tick()` 消费 |
-| `OLED on\|off\|clear\|test\|show\|frame\|col\|live\|dump` | 显示开关、清屏、测试页、静态文字、边框图案、列偏移、500 ms live（live 期间 1 Hz 自动测距仅在 `PM_ENABLE_SONAR=ON` 时启用） |
+| `SET <tel\|thr\|mode> <v>` | 设置遥测周期（100–10000 ms）、32 位阈值或模式；成功回 `SET ok <name>=<v>`，同时投一条 `MODE_EVT_CMD` |
+| `GET [tel\|thr\|mode\|up]` | 读回设置或运行毫秒；不带参数返回一行汇总，同时投一条 `MODE_EVT_CMD` |
+| `TEL` | 立即输出一帧 `TEL seq= up= mode= name= now= rh10= t10= ntc= pot= ev=` 遥测行（无采样的字段为 `-1`） |
+| `EVENT <id> [arg]` | 统一事件入口：把事件投进模式队列，下一轮 `mode_dev_tick()` 消费；本地按键也走同一队列 |
+| `OLED on\|off\|clear\|test\|show\|frame\|col\|live\|dump` | 显示开关、清屏、测试页、静态文字、边框图案、列偏移、**200 ms 四行仪表盘**（模式/上电时间、温湿度、ADC、状态；live 期间 1 Hz 自动测距仅在 `PM_ENABLE_SONAR=ON` 时启用） |
 
 参数、成功/失败回包原文、是否改变设备状态、蓝牙端的判读陷阱（回包被拆成多个气泡等），见 **[docs/PROTOCOL.md](docs/PROTOCOL.md)**。
 

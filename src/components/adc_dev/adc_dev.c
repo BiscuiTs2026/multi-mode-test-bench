@@ -3,12 +3,20 @@
  * (split step S7b).
  *
  * Sampling itself is pm_adc1_sample(); this file owns the reply formatting and
- * the "sample the two channels in this order" policy. There is no background
- * timer on purpose: the page samples while it paints, as before.
+ * the "sample the two channels in this order" policy. A 200 ms background
+ * service fills the cache used by the dashboard and the telemetry frame; the
+ * ADC command still samples on demand.
  */
 #include "adc_dev.h"
 
 #include "pm_adc1.h"
+
+#define ADC_DEV_PERIOD_MS 200u
+
+static uint16_t s_last_ntc;
+static uint16_t s_last_pot;
+static uint8_t  s_have;
+static uint32_t s_next_ms;
 
 void adc_dev_boot(void)
 {
@@ -76,4 +84,37 @@ void adc_dev_cmd(cmd_port_t *c)
     pm_cmd_out_tx_str(c, " ntc_mv=");
     pm_cmd_out_tx_u32(c, adc_dev_to_mv(ntc));
     pm_cmd_out_tx_str(c, " vref=3300\r\n");
+}
+
+void adc_dev_service(uint32_t now)
+{
+    uint16_t ntc = 0u;
+    uint16_t pot = 0u;
+
+    if ((int32_t)(now - s_next_ms) < 0) {
+        return;
+    }
+    s_next_ms = now + ADC_DEV_PERIOD_MS;
+    if (pm_adc1_ready() == 0) {
+        return;
+    }
+    if (adc_dev_read_now(&ntc, &pot) != 0) {
+        s_last_ntc = ntc;
+        s_last_pot = pot;
+        s_have = 1u;
+    }
+}
+
+int adc_dev_last(uint16_t *ntc, uint16_t *pot)
+{
+    if (s_have == 0u) {
+        return 0;
+    }
+    if (ntc != NULL) {
+        *ntc = s_last_ntc;
+    }
+    if (pot != NULL) {
+        *pot = s_last_pot;
+    }
+    return 1;
 }
