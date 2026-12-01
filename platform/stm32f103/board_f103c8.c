@@ -13,6 +13,7 @@ static const pm_f1_gpio_map_t s_gpio_map[BOARD_GPIO_COUNT] = {
     [BOARD_GPIO_KEY1]      = { GPIOB, GPIO_PIN_12 },
     [BOARD_GPIO_KEY2]      = { GPIOB, GPIO_PIN_13 },
     [BOARD_GPIO_RELAY]     = { GPIOB, GPIO_PIN_5 },
+    [BOARD_GPIO_HEARTBEAT] = { GPIOA, GPIO_PIN_12 },
 };
 
 const pm_f1_gpio_ctx_t pm_f1_gpio_ctx = {

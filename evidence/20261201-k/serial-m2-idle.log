@@ -1,0 +1,15 @@
+﻿### CMD MODE 2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+TEL seq=22 up=21101 mode=2 name=M2 now=849445793 rh10=518 t10=210 ntc=2304 pot=2450 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+### CMD M2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=100,100,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

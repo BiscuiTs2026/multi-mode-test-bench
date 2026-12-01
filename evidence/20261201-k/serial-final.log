@@ -1,0 +1,24 @@
+﻿### CMD MODE 0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE exit=M2
+MODE enter=IDLE
+MODE ok
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=42 up=41101 mode=0 name=IDLE now=849445813 rh10=518 t10=210 ntc=2306 pot=2451 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=   41S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2306 POT=2451    
+OLED L3=IDLE HB=   2 E=  2   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

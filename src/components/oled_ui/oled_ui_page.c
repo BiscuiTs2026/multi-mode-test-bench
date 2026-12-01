@@ -14,13 +14,11 @@
 #include "pm_osal.h"
 #include "adc_dev.h"
 #include "aht20_dev.h"
-#include "encoder_dev.h"
 #include "env_mon_dev.h"
 #include "m2_dev.h"
 #include "m3_dev.h"
 #include "m4_dev.h"
 #include "mode_dev.h"
-#include "track_dev.h"
 
 /* Pads one staged line to exactly 21 characters, then hands it to the driver.
  * Whole-line padding is what removes ghosting: every refresh rewrites all 21
@@ -32,14 +30,6 @@ static void stage_padded(oled_ch1116_t *o, uint8_t page, char *b, char *p)
     }
     *p = '\0';
     oled_ch1116_stage_line(o, page, b);
-}
-
-/* Two decimal digits with a leading zero; used by the M4 calendar rows. */
-static char *put_u32_2(char *p, uint32_t v)
-{
-    *p++ = (char)('0' + ((v / 10u) % 10u));
-    *p++ = (char)('0' + (v % 10u));
-    return p;
 }
 
 const char *oled_ui_page_mode_name(oled_ch1116_t *o, const oled_ui_view_t *v, uint32_t now)
@@ -67,12 +57,12 @@ void oled_ui_page_now_row(oled_ch1116_t *o, const oled_ui_view_t *v)
     stage_padded(o, 3u, b, p);
 }
 
-/* Four-line dashboard, 8 pages x 8 rows. Rows 0..3 carry the live values and
- * rows 4..7 are written blank every frame:
+/* Four-line dashboard, 8 pages x 8 rows. The first three rows are fixed
+ * resident information in every mode; only row 3 belongs to the active mode:
  *   MODE=<name> UP=<s>S
  *   T=<t>C RH=<rh>%
  *   NTC=<raw> POT=<raw>
- *   AHT=OK ADC=OK E=<events>
+ *   <mode status>
  */
 void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
 {
@@ -101,86 +91,26 @@ void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
     *p++ = 'S';
     stage_padded(o, 0u, b, p);
 
-    /* Row 1: M3 shows distance, M4 shows the date; other modes show AHT20
-     * temperature/humidity. */
-    if (mode == 3u) {
-        int32_t cm10 = 0;
-
-        p = pm_cmd_sput_s(b, "DIST=", 5u);
-        if (m3_dev_distance(&cm10) != 0) {
-            p = pm_cmd_sput_f1(p, cm10);
-        } else {
-            p = pm_cmd_sput_s(p, "---.-", 5u);
-        }
-        p = pm_cmd_sput_s(p, "cm", 2u);
-    } else if (mode == 4u) {
-        pm_datetime_t dt;
-
-        p = pm_cmd_sput_s(b, "DATE=", 5u);
-        if (m4_dev_now(&dt) != 0) {
-            p = pm_cmd_sput_pad(p, dt.year, 4u);
-            *p++ = '-';
-            p = put_u32_2(p, dt.month);
-            *p++ = '-';
-            p = put_u32_2(p, dt.day);
-        } else {
-            p = pm_cmd_sput_s(p, "---- -- --", 10u);
-        }
-    } else {
-        p = pm_cmd_sput_s(b, "T=", 2u);
-        p = (have != 0) ? pm_cmd_sput_f1(p, t10) : pm_cmd_sput_s(p, " --.-", 5u);
-        p = pm_cmd_sput_s(p, "C RH=", 5u);
-        p = (have != 0) ? pm_cmd_sput_f1(p, rh10) : pm_cmd_sput_s(p, " --.-", 5u);
-        *p++ = '%';
-    }
+    /* Row 1: resident temperature/humidity. AHT20 needs about 2 s for its
+     * first result; until then the fixed-width --.- placeholder is shown. */
+    p = pm_cmd_sput_s(b, "T=", 2u);
+    p = (have != 0) ? pm_cmd_sput_f1(p, t10) : pm_cmd_sput_s(p, " --.-", 5u);
+    p = pm_cmd_sput_s(p, "C RH=", 5u);
+    p = (have != 0) ? pm_cmd_sput_f1(p, rh10) : pm_cmd_sput_s(p, " --.-", 5u);
+    *p++ = '%';
     stage_padded(o, 1u, b, p);
 
-    /* Row 2: M3 shows PB14 tracking and the encoder count, M4 shows the time
-     * with weekday; other modes show the 12-bit ADC raw values. */
-    if (mode == 3u) {
-        int32_t trk = (int32_t)track_dev_raw();
-        int32_t enc = encoder_dev_count();
-
-        p = pm_cmd_sput_s(b, "TRK=", 4u);
-        p = (trk >= 0) ? pm_cmd_sput_pad(p, (uint32_t)trk, 1u)
-                       : pm_cmd_sput_s(p, "-", 1u);
-        p = pm_cmd_sput_s(p, " ENC=", 5u);
-        if (enc < 0) {
-            *p++ = '-';
-            p = pm_cmd_sput_u32(p, (uint32_t)(-enc));
-        } else {
-            p = pm_cmd_sput_u32(p, (uint32_t)enc);
-        }
-    } else if (mode == 4u) {
-        static const char *const wd[7] = {
-            "MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"
-        };
-        pm_datetime_t dt;
-
-        p = pm_cmd_sput_s(b, "TIME=", 5u);
-        if (m4_dev_now(&dt) != 0) {
-            p = put_u32_2(p, dt.hour);
-            *p++ = ':';
-            p = put_u32_2(p, dt.minute);
-            *p++ = ':';
-            p = put_u32_2(p, dt.second);
-            *p++ = ' ';
-            p = pm_cmd_sput_s(p, wd[dt.weekday % 7u], 3u);
-        } else {
-            p = pm_cmd_sput_s(p, "--:--:-- ---", 12u);
-        }
-    } else {
-        adc_ok = adc_dev_last(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
-        p = pm_cmd_sput_s(b, "NTC=", 4u);
-        p = (adc_ok != 0) ? pm_cmd_sput_pad(p, ntc, 4u)
-                          : pm_cmd_sput_s(p, "----", 4u);
-        p = pm_cmd_sput_s(p, " POT=", 5u);
-        p = (adc_ok != 0) ? pm_cmd_sput_pad(p, pot, 4u)
-                          : pm_cmd_sput_s(p, "----", 4u);
-    }
+    /* Row 2: resident ADC raw values. */
+    adc_ok = adc_dev_last(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
+    p = pm_cmd_sput_s(b, "NTC=", 4u);
+    p = (adc_ok != 0) ? pm_cmd_sput_pad(p, ntc, 4u)
+                      : pm_cmd_sput_s(p, "----", 4u);
+    p = pm_cmd_sput_s(p, " POT=", 5u);
+    p = (adc_ok != 0) ? pm_cmd_sput_pad(p, pot, 4u)
+                      : pm_cmd_sput_s(p, "----", 4u);
     stage_padded(o, 2u, b, p);
 
-    /* Row 3: the active mode owns it. */
+    /* Row 3: the active mode owns it; M3/M4 compress their content here. */
     if (mode == 1u) {
         env_mon_status(b, sizeof(b));
         p = b;
@@ -206,12 +136,9 @@ void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
             p++;
         }
     } else {
-        p = pm_cmd_sput_s(b, "AHT=", 4u);
-        p = (have != 0) ? pm_cmd_sput_s(p, "OK", 2u)
-                        : pm_cmd_sput_s(p, "--", 2u);
-        p = pm_cmd_sput_s(p, " ADC=", 5u);
-        p = (adc_ok != 0) ? pm_cmd_sput_s(p, "OK", 2u)
-                          : pm_cmd_sput_s(p, "--", 2u);
+        /* IDLE's exclusive observable: a 500 ms counter plus PA12 toggling. */
+        p = pm_cmd_sput_s(b, "IDLE HB=", 8u);
+        p = pm_cmd_sput_pad(p, mode_dev_idle_heartbeat(), 4u);
         p = pm_cmd_sput_s(p, " E=", 3u);
         p = pm_cmd_sput_pad(p, mode_dev_event_count(), 3u);
     }

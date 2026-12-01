@@ -20,6 +20,7 @@
 #include "pm_cmd.h"
 #include "pm_cmd_out.h"
 #include "pm_osal.h"
+#include "rgb_dev.h"
 #include "track_dev.h"
 
 #include <stddef.h>
@@ -49,6 +50,19 @@ struct mode_dev {
 static mode_dev_t s_dev;
 static mode_evt_t s_queue[MODE_EVTQ_DEPTH];
 static char       s_reply[MODE_REPLY_MAX];
+
+/* Fixed mode colour: IDLE blue, M1 green, M2 yellow, M3 cyan, M4 white. M1's
+ * alarm may override green with red; M2 may be overridden by the RGB lab. */
+static const uint8_t s_mode_rgb[MODE_COUNT][3] = {
+    {   0u,   0u, 100u },
+    {   0u, 100u,   0u },
+    { 100u, 100u,   0u },
+    {   0u, 100u, 100u },
+    { 100u, 100u, 100u },
+};
+
+static uint32_t s_idle_hb;
+static uint32_t s_idle_next_ms;
 
 static char *put_s(char *p, const char *s)
 {
@@ -111,7 +125,8 @@ static void log_mode(const char *what, const char *name)
 static void on_idle_enter(mode_dev_t *m, uint32_t now)
 {
     PM_UNUSED(m);
-    PM_UNUSED(now);
+    s_idle_hb = 0u;
+    s_idle_next_ms = now;
     log_mode("enter", "IDLE");
 }
 
@@ -125,7 +140,10 @@ static void on_idle_event(mode_dev_t *m, const mode_evt_t *e, uint32_t now)
 static void on_idle_tick(mode_dev_t *m, uint32_t now)
 {
     PM_UNUSED(m);
-    PM_UNUSED(now);
+    if ((int32_t)(now - s_idle_next_ms) >= 0) {
+        s_idle_next_ms += 500u;
+        s_idle_hb++;
+    }
 }
 
 static void on_idle_exit(mode_dev_t *m, uint32_t now)
@@ -264,6 +282,12 @@ static void mode_enter(uint8_t index, uint32_t now_ms)
     s_dev.index = index;
     if (s_modes[index].on_enter != NULL) {
         s_modes[index].on_enter(&s_dev, now_ms);
+    }
+    (void)rgb_dev_set(s_mode_rgb[index][0], s_mode_rgb[index][1],
+                      s_mode_rgb[index][2]);
+    if (index == 1u) {
+        /* Re-apply an active alarm after the mode colour, so red wins. */
+        env_mon_tick(now_ms);
     }
 }
 
@@ -694,4 +718,9 @@ const char *mode_dev_current_name(void)
 uint32_t mode_dev_event_count(void)
 {
     return s_dev.events;
+}
+
+uint32_t mode_dev_idle_heartbeat(void)
+{
+    return s_idle_hb;
 }

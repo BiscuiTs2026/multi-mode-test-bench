@@ -6,8 +6,8 @@
  * command table and its adapters live in src/app/app_wiring.c.
  *
  * Behaviour on the KEYSKING learning board:
- *   - blue LED (PA6) toggles every 500 ms as a heartbeat
- *   - green LED (PA7) mirrors KEY1 (PB12), red LED (PB0) mirrors KEY2 (PB13)
+ *   - RGB LED (PA6/PA7/PB0) is driven by TIM3 and shows a fixed colour per mode
+ *   - PA12 toggles at 1 Hz only in IDLE (heartbeat / custom-I/O check)
  *   - KEY edges are debounced for 20 ms and reported on the UART
  *   - USART2 (PA2/PA3, 115200) and USART3 (PB10/PB11, 9600) share one command
  *     parser: HELP / PING / STAT / I2C / KEYS
@@ -35,14 +35,8 @@
 #include "motor_dev.h"
 #include "rtc_dev.h"
 #include "mode_dev.h"
+#include "heartbeat_dev.h"
 #include "app_wiring.h"
-
-static const pm_gpio_cfg_t s_led_cfg = {
-    .dir           = PM_GPIO_DIR_OUT,
-    .pull          = PM_GPIO_PULL_NONE,
-    .speed         = PM_GPIO_SPEED_LOW,
-    .initial_level = PM_GPIO_LEVEL_LOW,
-};
 
 /* Console transport (UARTs, framing) lives in src/components/pm_cmd; the entry
  * layer installs the executor from src/app/app_wiring.c here. */
@@ -93,18 +87,13 @@ static const oled_ui_hooks_t s_oled_hooks = {
 
 int main(void)
 {
-    pm_gpio_pin_t led_blue = { .id = BOARD_GPIO_LED_BLUE };
     const pm_keypad_map_t *key_map;
     size_t   key_count;
-    uint32_t next_led_ms;
     uint32_t next_hb_ms;
 
     pm_platform_init();
     (void)pm_osal_init();   /* the 1 ms tick belongs to the entry layer, not to the board */
 
-    if (pm_gpio_configure(led_blue, &s_led_cfg) != PM_OK) {
-        error_loop();
-    }
     key_map = pm_keypad_map(&key_count);
     if ((key_map == NULL) || (keypad_dev_init(key_map, key_count) != 0)) {
         error_loop();
@@ -130,8 +119,9 @@ int main(void)
     /* The second hook is debug-only (MOTOR force timer|remap); kept on this
      * line because the glue file is at its code-line cap. */
     track_dev_init(); encoder_dev_init(); relay_dev_init(); motor_dev_init(); motor_dev_set_dbg(pm_platform_motor_dbg); motor_dev_set_force(pm_platform_motor_force); cal_dev_init(); rgb_dev_init(); mode_dev_init(cal_dev_epoch);
+    heartbeat_dev_init((pm_gpio_pin_t){ .id = BOARD_GPIO_HEARTBEAT });
 
-    next_led_ms = next_hb_ms = pm_osal_now_ms();
+    next_hb_ms = pm_osal_now_ms();
 
     for (;;) {
         uint32_t now = pm_osal_now_ms();
@@ -151,12 +141,9 @@ int main(void)
         aht20_bg_tick(t); aht20_service(t); adc_dev_service(t);
         sonar_dev_service(t);
         oled_ui_service(); mode_dev_tick(now);
+        heartbeat_dev_service(now);
         oled_ui_live_tick(pm_osal_now_ms());
 
-        if ((uint32_t)(now - next_led_ms) >= 500u) {
-            next_led_ms += 500u;
-            (void)pm_gpio_toggle(led_blue);
-        }
         if ((uint32_t)(now - next_hb_ms) >= 1000u) {
             next_hb_ms += 1000u;
             pm_cmd_out_uart_write_str("hb\r\n");

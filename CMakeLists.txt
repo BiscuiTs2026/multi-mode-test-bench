@@ -172,6 +172,7 @@ add_library(pm_components STATIC
     src/components/m2_dev/m2_dev.c
     src/components/m3_dev/m3_dev.c
     src/components/m4_dev/m4_dev.c
+    src/components/heartbeat_dev/heartbeat_dev.c
 )
 target_include_directories(pm_components
     PUBLIC  ${PM_ROOT}/src/components/oled_ch1116
@@ -194,6 +195,7 @@ target_include_directories(pm_components
             ${PM_ROOT}/src/components/m2_dev
             ${PM_ROOT}/src/components/m3_dev
             ${PM_ROOT}/src/components/m4_dev
+            ${PM_ROOT}/src/components/heartbeat_dev
             ${PM_ROOT}/include/pm
     PRIVATE ${PM_PLATFORM}
 )

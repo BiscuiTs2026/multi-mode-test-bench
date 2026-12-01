@@ -1,0 +1,19 @@
+OLED dump
+TEL
+RGB stat
+MODE 1
+OLED dump
+RGB stat
+MODE 2
+OLED dump
+M2 stat
+RGB stat
+MODE 3
+OLED dump
+RGB stat
+MODE 4
+OLED dump
+RGB stat
+MODE 0
+OLED dump
+RGB stat

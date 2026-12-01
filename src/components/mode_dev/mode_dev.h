@@ -67,4 +67,7 @@ uint8_t     mode_dev_current(void);
 const char *mode_dev_current_name(void);
 uint32_t    mode_dev_event_count(void);
 
+/* IDLE-only 500 ms counter shown on OLED row 4 and mirrored by PA12. */
+uint32_t    mode_dev_idle_heartbeat(void);
+
 #endif /* MODE_DEV_H */

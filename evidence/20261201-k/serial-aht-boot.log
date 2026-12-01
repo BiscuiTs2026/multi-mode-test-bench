@@ -1,0 +1,164 @@
+﻿### t=0.3s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+
+multi-mode-test-bench
+core clock = 72000000 Hz
+USART2 115200 8N1, command channel ready
+BT USART3 9600 8N1, command channel ready
+ADC1 PA4=IN4 ntc, PA5=IN5 pot, scan+DMA
+OLED CH1116 addr=7A init ok, col=2, clearing
+OLED ready (128x64, 6x8 font)
+MODE enter=IDLE
+TEL seq=1 up=101 mode=0 name=IDLE now=849445772 rh10=-1 t10=-1 ntc=2311 pot=2450 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=0 enc=0
+OLED dump mode=live screen=live
+OLED L0=
+OLED L1=
+OLED L2=
+OLED L3=
+OLED L4=
+OLED L5=
+OLED L6=
+OLED L7=
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+### t=0.7s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    0S  
+OLED L1=T= --.-C RH= --.-%   
+OLED L2=NTC=2307 POT=2452    
+OLED L3=IDLE HB=   2 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+### t=1s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    0S  
+OLED L1=T= --.-C RH= --.-%   
+OLED L2=NTC=2306 POT=2450    
+OLED L3=IDLE HB=   2 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+TEL seq=2 up=1101 mode=0 name=IDLE now=849445773 rh10=-1 t10=-1 ntc=2305 pot=2451 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+### t=1.3s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    1S  
+OLED L1=T= --.-C RH= --.-%   
+OLED L2=NTC=2307 POT=2451    
+OLED L3=IDLE HB=   3 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+DIST live cm=34.2 us=1985
+### t=1.6s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    1S  
+OLED L1=T= --.-C RH= --.-%   
+OLED L2=NTC=2306 POT=2451    
+OLED L3=IDLE HB=   4 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+### t=2s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=3 up=2101 mode=0 name=IDLE now=849445774 rh10=518 t10=210 ntc=2307 pot=2451 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    2S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2307 POT=2451    
+OLED L3=IDLE HB=   4 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=
+### t=2.3s
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    2S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2308 POT=2450    
+OLED L3=IDLE HB=   5 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=
+### t=2.6s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    2S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2303 POT=2451    
+OLED L3=IDLE HB=   6 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=
+### t=3s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=4 up=3101 mode=0 name=IDLE now=849445775 rh10=518 t10=210 ntc=2309 pot=2450 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    3S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2308 POT=2451    
+OLED L3=IDLE HB=   6 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+### t=3.3s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    3S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2309 POT=2450    
+OLED L3=IDLE HB=   7 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=
+### t=3.6s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    3S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2307 POT=2451    
+OLED L3=IDLE HB=   8 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=
+### t=4s
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=5 up=4101 mode=0 name=IDLE now=849445776 rh10=518 t10=210 ntc=2306 pot=2451 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED dump mode=live screen=live
+OLED L0=MODE=IDLE UP=    4S  
+OLED L1=T=21.0C RH=51.8%     
+OLED L2=NTC=2306 POT=2451    
+OLED L3=IDLE HB=   8 E=  0   
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=
