@@ -41,3 +41,17 @@ python tools/check_layering.py . --glue-max-lines 86
 - `check_layering.py`：0 ERROR / 20 WARN。
 
 未验证：以上改动均未上板；本机无 `STM32_Programmer_CLI`，烧录未执行。
+
+## 推送（2026-12-01）
+
+系统代理读自 `HKCU\...\Internet Settings`：`ProxyEnable=1`、`ProxyServer=127.0.0.1:10808`；两个仓库均设
+`http.proxy` / `https.proxy` 为 `http://127.0.0.1:10808`，用 https 推送。`git ls-remote` 核对：
+
+| 仓库 | ref | 远端哈希 | 本地哈希 |
+| --- | --- | --- | --- |
+| multi-mode-test-bench | `refs/heads/main` | `ae661d5f6c6cfb93ba3f1cc5a51e69a648a2bd7c` | 同左 |
+| stm32-peripheral-model | `refs/heads/main` | `24839b97915029cd28f5788ce5a54e65da37f8bc` | 同左 |
+| stm32-peripheral-model | `refs/tags/v0.10.0` | `24839b97915029cd28f5788ce5a54e65da37f8bc` | 同左 |
+
+应用仓首次推送被拒（远端只有一个 `Initial commit`），用 `git merge --allow-unrelated-histories`
+并入并保留本树 README 后推送成功；未使用 force push。
