@@ -18,6 +18,7 @@
 #include "oled_ui.h"
 #include "keypad_dev.h"
 #include "pwm_dev.h"
+#include "rgb_dev.h"
 #include "track_dev.h"
 #include "encoder_dev.h"
 #include "relay_dev.h"
@@ -44,13 +45,14 @@ static const pm_cmd_entry_t s_cmds[] = {
     { "AHT",   "AHT=read AHT20, rh and t in 0.1 units",           PM_CMD_EXACT,  run_aht,   NULL, NULL, NULL },
     { "AHTS",  "AHTS=same but read via repeated START",           PM_CMD_EXACT,  run_ahts,  NULL, NULL, NULL },
 #if PM_ENABLE_SONAR
-    { "DIST",  "DIST=HC-SR04 PA11/PA10, cm/us (DWT base)",        PM_CMD_EXACT,  run_dist,  NULL, NULL, NULL },
+    { "DIST",  "DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)",    PM_CMD_EXACT,  run_dist,  NULL, NULL, NULL },
 #else
-    { "DIST",  "DIST=disabled, TIM2 given to motor",              PM_CMD_EXACT,  run_dist,  NULL, NULL, NULL },
+    { "DIST",  "DIST=disabled, PM_ENABLE_SONAR=OFF",              PM_CMD_EXACT,  run_dist,  NULL, NULL, NULL },
 #endif
     { "ADC",   "ADC=pot PA5 and NTC PA4, raw and mV",             PM_CMD_EXACT,  run_adc,   NULL, NULL, NULL },
     { "OLED",  "OLED=on/off/clear/test/show/frame/col/live/dump", PM_CMD_PREFIX, NULL, NULL, oled_ui_arg, run_oled },
     { "PWM",   "PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat", PM_CMD_TRY,   NULL, pwm_dev_cmd,     NULL, NULL },
+    { "RGB",   "RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0", PM_CMD_TRY,   NULL, rgb_dev_cmd,     NULL, NULL },
     { "TRACK", "TRACK=raw level of PB14 line sensor",             PM_CMD_TRY,    NULL, track_dev_cmd,   NULL, NULL },
     { "ENC",   "ENC=count/clear, dir, a/b, button PB15",          PM_CMD_TRY,    NULL, encoder_dev_cmd, NULL, NULL },
     { "RELAY", "RELAY=on/off/stat, PB5 relay coil",               PM_CMD_TRY,    NULL, relay_dev_cmd,   NULL, NULL },

@@ -47,7 +47,12 @@ static const char *reply_lit(const char *s)
 }
 
 /* pb5= is the model state, which with active-high wiring is the output level
- * the old reply read back from the register. */
+ * the old reply read back from the register.
+ *
+ * PB14 belongs to the line tracker only. There is no relay feedback pin: this
+ * readback is the PB5 output latch kept by pm_relay, not a sampled input. If a
+ * board wires relay feedback to PB14, separate it (cut/jumper) before using
+ * TRACK, otherwise the two features fight over the same pin. */
 static const char *reply_level(const char *head)
 {
     char *p = put_s(s_reply, head);

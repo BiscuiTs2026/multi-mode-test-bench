@@ -28,6 +28,7 @@
 #include "keypad_dev.h"
 #include "pm_keypad.h"
 #include "pwm_dev.h"
+#include "rgb_dev.h"
 #include "track_dev.h"
 #include "encoder_dev.h"
 #include "relay_dev.h"
@@ -66,9 +67,9 @@ static void error_loop(void)
 
 /* ---------------------------------------------- HC-SR04 distance, PA11/PA10
  * The job (DIST command, reply formatting, last-good value) lives in
- * src/components/sonar_dev; the pins, the EXTI10 handler and the DWT 1 us
- * time stamp live in src/port/stm32f1/pm_sonar_stm32f1.c. This layer only
- * wires them to the command table and the main loop.
+ * src/components/sonar_dev; the pins, the TIM1_CC capture handler and the
+ * 1 MHz time stamp live in src/port/stm32f1/pm_sonar_stm32f1.c. This layer
+ * only wires them to the command table and the main loop.
  *
  * pm_sonar_init() runs only when PM_ENABLE_SONAR is ON; with the default OFF
  * the port is not built and DIST keeps answering err=disabled. */
@@ -128,7 +129,7 @@ int main(void)
 #endif
     /* The second hook is debug-only (MOTOR force timer|remap); kept on this
      * line because the glue file is at its code-line cap. */
-    track_dev_init(); encoder_dev_init(); relay_dev_init(); motor_dev_init(); motor_dev_set_dbg(pm_platform_motor_dbg); motor_dev_set_force(pm_platform_motor_force); cal_dev_init(); mode_dev_init(cal_dev_epoch);
+    track_dev_init(); encoder_dev_init(); relay_dev_init(); motor_dev_init(); motor_dev_set_dbg(pm_platform_motor_dbg); motor_dev_set_force(pm_platform_motor_force); cal_dev_init(); rgb_dev_init(); mode_dev_init(cal_dev_epoch);
 
     next_led_ms = next_hb_ms = pm_osal_now_ms();
 

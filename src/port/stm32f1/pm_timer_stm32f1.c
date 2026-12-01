@@ -18,6 +18,14 @@ uint32_t pm_f1_timer_busy_bits(uint8_t hw_id)
     uint32_t busy = 0u;
 
     switch (hw_id) {
+    case PM_F1_TIMER_TIM1:
+        if ((TIM1->CR1 & TIM_CR1_CEN) != 0u) {
+            busy |= PM_F1_TIMER_BUSY_CEN;
+        }
+        if ((AFIO->MAPR & AFIO_MAPR_TIM1_REMAP) != 0u) {
+            busy |= PM_F1_TIMER_BUSY_REMAP;
+        }
+        break;
     case PM_F1_TIMER_TIM2:
         if ((TIM2->CR1 & TIM_CR1_CEN) != 0u) {
             busy |= PM_F1_TIMER_BUSY_CEN;

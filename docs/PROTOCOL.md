@@ -109,7 +109,7 @@ OLED ready (128x64, 6x8 font)
 
 | 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
 | --- | --- | --- | --- | --- |
-| `HELP` | 无 | 15 行 `HELP ...`；两版均上板实测：ON **660 B**、OFF **654 B**（见下） | — | 否 |
+| `HELP` | 无 | 24 行 `HELP ...`（OFF/ON 行数相同，`DIST` 一行内容不同）；加 `RGB` 后未重新量字节 | — | 否 |
 | `PING` | 无 | `PONG` | — | 否 |
 | `STAT` | 无 | `STAT clk=72000000 up=<ms> tick=1 key1=<n> key2=<n> uart_rx=<n> uart_tx=<n>` | — | 否 |
 | `I2C` | 无 | `I2C found=0x70,0x7A`（按升序列出 8 位写地址） | `I2C found=none` | 否（只扫描） |
@@ -124,25 +124,33 @@ HELP STAT=clk/up/tick/keys/uart counters
 HELP I2C=scan I2C1 bus, list 8-bit addresses
 HELP AHT=read AHT20, rh and t in 0.1 units
 HELP AHTS=same but read via repeated START
-HELP DIST=disabled, TIM2 given to motor
+HELP DIST=disabled, PM_ENABLE_SONAR=OFF
 HELP ADC=pot PA5 and NTC PA4, raw and mV
 HELP OLED=on/off/clear/test/show/frame/col/live/dump
 HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB=r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
 HELP TRACK=raw level of PB14 line sensor
 HELP ENC=count/clear, dir, a/b, button PB15
 HELP RELAY=on/off/stat, PB5 relay coil
 HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
 HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch mode
+HELP SET <tel|thr|mode> <v>=mode-layer setting
+HELP GET [tel|thr|mode|up]=read mode-layer setting
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
 ```
 
 `up=` 是开机毫秒数；`key1/key2` 是消抖后的按下次数；`uart_rx/uart_tx` 是两路累计字节数。
 
 > `PM_ENABLE_SONAR=ON` 的构建把上面 `DIST` 一行换成
-> `HELP DIST=HC-SR04 PA11/PA10, cm/us (DWT base)`，其余 14 行不变。
-> 每行格式是 `HELP ` + 描述 + `\r\n`，两版都按实际串口回包逐字节核对：
-> **ON 15 行 660 B**（2026-11-20 上板实测，`evidence/v080-force-diag-help.log`）；
-> **OFF 15 行 654 B**（2026-11-20 23:07 烧 `build-doc-align` 实测，
-> `evidence/v1.0.0-off-help-serial.log`；只差 `DIST` 一行 6 字节，OFF 下 `DIST` 回 `err=disabled`）。
+> `HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)`；OFF 构建用
+> `HELP DIST=disabled, PM_ENABLE_SONAR=OFF`。两种构建都是 **24 行**（按命令表生成；
+> 本轮未重新量字节）。旧版 15 行的字节数（ON 660 B / OFF 654 B）只对应旧命令集，
+> 不再代表当前输出。
 
 > 实现位置（S10 起）：`HELP`/`PING`/`STAT`/`I2C` 在 `src/components/sys_cmds/`，
 > 命令表与适配器在 `src/app/app_wiring.c`。命令、回包文本与顺序均未变。
@@ -161,24 +169,26 @@ HELP KEYS=key press counters, clears them
 
 ### 4.3 HC-SR04 测距（PA11=TRIG / PA10=ECHO）
 
-> **2026-11-20 起可重新启用**：默认构建 `PM_ENABLE_SONAR=OFF`，`DIST` 固定回
-> `DIST err=disabled`；`-DPM_ENABLE_SONAR=ON` 时 1 µs 时间戳改用
-> `DWT->CYCCNT`（72 MHz），不再占用 TIM2（TIM2 仍归电机 PWM）。
-> 中断优先级：`EXTI15_10` = **5**，低于编码器 `EXTI9_5` 的 **4**（数值越大越低），
-> 保证正交边沿可以抢占回声中断。见决策 0020 与 `docs/TIM2-CONFLICT.md`。
+> **2026-12-01 起改用 TIM1 捕获**：默认构建 `PM_ENABLE_SONAR=OFF`，`DIST` 固定回
+> `DIST err=disabled`；`-DPM_ENABLE_SONAR=ON` 时 PA10 = TIM1_CH3 输入捕获，
+> 1 MHz 时基（PSC=71、ARR=65535），PA11 保持 TRIG 输出。
+> 中断优先级：`TIM1_CC` = **5**，低于编码器 `EXTI9_5` 的 **4**（数值越大越低），
+> 保证正交边沿可以抢占回声中断。见决策 0006；旧的 DWT/EXTI15_10 方案见决策 0020
+> 与 `docs/TIM2-CONFLICT.md`。
 
 | 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
 | --- | --- | --- | --- | --- |
 | `DIST` | 无 | `DIST cm=99.0 us=5741`（ON）/ `DIST err=disabled`（OFF，默认） | `DIST err=timeout` / `DIST err=busy` / `DIST err=busy live` | 触发一次测距 |
 
-- `cm` 保留 1 位小数（内部按 0.1 cm 整数运算），`us` 是回波宽度（DWT 1 MHz 等效计时）。
+- `cm` 保留 1 位小数（内部按 0.1 cm 整数运算），`us` 是回波宽度（TIM1 1 MHz 计时）。
 - `timeout` 覆盖两种情况：60 ms 内没有回波（超过约 4 m 或没有反射面），
   以及回波宽度不在 100..25000 µs 的合理区间。
 - live 模式自动触发的测量回包带 `live` 前缀：`DIST live cm=.. us=..` /
   `DIST live err=timeout`，与手动命令区分。
-- 2026-11-20 的 ON 构建实测：连续 20+ 次 `cm=6.2/7.1 us=358/414`、无 timeout；
+- 2026-11-20 的 ON 构建实测（旧 DWT 实现）：连续 20+ 次 `cm=6.2/7.1 us=358/414`、无 timeout；
   **读数已由用户现场验收（“没有问题，可通过”，2026-11-20 晚）**——但未用尺子逐点对照，
-  绝对精度仍未量化；固件侧原因排查记录见 `TECH_DEBT.md` “2026-11-20 `DIST` 读数差异复查”。
+  绝对精度仍未量化；**TIM1 捕获路径本树未上板复验**；固件侧原因排查记录见 `TECH_DEBT.md`
+  “2026-11-20 `DIST` 读数差异复查”。
 - 历史现象仍适用：自动测距结束后 60 ms 内手动 `DIST` 可能回 `err=timeout`（HC-SR04 余振）。
 
 ### 4.4 OLED（CH1116，0x7A，128×64，I2C1）
@@ -252,19 +262,18 @@ HELP KEYS=key press counters, clears them
 
 ### 4.5 ADC（PA5 电位器 / PA4 NTC）
 
-ADC1，单次软件触发，ADCCLK = PCLK2/6 = 12 MHz，采样时间 55.5 周期。
+ADC1，**双通道连续扫描 + DMA1_Channel1 循环搬运**（2026-12-01 起），ADCCLK = PCLK2/6 = 12 MHz，采样时间 55.5 周期；rank1 = PA4（NTC，IN4），rank2 = PA5（电位器，IN5）。
 
 | 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
 | --- | --- | --- | --- | --- |
-| `ADC` | 无 | `ADC pot=<0..4095> pot_mv=<mV> ntc=<0..4095> ntc_mv=<mV> vref=3300` | `ADC err=init` / `ADC err=timeout ch=pa5` / `ADC err=timeout ch=pa4` | 否 |
+| `ADC` | 无 | `ADC pot=<0..4095> pot_mv=<mV> ntc=<0..4095> ntc_mv=<mV> vref=3300` | `ADC err=init` / `ADC err=timeout scan` | 否 |
 
 说明：
 
-- `pot` = PA5 = ADC1_IN5，`ntc` = PA4 = ADC1_IN4；两次转换是先后单次触发，不是扫描，
-  两路之间相差约几十 µs。
+- `pot` = PA5 = ADC1_IN5，`ntc` = PA4 = ADC1_IN4；DMA 每完成一轮置缓存，`ADC` 命令只拷贝缓存，不再逐通道阻塞转换。
 - `*_mv` = `(raw * 3300 + 2047) / 4095`（四舍五入），与外设模型仓 `pm_adc_to_mv()` 相同。
-- 失败路径：ADC1 初始化或校准失败回 `err=init`；某一路 `HAL_ADC_PollForConversion`
-  5 ms 超时回 `err=timeout ch=pa5|pa4`，不会静默返回旧值。
+- 失败路径：ADC1 初始化、校准或 DMA 启动失败回 `err=init`；首轮 DMA 尚未完成时回 `ADC err=timeout scan`（`pm_adc1_read_scan` 返回 0）。
+- 本路径未上板复验；以下 NTC/电位器读数来自旧单次实现，仅作方向参考。
 - **NTC 是分压低端（接 GND），10 kΩ 在上端接 3.3 V**：升温 → 阻值下降 → `ntc` 下降。
   本板实测 25 ℃ 附近 `ntc≈2293`（1848 mV），手指捏住后 90 s 内降到 1792（Δ≈−491）。
 - 电位器是本轮唯一没有转动验证的通道：手边没有十字螺丝刀，只记录了静态值
@@ -273,9 +282,9 @@ ADC1，单次软件触发，ADCCLK = PCLK2/6 = 12 MHz，采样时间 55.5 周期
 ### 4.6 PWM（PB8 舵机 / PB9 无源蜂鸣器）
 
 PB8 = TIM4_CH3，固定 **50 Hz** 帧；时基由 `pm_pwm_timing_compute(72 MHz, 50 Hz)`
-决定，当前为 `psc=21 / arr=65453`（约 0.306 µs 刻度，见决策 0022）；PB9 不是定时器通道，
-由 TIM3 更新中断翻转 GPIO 生成，10 µs 相位分辨率。两者同属 TIM4 的引脚冲突
-已按"TIM4 只给舵机、蜂鸣器走 TIM3 中断"解决，见 `PATCHES.md` §30.1。
+决定，当前为 `psc=21 / arr=65453`（约 0.306 µs 刻度，见决策 0022）。PB9 不是定时器通道，
+2026-12-01 起由 **SysTick 每 1 ms 软件相位翻转**，固定 **200 Hz / 20%**（5 ms 周期、1 ms 高），
+不再占用 TIM3；TIM3_CH1/2/3 已归 RGB（见 §4.7）。两者不再争用同一颗定时器。
 
 | 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
 | --- | --- | --- | --- | --- |
@@ -300,12 +309,9 @@ PB8 = TIM4_CH3，固定 **50 Hz** 帧；时基由 `pm_pwm_timing_compute(72 MHz,
   实际角度与抖动是否合格需目视，本轮未采集（`PATCHES.md` §30.3）。
 - `PWM servo 181` 回 `PWM err=range deg=181`；`PWM servo -5` 回 `PWM err=usage`
   ——负号不是数字，先被参数解析拒绝，所以不是 `range`。
-- 蜂鸣器 `freq=` 回的是**实际**频率：`period = 100000/hz` 取整后再反算
-  （如 2700 Hz → 37 个 10 µs 刻度 → `100000/37 = 2702 Hz`），与请求值可能差 1–2 Hz。
-  `duty=` 回的是设定占空比；默认 20%，HARDWARE.md §3 第 20 行建议无源蜂鸣器
-  不要给 100%（直流不发声）。
-- 蜂鸣器关闭后 `PWM stat` 回 `buz=off`；重新 `PWM buz <hz>` 不保留上次占空比，
-  不给第二参数时回到默认 20%。
+- 蜂鸣器现在只有固定输出：`PWM buz <100..5000> [duty]` 仍做参数校验，但实际频率恒为
+  **200 Hz**、占空比恒为 **20%**，`freq=` 回 `200Hz`；请求值不再改变输出。
+- 蜂鸣器关闭后 `PWM stat` 回 `buz=off`；重新 `PWM buz <hz>` 回到固定 200 Hz / 20%。
 - `PWM sweep` 用于肉眼确认舵机是否真的在转：0→45→90→135→180→135→90→45→0
   连走两轮，每档停 300 ms，最后回 90°。18 个档位 + 终档共 20 行回包在命令结束时
   **一次性发出**（整个命令阻塞约 5.4 s），串口时间戳只能证明总时长与顺序，不能
@@ -330,7 +336,25 @@ PB8 = TIM4_CH3，固定 **50 Hz** 帧；时基由 `pm_pwm_timing_compute(72 MHz,
 - 舵机"有动作"已由用户目视确认（`PATCHES.md` §32.4），但角度精度、到位抖动/回弹、
   带负载表现与蜂鸣器听感**不在串口可证范围内**，回包只说明配置值与脉宽。
 
-### 4.7 输入侧（PB14 循迹 / PA8-PA9 编码器 / PB15 按键）
+### 4.7 RGB（TIM3 CH1/2/3，PA6/PA7/PB0）
+
+2026-12-01 新增。TIM3_CH1/2/3 → PA6（蓝）/PA7（绿）/PB0（红），三路 1 kHz PWM，
+每通道独立 `pm_timer` claim、共享 PSC/ARR；`RGB` 分量映射到占空比 0..100%。
+
+| 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
+| --- | --- | --- | --- | --- |
+| `RGB` / `RGB stat` | 无 | `RGB r g b hz=1000` | `RGB err=init` | 否 |
+| `RGB <r> <g> <b>` | 0..100 | `RGB ok` | `RGB err=range` / `RGB err=usage` / `RGB err=init` | **是**：三路 CCR |
+| `RGB off` | 无 | `RGB off ok` | `RGB err=init` | **是**：三路占空比 0 |
+
+说明：
+
+- 上电显式配置 PA6/PA7 的 `GPIOA->CRL` 高半字与 PB0 的 `GPIOB->CRL` 低半字为复用推挽；
+  默认映射，不做 AFIO remap。
+- 三通道共享同一时基，第一个通道决定 PSC/ARR；后续通道若请求不同频率返回忙，不会改别人的时基。
+- 本命令只完成编译、主机单测与分层检查，**未上板看灯**。
+
+### 4.8 输入侧（PB14 循迹 / PA8-PA9 编码器 / PB15 按键）
 
 PB14 是 TCRT5000 模块的数字输出（模块自带比较器），上拉输入；PA8/PA9 是 EC11 的
 A/B 相，EXTI8/EXTI9 双边沿 + 软件四倍频（x4）；PB15 是编码器按键，上拉输入。
@@ -370,7 +394,7 @@ A/B 相，EXTI8/EXTI9 双边沿 + 软件四倍频（x4）；PB15 是编码器按
   该轮验收深度只到“编译通过、检查器通过、原有命令行为不变”；**物理行为（遮挡电平、
   计数方向）未在本轮重新实测**，电平证据仍来自更早的 `PATCHES.md` §31.3。
 
-### 4.8 继电器（PB5）
+### 4.9 继电器（PB5）
 
 PB5 → R9 3 kΩ → Q3 SS8050 → U7 SRD-05VDC-SL-C 线圈，D2 FR107 续流；板上自带驱动，
 MCU 只出电平。**假设高电平吸合**（NPN 低边驱动），复位后 PB5 默认低、线圈释放；
@@ -392,7 +416,7 @@ MCU 只出电平。**假设高电平吸合**（NPN 低边驱动），复位后 P
   自己写 BSRR。回包文本与 `pb5=` 读回语义不变。验收深度只到“编译通过、检查器通过、
   原有命令行为不变”；**继电器吸合声与触点通断未在本轮重新实测**，仍需人工确认。
 
-### 4.9 电机（PA0/PA1，DRV8833）
+### 4.10 电机（PA0/PA1，DRV8833）
 
 PA0/PA1 → 驱动板 PWM1/PWM2（排针脚 4 / 脚 3，丝印 A0/A1，即 IN1/IN2）。
 TIM2 整颗归电机：`PSC=0`、`ARR=3599` → **20 kHz**。控制方式是一路出 PWM、
@@ -442,13 +466,14 @@ TIM2 整颗归电机：`PSC=0`、`ARR=3599` → **20 kHz**。控制方式是一�
      占用者持有）原样上抛，按 `err=timer` 一路返回；它不归 Remap 分支。
   细分判据只读寄存器，不看任何软件占用标记；是否存在占用由模型 claim 表裁决，
   端口只负责把 `PM_ERR_BUSY` 还原成 `timer`/`remap` 两个既有文案。
-- TIM2 仍只服务电机；HC-SR04 的可选构建已改用 `DWT->CYCCNT` 时基，不再申请 TIM2
-  （决策 0020、`docs/TIM2-CONFLICT.md`）。
+- TIM2 仍只服务电机；HC-SR04 的可选构建改用 TIM1_CH3 输入捕获，不再申请 TIM2
+  （决策 0006、`docs/TIM2-CONFLICT.md`）。
 
 #### 定时器占用表（pm_timer v0.8.0）
 
-TIM2（电机 PA0/PA1）与 TIM4（舵机 PB8）不再由端口“看到空闲就写”，而是先向模型
-`pm_timer` 的占用表声明；TIM3（蜂鸣器 PB9）**故意不入表**，用来对照“模型之外占用”。
+TIM2（电机 PA0/PA1）、TIM3（RGB PA6/PA7/PB0）、TIM4（舵机 PB8）与 TIM1（超声捕获）
+不再由端口“看到空闲就写”，而是先向模型 `pm_timer` 的占用表声明；蜂鸣器 PB9 已改
+SysTick 软件相位，不再占任何定时器。
 
 | 生命周期 | 端口动作 | 模型调用 |
 | --- | --- | --- |
@@ -456,8 +481,9 @@ TIM2（电机 PA0/PA1）与 TIM4（舵机 PB8）不再由端口“看到空闲�
 | close | `pm_pwm_deinit()` 先停通道，再释放自己的记录；失败路径也必须释放 | `pm_timer_release()` |
 | 改频 | `pm_pwm_set_frequency()` 改变 PSC/ARR 时先改表，再写寄存器 | `pm_timer_retime()` |
 
-本板固定占用：TIM2 CH1 = owner `0x21`（33）、TIM2 CH2 = `0x22`（34）、
-TIM4 CH3 = `0x24`（36），role 都是 PWM。表是 8 条静态表；`claim/release/retime` 都在
+本板固定占用：TIM1 = owner `0x11`（COUNTER，超声）；TIM2 CH1 = owner `0x21`（33）、
+TIM2 CH2 = `0x22`（34）；TIM3 CH1/2/3 = `0x31/0x32/0x33`（49/50/51，PWM，RGB）；
+TIM4 CH3 = `0x24`（36，PWM，舵机）。表是 8 条静态表；`claim/release/retime` 都在
 主循环上下文调用，不在 ISR 里；每次上电重新建立，不持久化。
 
 判据（模型契约 §20）：同 role=PWM、同 PSC/ARR 且通道不重叠可共存；其余组合一律
@@ -472,7 +498,7 @@ TIM4 CH3 = `0x24`（36），role 都是 PWM。表是 8 条静态表；`claim/rel
 | `PM_ERR_CONFLICT` | 模型占用表**内部**冲突：同一 `hw_id` 已被不兼容的 role / PSC/ARR / 通道占用。**可修**：换配置、换通道，或等对方 `release` | 组件层按 `err=timer` 返回（舵机为 `PWM err=init`），不会覆盖对方时基 |
 | `PM_ERR_PARAM` / `PM_ERR_NOMEM` | 声明非法或 8 条表已满 | 当前固定配置下不会出现；出现即代码缺陷 |
 
-现场自证用隐藏的 `MOTOR claims`（owner 33/34/36）、`MOTOR conflict`（表内冲突）、
+现场自证用隐藏的 `MOTOR claims`（owner 11/33/34/36/49/50/51）、`MOTOR conflict`（表内冲突）、
 `MOTOR busy`（模型外占用），见本节末尾。
 
 #### `MOTOR dbg`（临时诊断，不进 HELP）

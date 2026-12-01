@@ -27,7 +27,9 @@
 | ADC | APB2 /6 | 12 MHz |
 | LSE | 32.768 kHz，PC14/PC15 | `.ioc` 已声明；手写平台层已使能（2026-12-01），CubeMX 6.19 不生成 |
 
-## 3. 引脚表（与 `.ioc` 逐项一致）
+## 3. 引脚表（.ioc 对照 + 运行时覆盖）
+
+手写平台层在启动时按固件实际用途重新配置下列引脚；`.ioc` 仍是时钟/引脚的声明来源，但 PA6/PA7/PB0（TIM3 复用）与 PA10（TIM1 输入捕获）尚未在 `.ioc` 中同步，重新生成前以本表与 `src/port/stm32f1/` 为准。
 
 | 引脚 | 信号 | 模式 | 逻辑名 / 用途 |
 | --- | --- | --- | --- |
@@ -37,17 +39,17 @@
 | PA3 | USART2_RX | Asynchronous | DBG_UART_RX，上拉 |
 | PA4 | ADCx_IN4 | 模拟 | NTC_ADC |
 | PA5 | ADCx_IN5 | 模拟 | POT_ADC |
-| PA6 | GPIO_Output | 推挽输出 | RGB_BLUE |
-| PA7 | GPIO_Output | 推挽输出 | RGB_GREEN |
+| PA6 | TIM3_CH1 | 复用推挽输出 | RGB_BLUE（PWM） |
+| PA7 | TIM3_CH2 | 复用推挽输出 | RGB_GREEN（PWM） |
 | PA8 | GPXTI8 | EXTI 双边沿 | ENC_A，上拉 |
 | PA9 | GPXTI9 | EXTI 双边沿 | ENC_B，上拉 |
-| PA10 | GPXTI10 | EXTI 双边沿 | SONAR_ECHO |
+| PA10 | TIM1_CH3 | 输入捕获 | SONAR_ECHO |
 | PA11 | GPIO_Output | 推挽输出 | SONAR_TRIG |
 | PA12 | GPIO_Input | 浮空输入 | USER_IO_PA12 |
 | PA13 | SYS_JTMS-SWDIO | Serial Wire | SWDIO |
 | PA14 | SYS_JTCK-SWCLK | Serial Wire | SWCLK |
 | PA15 | GPIO_Input | 浮空输入 | USER_IO_PA15 |
-| PB0 | GPIO_Output | 推挽输出 | RGB_RED |
+| PB0 | TIM3_CH3 | 复用推挽输出 | RGB_RED（PWM） |
 | PB1 | GPIO_Input | 浮空输入 | USER_IO_PB1 |
 | PB2 | GPIO_Input | 浮空输入 | BOOT1 |
 | PB3 | GPIO_Input | 浮空输入 | USER_IO_PB3 |
@@ -75,27 +77,30 @@
 
 | 外设 | 配置 | 用途 |
 | --- | --- | --- |
+| TIM1 | CH3 → PA10 输入捕获，1 MHz（PSC=71，ARR=65535） | 超声 ECHO 脉宽；claim 角色 `COUNTER` |
 | TIM2 | CH1/CH2 → PA0/PA1，`.ioc` 参考 20 kHz（PSC=71，ARR=49） | 电机 PWM；实际运行时基由模型 `pm_timer` claim 表仲裁，以代码为准 |
-| TIM3 | 内部时钟，`.ioc` 参考 1 kHz（PSC=71，ARR=999） | 蜂鸣器时基（更新中断翻转 PB9） |
+| TIM3 | CH1/CH2/CH3 → PA6/PA7/PB0，1 kHz（PSC=71，ARR=999） | RGB 三路 PWM；每通道独立 claim，共享时基 |
 | TIM4 | CH3 → PB8，`.ioc` 参考 50 Hz（PSC=71，ARR=19999，脉宽 1500） | 舵机 PWM；实际运行时基由模型 claim 表仲裁 |
 | USART2 | 115200 8N1 | 主调试口，命令 + `hb` 心跳 |
 | USART3 | 9600 8N1 | 蓝牙命令口，与 USART2 共用解析器 |
 | I2C1 | 100 kHz，PB6/PB7 | AHT20（0x70）与 CH1116 OLED（0x7A）；地址为继承证据，未在本树复验 |
-| ADC1 | 12 bit，扫描 2 通道，55.5 cycles | PA5 电位器、PA4 NTC |
-| EXTI | EXTI9_5（PA8/PA9）、EXTI15_10（PA10） | 编码器 A/B、超声 Echo |
+| ADC1 | 12 bit，扫描 2 通道，55.5 cycles，DMA1_Channel1 循环搬运 | rank1 PA4 NTC、rank2 PA5 电位器 |
+| EXTI | EXTI9_5（PA8/PA9） | 编码器 A/B |
 | RTC | LSE 32.768 kHz，32767 分频 → 1 Hz，32 位秒计数 | 日历/上电时间；模型 v0.9.0，未上板 |
 | BKP | `BKP_DR1..DR10`，10×16 位 | 启动次数、32 位参数；模型 v0.9.0，未上板 |
-| NVIC | EXTI9_5 优先级 4；EXTI15_10 优先级 5；USART2/3 优先级 6；TIM3 优先级 3 | 与 `.ioc` 一致 |
+| NVIC | EXTI9_5 优先级 4；TIM1_CC 优先级 5；USART2/3 优先级 6 | TIM3 不再产生中断 |
 
 ## 5. 已知硬件/工具限制
 
 1. **PC13 的 RIF 问题**：CubeMX 6.19 的 F103C8 数据库缺少 `VP_RIF_VS_RIF1`，PC13 配成 GPIO 时导入会报一条非致命错误；PC13 GPIO 仍正常生成，固件可正常使用。
 2. **RTC/LSE 生成缺口**：同一 RIF 缺失导致 RTC 无法实例化，CubeMX 生成的 `SystemClock_Config` 只含 HSE 72 MHz，不含 LSE。手写平台层已在 72 MHz 切换后单独 `HAL_RCC_OscConfig(LSE_ON)`，失败不影响核心时钟；`.ioc` 中的 PC14/PC15 与 `RCC_RTCCLKSOURCE_LSE` 不得删除。阶段 D 已把手写 RTC/BKP port 接到模型（LSE 32767 分频、`BKP_DR1..DR10`），但 **LSE 起振、走时、掉电保持仍未上板实测**。
 3. **定时器时基双口径**：`.ioc` 是参考配置；固件运行时由模型 `pm_timer` claim 表重新 `retime`。排查 PWM 问题时先看代码里的 PSC/ARR，不要只看 `.ioc`。
-4. **继电器极性**：PB5 高电平吸合（板端平台注释）；触点通断与吸合声未在本树复验。
+4. **继电器极性**：PB5 高电平吸合（板端平台注释）；触点通断与吸合声未在本树复验。`RELAY stat` 的 `pb5=` 读回是模型保存的 PB5 输出锁存，不采样任何输入引脚。
 5. **WS2812**：PB4 在 `.ioc` 中声明为开漏，但 CubeMX 生成物实际写成推挽（`GPIO_MODE_OUTPUT_PP`），且固件目前未实现 WS2812；实现时必须按开漏重新配置并确认外部上拉/电平。
-6. **超声**：PA11 TRIG、PA10 ECHO；ECHO 电平与分压未在本树实测，接入 5 V 模块前必须确认。
+6. **超声**：PA11 TRIG（GPIO 输出）、PA10 ECHO（TIM1_CH3 输入捕获）；ECHO 电平与分压未在本树实测，接入 5 V 模块前必须确认。
 7. **未接器件**：SPI 无实际从机；本树没有 SPI demo。
+8. **PB14 与继电器回读的复用**：PB14 只作 `TRACK` 单路循迹输入；继电器状态从 PB5 输出锁存读回，不接 PB14。若外部板把继电器触点反馈接到 PB14，必须先拆线或改跳线，不能同时启用 `TRACK` 与继电器反馈，否则同一引脚被两个功能抢用。
+9. **蜂鸣器**：PB9 由 SysTick 软件相位翻转，固定 200 Hz、占空比 20%（5 ms 周期、1 ms 高），不占 TIM3 通道或中断；`PWM buz` 的频率/占空比参数在允许范围内时实际输出仍是 200 Hz / 20%，超范围回错误。
 
 ## 6. 硬件验证状态
 

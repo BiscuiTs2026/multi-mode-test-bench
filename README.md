@@ -4,7 +4,7 @@
 
 本目录是 **多模式综合实验台**，底座来自 `stm32f103-bringup v1.0.0`（`91a4f49`）全树复制；远程仓为 [`BiscuiTs2026/multi-mode-test-bench`](https://github.com/BiscuiTs2026/multi-mode-test-bench)。
 
-> **证据口径**：本树复验了交叉编译、主机单测、静态分层检查三项（见 `PLAN.md`），并于 2026-12-01 上板复验了启动 banner、USART2 命令、`TIME`/`TEL`、AHT20/ADC 读数、LSE/RTC/BKP 寄存器与 200 ms OLED 页面作业（`evidence/20261201-f/`）。其余上板证据仍继承自 `v1.0.0`，标注为“未在本树复验”；不得当作本树已验证结论。
+> **证据口径**：本树复验了交叉编译、主机单测、静态分层检查三项（见 `PLAN.md`），并于 2026-12-01 上板复验了启动 banner、USART2 命令、`TIME`/`TEL`、AHT20 读数（`ADC` 读数是旧单次路径，随后改为扫描 + DMA，**未复验**）、LSE/RTC/BKP 寄存器与 200 ms OLED 页面作业（`evidence/20261201-f/`）。其余上板证据仍继承自 `v1.0.0`，标注为“未在本树复验”；不得当作本树已验证结论。
 `pm_*` 源码是 `BiscuiTs2026/stm32-peripheral-model` 的快照：GPIO/UART 等早期文件对应基线 **`aa342e5`**（v0.1，GPIO + UART）；
 电机链于 2026-11-20 接入模型 **`69a578d`**（v0.7.0）的 `pm_pwm` / `pm_motor` core，逐字并入 6 个文件：
 `include/pm/pm_pwm.h`、`include/pm/pm_pwm_math.h`、`include/pm/pm_motor.h`、`src/core/pm_pwm.c`、`src/core/pm_motor.c`、`src/common/pm_pwm_math.c`（按 git blob 双向核对一致）。
@@ -21,7 +21,7 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 
 一套按"接口契约优先"方式组织的 STM32F1 外设代码：上层只依赖 `include/pm/` 里的公共 API，芯片相关的一切都收敛在 port 层。目标是换板子只改一张引脚表，换芯片只换一个 port 目录，核心逻辑永远能在主机上跑单测。
 
-当前处于 **上板验证阶段**：`pm_*` 契约层覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）。原先留在 APP 胶水里的部分已在 S3–S10 拆分中下沉：USART2/USART3 共享解析与空闲帧判定在 `src/components/pm_cmd/`（`pm_linebuf` 分帧：半帧、粘包、溢出断包），`HELP`/`PING`/`STAT`/`I2C` 回包在 `src/components/sys_cmds/`，AHT20 在 `src/components/aht20_dev/`，ADC 后台采样在 `src/components/adc_dev/`，OLED 四行仪表盘在 `src/components/oled_ui/`、`oled_ch1116/`，模式层与遥测在 `src/components/mode_dev/`，日历/BKP 在 `src/components/rtc_dev/`；测距作业在 `src/components/sonar_dev/`（默认 OFF、`DIST` 回 `disabled`；`PM_ENABLE_SONAR=ON` 时可用，见验证状态表）；`src/app/main.c` 只剩初始化、主循环与钩子绑定。
+当前处于 **上板验证阶段**：`pm_*` 契约层覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）。原先留在 APP 胶水里的部分已在 S3–S10 拆分中下沉：USART2/USART3 共享解析与空闲帧判定在 `src/components/pm_cmd/`（`pm_linebuf` 分帧：半帧、粘包、溢出断包），`HELP`/`PING`/`STAT`/`I2C` 回包在 `src/components/sys_cmds/`，AHT20 在 `src/components/aht20_dev/`，ADC 后台采样在 `src/components/adc_dev/`，OLED 四行仪表盘在 `src/components/oled_ui/`、`oled_ch1116/`，模式层与遥测在 `src/components/mode_dev/`，RGB 在 `src/components/rgb_dev/`，日历/BKP 在 `src/components/rtc_dev/`；测距作业在 `src/components/sonar_dev/`（默认 OFF、`DIST` 回 `disabled`；`PM_ENABLE_SONAR=ON` 时可用，见验证状态表）；`src/app/main.c` 只剩初始化、主循环与钩子绑定。
 
 ---
 
@@ -41,16 +41,17 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | USART3 蓝牙口 | 通过 | 9600 8N1，与 USART2 同一解析器；2026-11-18 端到端验过（`bt-verify2.log`：`HELP` 266 B 完整、`AHT` 51 B 与页面一致，§14.1）；此后 `HELP` 增至 **15 行**（ON 实测 660 B、OFF 上板实测 654 B，§135、INDEX §147），蓝牙侧未再做回归——期间改动不涉及 USART3 收发路径，不丢尾机制见 §11、§14 |
 | I2C1 | 通过 | 扫描到 `0x70`（AHT20）与 `0x7A`（OLED），PB6/PB7，100 kHz（§9） |
 | AHT20 温湿度 | 通过 | `AHT ok rh=40.8 t=20.4 raw=18 68 A7 F5 A3 11 rst=0`（§12） |
-| HC-SR04 测距 | 可选启用（默认 OFF） | 默认 `PM_ENABLE_SONAR=OFF`：`DIST` 固定回 `DIST err=disabled`。`-DPM_ENABLE_SONAR=ON` 时改用 `DWT->CYCCNT`（72 MHz）计宽、`EXTI15_10` 优先级 5（编码器 `EXTI9_5` 仍为 4），2026-11-20 上板连续 20+ 次 `DIST cm=5.9/6.2/7.1 us=340/358/414`、无 timeout（§133、决策 0020）；读数对应的物理遮挡物未由人现场确认 |
+| HC-SR04 测距 | 可选启用（默认 OFF） | 默认 `PM_ENABLE_SONAR=OFF`：`DIST` 固定回 `DIST err=disabled`。`-DPM_ENABLE_SONAR=ON` 时用 **TIM1_CH3 (PA10) 输入捕获**、1 MHz 时基（PSC=71，ARR=65535），PA11 保持 TRIG；2026-11-20 的 `DIST cm=5.9/6.2/7.1 us=340/358/414` 是旧 DWT 实现证据（§133、决策 0020），**TIM1 捕获路径本树未上板复验**；读数对应的物理遮挡物未由人现场确认 |
 | CH1116 OLED | 通过 | 文字、`frame` 图案（col=2 下 9 条竖线、四边完整）、`live` 500 ms（§15–§19，继承证据）；本树 2026-12-01 已把 live 改为 **200 ms 四行仪表盘**，页面作业实测 98 ms/帧（`serial.log`）；live 期间的 1 Hz 自动测距在 `PM_ENABLE_SONAR=ON` 时恢复，默认 OFF 下静默跳过 |
 | 按键 | 通过（带限制） | 20 ms 消抖，6 组 pressed/released 无重复无漏（§7）。**限制：主循环每 200 ms 约 98 ms 被 OLED 整页 I2C 占住（本树实测），短于约 100 ms 的点按可能整段丢失**（M1-e、`evidence/MANUAL-CHECKS.md`、`TECH_DEBT.md` D23） |
-| ADC1 | **部分通过** | PA5 电位器静态 2124–2126（30 次极差 2 LSB）；PA4 NTC 升温 raw 2293→1792、降温回升，判定 NTC 在分压低端（§28）。**电位器转动响应未验证：缺十字螺丝刀** |
+| ADC1 | **部分通过（旧单次路径）** | PA5 电位器静态 2124–2126（30 次极差 2 LSB）；PA4 NTC 升温 raw 2293→1792、降温回升，判定 NTC 在分压低端（§28）。**2026-12-01 已改为 ADC1 双通道扫描 + DMA1_Channel1 循环搬运，此路径未上板复验**；电位器转动响应未验证（缺十字螺丝刀） |
 | USART2 命令（本树 2026-12-01） | 通过 | banner `multi-mode-test-bench`、`core clock = 72000000 Hz`；`TIME`、`TEL`、`SET tel 500`/`GET tel=500`、`SET mode 1`、`EVENT 1 7`、`ADC pot=4095 ntc=2277`、`AHT ok rh=59.5 t=20.9` 均有回包（`serial.log`） |
 | LSE / RTC（本树 2026-12-01） | 通过 | OpenOCD 读 `RCC_BDCR=0x8103`：LSEON=1、LSERDY=1、RTCSEL=LSE、RTCEN=1；RTC CNT 1.1 s 内 +1（`0x30E87607`→`0x30E87608`）；`TIME` 回 2026-01-01 且秒数递增（`openocd-lse.log`） |
 | BKP（本树 2026-12-01） | **部分通过** | `BKP_DR1=0xA5C3`（magic）、`DR2=0x2`（layout）、`DR3=0x2`（boot）跨复位保持；**断电/VBAT 保持未验证** |
 | OLED 四行仪表盘（本树 2026-12-01） | **部分通过** | live 页每 200 ms 推送，串口 `OLED live ok ms=98` 连续；四行内容由 `TEL` 同源数据核对（模式/up、温湿度、NTC/POT、状态）。**面板像素与残影未拍照/目视验收** |
 | USART3 分帧（本树 2026-12-01） | 通过（主机） | `pm_linebuf` 28 项断言覆盖半帧/粘包/噪声/空闲/溢出断包；USART2 实机命令走同一解析器。**USART3 物理链路本轮未接** |
-| PWM 舵机 / 蜂鸣器 | **部分通过** | PB8 五档脉宽 500/1000/1500/2000/2500 µs 与回包一致；`PWM dbg` 实测 `psc=71`、`fpwm=50.0Hz`、`CCR3` 0/180→500/2500（§32）。**舵机"有动作"已由用户目视确认；角度精度、到位抖动/回弹、带负载表现未验证；蜂鸣器听感未采集**（§30.3） |
+| PWM 舵机 / 蜂鸣器 | **部分通过** | PB8 五档脉宽 500/1000/1500/2000/2500 µs 与回包一致；`PWM dbg` 实测 `psc=71`、`fpwm=50.0Hz`、`CCR3` 0/180→500/2500（§32）。**舵机"有动作"已由用户目视确认；角度精度、到位抖动/回弹、带负载表现未验证；蜂鸣器已改为 SysTick 固定 200 Hz / 20%，听感未采集**（§30.3） |
+| RGB（TIM3 PA6/PA7/PB0） | **未验证** | 2026-12-01 新增：TIM3_CH1/2/3 三路 1 kHz PWM，`RGB r g b` / `off` / `stat`；仅完成 OFF/ON 编译、主机单测与分层检查，未上板看灯 |
 | 循迹 PB14 | **部分通过** | 盖黑物 2 轮：`TRACK raw=1` → `raw=0` → `raw=1`，同状态内无跳变（1.78 s 采样，§31.3）。**只有一路，单路遮挡与全黑不可区分**。2026-11-20 改走模型 `pm_track` core（port 自有实现读 PB14 原始电平，组件保持 `raw=` 语义）后，`TRACK raw=1` 与 `TRACK err=usage` 与基线逐字一致（`evidence/relay-track-20261120.log`）；本项只证明命令行为不变，遮挡动态**本轮未复测** |
 | 编码器 PA8/PA9 + 按键 PB15 | **部分通过** | `ENC` 双向计数 0→89→−32，cw 为正、ccw 为负，`ENC clear` 正常（§31.3）；2026-11-20 手转复测逆 24→−12、顺 −12→24 精确回零，`btn` 1→0→1 跟随按压约 3.5 s（`evidence/manual-m8-encoder.log`）。同日编码器链改走模型 `pm_encoder` core（板端 port 自有实现、EXTI9_5 优先级仍 4，组件改调模型 API，回包文本不变），上电 `ENC` 回包与基线逐字相同（`count=0 dir=idle a=1 b=1 btn=1`，`evidence/manual-m8-encoder-model.log`）；**本轮两次抓包窗口（60 s + 90 s）无人工转轮，改走模型后的动态计数轨迹与 `btn` 跟随未复测，记为未验证**。**符号与物理转向的对应未目视确认；`dir` 停手后保持最后一次方向、不回落 `idle`** |
 | 继电器 PB5 | **部分通过** | `RELAY stat/on/off` 三轮 `pb5=` 读回与请求一致（§34.3、`evidence/relay-20261119-a.log`）。**吸合"咔哒"声、触点通断、高电平=吸合的极性未验证**（§34.4）。2026-11-20 改走模型 `pm_relay` core（PB5 加入板级逻辑引脚表，组件调模型 API）后，`RELAY stat=0`、`on=1`、`off=0` 与基线逐字一致（`evidence/relay-track-20261120.log`）；本项只证明命令行为不变，物理通断**仍未验证** |
@@ -170,18 +171,19 @@ USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，�
 
 | 命令 | 作用 |
 | --- | --- |
-| `HELP` | 列出全部命令（23 行；新增 8 行未上板量字节，旧 15 行为 ON 660 B / OFF 654 B） |
+| `HELP` | 列出全部命令（OFF/ON 均 24 行，`DIST` 一行内容不同；按命令表生成，加 `RGB` 后未重新量字节） |
 | `PING` | 回 `PONG` |
 | `STAT` | 时钟、运行秒数、按键计数、串口累计字节 |
 | `I2C` | 扫描 I2C1，列 8 位写地址（本板 `0x70`、`0x7A`） |
 | `KEYS` | 读按键计数并清零 |
 | `AHT` / `AHTS` | 读 AHT20 温湿度；`AHTS` 是 repeated START 对照，拿到的是上一次结果 |
-| `DIST` | 单次 HC-SR04 测距；默认 `PM_ENABLE_SONAR=OFF` 回 `DIST err=disabled`；ON 时用 DWT 时基输出 `cm/us`（决策 0020） |
-| `ADC` | 读 PA5 电位器与 PA4 NTC 的原始值与 mV |
-| `PWM` | `stat` 看舵机/蜂鸣器状态；`servo <0..180>` 设角度；`buz <100..5000> [duty]` 开蜂鸣器、`buz off` 关；`sweep` 0→180→0 慢扫两轮（每档 300 ms，结束回 90°），用于肉眼确认；`dbg` 只读打印 TIM4/RCC/GPIOB 寄存器、两次 CNT 采样与按 PSC/ARR 反算的 `fpwm`；`test` 把 PB8 临时切成 GPIO 推 1 Hz 方波 10 s（诊断用，阻塞 10 s，结束后恢复复用与 90°） |
+| `DIST` | 单次 HC-SR04 测距；默认 `PM_ENABLE_SONAR=OFF` 回 `DIST err=disabled`；ON 时用 TIM1_CH3 输入捕获输出 `cm/us`（决策 0020） |
+| `ADC` | 读 PA5 电位器与 PA4 NTC 的原始值与 mV（ADC1 双通道扫描 + DMA 缓存） |
+| `PWM` | `stat` 看舵机/蜂鸣器状态；`servo <0..180>` 设角度；`buz <100..5000> [duty]` 开蜂鸣器（实际固定 200 Hz / 20%）、`buz off` 关；`sweep` 0→180→0 慢扫两轮（每档 300 ms，结束回 90°），用于肉眼确认；`dbg` 只读打印 TIM4/RCC/GPIOB 寄存器、两次 CNT 采样与按 PSC/ARR 反算的 `fpwm`；`test` 把 PB8 临时切成 GPIO 推 1 Hz 方波 10 s（诊断用，阻塞 10 s，结束后恢复复用与 90°） |
+| `RGB r g b` / `RGB off` / `RGB stat` | TIM3_CH1/2/3 → PA6/PA7/PB0，三路 1 kHz PWM，分量 0..100；`stat` 回 `RGB r g b hz=1000` |
 | `TRACK` | 读 PB14 循迹模块的原始电平（`raw=1` 未遮挡 / `raw=0` 黑物或遮挡） |
 | `ENC` | 读编码器 32 位计数、最后方向、A/B 电平与 PB15 按键（`1`=松开）；`ENC clear` 清零 |
-| `RELAY` | `on` / `off` 驱动 PB5 继电器线圈，`stat` 读回 PB5 实际电平（`pb5=0\|1`） |
+| `RELAY` | `on` / `off` 驱动 PB5 继电器线圈，`stat` 读回模型保存的 PB5 输出锁存（`pb5=0\|1`）；PB14 不参与继电器回读 |
 | `MOTOR` | `fwd [duty]` / `rev [duty]` / `stop` / `brake` / `duty <0..100>` / `stat`；PA0/PA1 = TIM2_CH1/CH2，20 kHz，回包带 `hz/arr/ccr1/ccr2` 寄存器读回；TIM2/TIM4 由模型 `pm_timer` claim 表仲裁（open claim / close release / 改频 retime）。另有隐藏诊断 `claims/conflict/busy/force timer\|remap`：只用于调试，不在 `HELP`，不影响正常启动与 `fwd/stat/stop` 回包，生产固件不得依赖 |
 | `TIME` | 读 LSE 日历与运行时间：`y/mo/d/h/mi/s/wd/epoch/up_ms/boot`；RTC 不可用时回 `TIME err=rtc` |
 | `TIMESET <epoch>` | 把 RTC 设为 2000-01-01 起的秒数；`0` 与非法值回 `TIMESET err` |
@@ -275,16 +277,16 @@ APP → components → OSAL → BSP(本仓库的 pm_* 契约) → 芯片后端 �
 ## 已知限制
 
 - `pm_*` 契约覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）；I2C1 轮询主机、HC-SR04 捕获、RTC/BKP 已下沉到 `src/port/stm32f1/`，OLED 调度在 `src/components/oled_ui/`，`src/app/main.c` 只剩初始化与主循环；
-- SPI 只有 HAL 源和默认关闭的 `PM_DEMO_SPI` 开关，本树没有 demo 实现；Flash 编程、看门狗、DMA 均未实现（ADC1 已在 `src/components/adc_dev/` + `src/port/stm32f1/pm_adc1_stm32f1.c` 上板；RTC/BKP 已于 2026-12-01 上板）；
-- PWM：TIM4 固定 50 Hz 只服务舵机 PB8；时基由模型 `pm_pwm_timing_compute` 选定为 `PSC=21`、`ARR=65453`（刻度 0.3056 µs，周期 20.00017 ms），不是早期手写驱动的 71/19999（决策 0022）；舵机五档脉宽已上板验收（§140），角度精度/到位抖动/回弹仍未采集；蜂鸣器 PB9 由 TIM3 更新中断翻转 GPIO（100–5000 Hz，回包频率是 10 µs 量化后的实际值）；`PWM sweep` 阻塞约 5.7 s，期间 live 页与 `hb` 暂停、结束后补发；
+- SPI 只有 HAL 源和默认关闭的 `PM_DEMO_SPI` 开关，本树没有 demo 实现；Flash 编程、看门狗未实现，DMA 只用于 ADC1 扫描搬运（`src/port/stm32f1/pm_adc1_stm32f1.c`）；ADC1 旧单次路径已在板上验过，2026-12-01 改为扫描 + DMA 后**未上板复验**；RTC/BKP 已于 2026-12-01 上板；
+- PWM：TIM4 固定 50 Hz 只服务舵机 PB8；时基由模型 `pm_pwm_timing_compute` 选定为 `PSC=21`、`ARR=65453`（刻度 0.3056 µs，周期 20.00017 ms），不是早期手写驱动的 71/19999（决策 0022）；舵机五档脉宽已上板验收（§140），角度精度/到位抖动/回弹仍未采集；TIM3_CH1/2/3 归 RGB（PA6/PA7/PB0，1 kHz）；蜂鸣器 PB9 改由 SysTick 每 1 ms 软件相位翻转，固定 200 Hz / 20%，不占 TIM3；`PWM sweep` 阻塞约 5.7 s，期间 live 页与 `hb` 暂停、结束后补发；
 - 输入侧：PB14 只有一路数字量，"单路遮挡"与"全黑"同为 `raw=0`，固件不可区分；编码器 x4 计数为 32 位有符号，两个方向符号相反，但符号与物理顺时针/逆时针的对应**未目视确认**；`dir` 只在有效跳变时更新、停手后不归零（已定案，决策 0022）；PB15 按键已抓到按下与松开（`btn` 1→0→1，约 3.5 s，M8），极性为 `1`=松开、`0`=按下（PB15 上拉输入）；
 - UART 是逐字节中断，没有 DMA + 空闲中断的接收路径；TX 环 512 B，超长回包靠"边发边等"（`tx_bytes_all`）；
 - live 模式每 500 ms 推一页（130 B ≈ 12 ms @ 100 kHz I2C），整屏 8 页约 98 ms；live 期间静态命令（`clear`/`test`/`show`/`frame`）照常接管，3 s 后自动交回；
-- **测距默认关闭、可编译启用**：默认 `PM_ENABLE_SONAR=OFF`，`DIST` 回 `DIST err=disabled`；`-DPM_ENABLE_SONAR=ON` 时 1 µs 时基换成 `DWT->CYCCNT`（不再占用 TIM2），`EXTI15_10` 优先级 5 低于编码器 `EXTI9_5` 的 4（决策 0020）。ON 构建的绝对距离**已由用户现场验收（2026-11-20 晚，“没有问题，可通过”）**，但未与物理尺子逐点对照、精度未量化；编码器与 sonar 并发也已由用户口述通过（无记录文件，§142）；
+- **测距默认关闭、可编译启用**：默认 `PM_ENABLE_SONAR=OFF`，`DIST` 回 `DIST err=disabled`；`-DPM_ENABLE_SONAR=ON` 时用 **TIM1_CH3 (PA10) 输入捕获**、1 MHz 时基（PSC=71，ARR=65535），PA11 保持 TRIG，`TIM1_CC` 优先级 5 低于编码器 `EXTI9_5` 的 4。旧 DWT 实现的绝对距离**已由用户现场验收（2026-11-20 晚，“没有问题，可通过”）**，但 TIM1 捕获路径**本树未上板复验**；与物理尺子逐点对照、精度量化仍未做；编码器与 sonar 并发也曾由用户口述通过（无记录文件，§142）；
 - 电机：TIM2 `PSC=0 / ARR=3599` → 20 kHz，只有一路通道出 PWM、另一路恒 0（DRV8833 单向驱动）；`duty 0` 与 `stop` 电气等价（两路 CCR=0、全低滑行），`dir` 字段只是状态记忆；`MOTOR brake` 是新增的独立命令（两路 1000‰ → CCR=3600/3600，低边双开），`stop` 仍是滑行、回包不变（M4 基线）；brake 后 `fwd/rev/duty` 会立即退出且不残留 1000‰；**"电机是否真的制动、制动多快"未验证**（需人看转子），`fwd/rev` 对应轴的哪个方向也未验证；电机未接时只能验证寄存器与回包；TIM2/TIM4 的 owner 与时基由 `pm_timer` claim 表仲裁，`PM_ERR_BUSY` 是模型外占用（板端不可修、别重试），`PM_ERR_CONFLICT` 是表内冲突（可修）；隐藏的 `MOTOR claims/conflict/busy/force` 只用于取证，不在 `HELP`、生产不依赖；
 - 分层检查：本仓用 `tools/check_layering.py`（3.4.1，`tools/CHECKER.lock` 固定 `d62c226`）扫描，**本树 2026-12-01 复跑 0 ERROR / 4 WARN**（`--glue-max-lines 86`，`evidence/20261201/layering.log`；第 4 条为编码器 EXTI 钩子，与 UART 三条同类）；`.arch-roles` 已把 `cubemx/generated/` 加入 ignore，避免生成物被误判为固件入口；
 - 无行尾命令有 100 ms 判定窗口，碎片间隔小于它会被当成同一条命令的延续；
-- 默认（OFF）构建里 `DIST` 在启动前就返回 `err=disabled`，不会进入测量。ON 构建的可达现象保留在案：自动测距结束后 60 ms 内手动 `DIST` 可能回 `err=timeout`，是 HC-SR04 余振，不是故障；输入侧抓包里未发任何 PWM/BUZ 命令也出现过 3.9–45.8 cm 短读数与一次 `err=timeout`（与手/黑物靠近超声视场时间重合，归因未确认，§31.6）；
+- 默认（OFF）构建里 `DIST` 在启动前就返回 `err=disabled`，不会进入测量。ON 构建的旧现象保留在案：自动测距结束后 60 ms 内手动 `DIST` 可能回 `err=timeout`，是 HC-SR04 余振，不是故障；输入侧抓包里未发任何 PWM/BUZ 命令也出现过 3.9–45.8 cm 短读数与一次 `err=timeout`（与手/黑物靠近超声视场时间重合，归因未确认，§31.6）；TIM1 捕获路径是否保留这些现象**未复测**；
 - 没有 CMake presets；CI 只有静态分层检查一步（`.github/workflows/layering.yml`）；对象结构体布局不承诺 ABI 稳定。
 
 ## 第三方代码

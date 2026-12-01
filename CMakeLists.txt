@@ -114,6 +114,7 @@ add_library(pm_port_stm32f1 STATIC
     src/port/stm32f1/pm_pwm_stm32f1.c
     src/port/stm32f1/pm_pwm_tim2_stm32f1.c
     src/port/stm32f1/pm_pwm_tim4_stm32f1.c
+    src/port/stm32f1/pm_pwm_tim3_stm32f1.c
     src/port/stm32f1/pm_track_stm32f1.c
     src/port/stm32f1/pm_timer_stm32f1.c
     src/port/stm32f1/pm_i2c1_stm32f1.c
@@ -156,6 +157,7 @@ add_library(pm_components STATIC
     src/components/pm_cmd/pm_cmd_out.c
     src/components/pm_cmd/pm_cmd_console.c
     src/components/pwm_dev/pwm_dev.c
+    src/components/rgb_dev/rgb_dev.c
     src/components/track_dev/track_dev.c
     src/components/encoder_dev/encoder_dev.c
     src/components/relay_dev/relay_dev.c
@@ -173,6 +175,7 @@ target_include_directories(pm_components
             ${PM_ROOT}/src/components/keypad_dev
             ${PM_ROOT}/src/components/pm_cmd
             ${PM_ROOT}/src/components/pwm_dev
+            ${PM_ROOT}/src/components/rgb_dev
             ${PM_ROOT}/src/components/track_dev
             ${PM_ROOT}/src/components/encoder_dev
             ${PM_ROOT}/src/components/relay_dev

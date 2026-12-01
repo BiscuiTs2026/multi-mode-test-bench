@@ -14,15 +14,21 @@
 
 /* Logical timer ids. The number is the peripheral index so a claim dump reads
  * the same as the reference manual. Must stay below PM_TIMER_ID_MAX (8). */
+#define PM_F1_TIMER_TIM1  1u
 #define PM_F1_TIMER_TIM2  2u
 #define PM_F1_TIMER_TIM3  3u
 #define PM_F1_TIMER_TIM4  4u
 
-/* Owner ids: unique per claim entry. One per PWM channel on TIM2 and one for
- * the TIM4 servo frame; the buzzer keeps TIM3 outside the table for now. */
+/* Owner ids: unique per claim entry. One per PWM channel on TIM2, one for
+ * the TIM4 servo frame, and one per TIM3 RGB channel. The buzzer is no longer
+ * a timer user (SysTick software phase). */
+#define PM_F1_TIMER_OWNER_TIM1_SONAR 0x11u
 #define PM_F1_TIMER_OWNER_TIM2_CH1  0x21u
 #define PM_F1_TIMER_OWNER_TIM2_CH2  0x22u
 #define PM_F1_TIMER_OWNER_TIM4      0x24u
+#define PM_F1_TIMER_OWNER_TIM3_CH1  0x31u
+#define PM_F1_TIMER_OWNER_TIM3_CH2  0x32u
+#define PM_F1_TIMER_OWNER_TIM3_CH3  0x33u
 /* Never used by the firmware; only "MOTOR force timer|remap" borrows it. */
 #define PM_F1_TIMER_OWNER_DIAG      0x7Eu
 

@@ -1,6 +1,7 @@
 #include "pm_platform.h"
 #include "pm_osal.h"
 #include "pm_pwm_tim2_stm32f1.h"
+#include "pm_servo.h"
 #include "stm32f1xx_hal.h"
 
 /* Clock tree: HSE 8 MHz -> PLL x9 -> SYSCLK 72 MHz,
@@ -163,4 +164,5 @@ void SysTick_Handler(void)
 {
     HAL_IncTick();
     pm_osal_tick_inc();   /* arch-allow: bsp 允许 tick_inc（检查器第 17 项） */
+    pm_pwm_buzzer_tick_1ms();
 }
