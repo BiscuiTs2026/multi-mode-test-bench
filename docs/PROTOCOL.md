@@ -137,7 +137,7 @@ HELP KEYS=key press counters, clears them
 HELP TIME=calendar, uptime and boot count
 HELP TIMESET <epoch>=set seconds since 2000-01-01
 HELP PARAM[ SET n]=32-bit backup-domain parameter
-HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3)
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
 HELP M2=M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
 HELP M3=M3=sense status: dist/trk/enc
 HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
@@ -511,9 +511,9 @@ TIM2 整颗归电机：`PSC=0`、`ARR=3599` → **20 kHz**。控制方式是一�
 
 | 输入 | 事件 | M1 行为 |
 | --- | --- | --- |
-| KEY1 按下 | `MODE_EVT_KEY id=0 pressed=1` | 切到下一模式（IDLE→M1→M2→M3→IDLE） |
-| KEY2 按下 | `MODE_EVT_KEY id=1 pressed=1` | 阈值选择 `T → RH → N → P → T` |
-| 编码器旋钮 | `MODE_EVT_ENC`，arg 为带符号档数 | 选中阈值 ±1（T/RH）或 ±32（NTC/POT） |
+| KEY1 按下 | `MODE_EVT_KEY id=0 pressed=1` | 切到下一模式（IDLE→M1→M2→M3→M4→IDLE） |
+| KEY2 按下 | `MODE_EVT_KEY id=1 pressed=1` | M1 阈值选择 `T → RH → N → P → T`；M2 选执行器；M4 选时/分 |
+| 编码器旋钮 | `MODE_EVT_ENC`，arg 为带符号档数 | M1 选中阈值 ±1（T/RH）或 ±32（NTC/POT）；M2 调执行器；M4 时/分 ±1 |
 | 编码器按键按下 | `MODE_EVT_ENC_BTN` | 非 M2 时切到下一模式；M2 内执行当前执行器动作 |
 
 `EVENT 1 256`（KEY1 按下）、`EVENT 1 257`（KEY2 按下）、`EVENT 4 1`（编码器按键）、
@@ -560,6 +560,35 @@ OLED 行 3 显示 `M2 S<角度> M<占空比> R<0|1> C<颜色码>`，例如 `M2 S
 - OLED：行 1 `DIST=98.7cm`，行 2 `TRK=0 ENC=0`，行 3 `M3 D=98.7 T=0 E=0`。
 - `TEL` 在所有模式都附带 `dist=`、`trk=`、`enc=` 三个快照字段；这些是最近一次
   测量/读取值，不额外触发测量。
+
+### 4.14 M4 万年历（2026-12-01）
+
+`MODE 4` 进入 `M4`，直接显示 LSE RTC 的日期、时间与星期；不新增命令，
+校时仍用 `TIME` / `TIMESET`。
+
+| 输入 | 行为 |
+| --- | --- |
+| KEY2 按下 | 选择时 → 分 → 时 |
+| 编码器旋钮 | 当前字段 +n / −n，时按 0..23、分按 0..59 环绕 |
+| 编码器按键 | 与 M1/M3 相同，切到下一模式 |
+
+OLED 四行（行 0 仍是常驻模式与上电时间）：
+
+```
+MODE=M4   UP=   15S
+DATE=2026-12-01
+TIME=12:37:26 TUE
+RTC=OK SEL=H B=15
+```
+
+- 星期固定为 3 字母 `MON..SUN`，由 `pm_time_from_epoch()` 的 Monday=0 映射；
+- `SEL=H` / `SEL=M` 表示旋钮当前改时还是改分；
+- `B=` 是 BKP 启动计数；RTC 未就绪时显示 `RTC=ERR SEL=-`，日期/时间行为
+  `DATE=---- -- --`、`TIME=--:--:-- ---`；
+- 编码器改的是 RTC 秒计数：先转成 `pm_datetime_t`，改字段，再用
+  `pm_time_to_epoch()` 写回，秒保持原值；
+- 闰年与星期换算在 `pm_time.c`，主机单测覆盖 400 年规则、普通闰年、平年与
+  2000-01-01 起的星期偏移。
 
 
 #### 定时器占用表（pm_timer v0.8.0）

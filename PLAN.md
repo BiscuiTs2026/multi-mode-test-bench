@@ -26,7 +26,7 @@
 | 传感器采样服务 | 已实测（上板） | AHT20 沿用后台读取；ADC PA4/PA5 每 200 ms 采样缓存；字段进 `TEL` |
 | USART3 分帧 | 已实测（主机） | `pm_linebuf` 64 B：半帧/粘包/溢出断包 28 项断言；两路串口共用 |
 | 按键与命令统一入口 | 已实测（编译 + `EVENT` 复放） | 按键边沿、编码器档数/按键与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()`；物理输入未重测 |
-| 业务模式 | M1/M2/M3 已落地 | `IDLE`/`M1`/`M2`/`M3`；M1 四阈值告警联动见阶段 G，M2 执行器与 M3 感知见阶段 H |
+| 业务模式 | M1/M2/M3/M4 已落地 | `IDLE`/`M1`/`M2`/`M3`/`M4`；M1 告警联动见阶段 G，M2 执行器与 M3 感知见阶段 H，M4 万年历见阶段 I |
 | CubeMX 生成物与平台层 diff | 完成 | `cubemx/PLATFORM-DIFF.md`；只吸收 LSE，其余保留手写 |
 | LSE 手写使能 | 完成 | `platform/stm32f103/pm_platform.c` 在 72 MHz 后单独开 LSE，失败不回退 |
 | 固件 banner 身份 | 完成 | `src/app/main.c` 改为 `multi-mode-test-bench` |
@@ -126,6 +126,17 @@
 - [x] OFF 49900/7184 B、ON 50852/7208 B；host 286/0；分层 0 ERROR / 4 WARN；
 - [x] Programmer CLI 2.24.0 `-v` 烧录；TIM4/TIM2/TIM3 CCR 与 `GPIOB ODR` 回读、退出安全态、M2/M3 串口与 OLED dump 留档；
 - [ ] 物理按键/旋钮、电机实际转动、舵机角度、LED 颜色、继电器触点、蜂鸣器声音、编码器旋转与循迹遮挡由人复验。
+
+### 阶段 I：M4 万年历（2026-12-01）
+
+- [x] `MODE 4` 进入 M4，OLED 行 0 保留 `MODE=M4 UP=<s>S`；
+- [x] 行 1 显示 `DATE=YYYY-MM-DD`，行 2 显示 `TIME=HH:MM:SS WDAY`，行 3 显示 `RTC=OK SEL=H|M B=<boot>`；
+- [x] KEY2 选时/分，编码器旋钮按 ±1 改当前字段，写回 RTC；`TIME`/`TIMESET` 保持可用；
+- [x] 闰年（400 年规则、普通闰年、平年）与星期偏移主机单测补齐，295 checks / 0 failure；
+- [x] OFF 50916/7184 B、ON 51868/7208 B；分层 0 ERROR / 4 WARN；
+- [x] Programmer CLI 2.24.0 `-v` 烧录；串口 `TIME`/`OLED dump`、`RCC_BDCR` 与 RTC CNT 回读留档；
+- [x] `EVENT 3/1 257` 复放改时改分，`TIMESET` 定点校时；物理旋钮未转；
+- [ ] `PRLL` 读回复位值 `0x8000`（RTC 已运行时未重写），长期走时精度未验证。
 
 ## 4. 验收标准（阶段 E）
 

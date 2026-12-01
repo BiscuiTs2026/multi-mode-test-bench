@@ -63,7 +63,7 @@ static const pm_cmd_entry_t s_cmds[] = {
     { "TIME",  "TIME=calendar, uptime and boot count",            PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
     { "TIMESET", "TIMESET <epoch>=set seconds since 2000-01-01",  PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
     { "PARAM", "PARAM[ SET n]=32-bit backup-domain parameter",    PM_CMD_TRY,    NULL, cal_dev_cmd,  NULL, NULL },
-    { "MODE",  "MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3)", PM_CMD_TRY, NULL, mode_dev_cmd, NULL, NULL },
+    { "MODE",  "MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)", PM_CMD_TRY, NULL, mode_dev_cmd, NULL, NULL },
     { "M2",    "M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms", PM_CMD_TRY, NULL, m2_dev_cmd, NULL, NULL },
     { "M3",    "M3=sense status: dist/trk/enc",                    PM_CMD_TRY,    NULL, m3_dev_cmd,   NULL, NULL },
     { "SET",   "SET <tel|thr|temp|rh|ntc|pot|mode> <v>",          PM_CMD_TRY,    NULL, mode_dev_cmd, NULL, NULL },

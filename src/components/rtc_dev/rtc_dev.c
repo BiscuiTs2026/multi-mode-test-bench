@@ -126,6 +126,14 @@ int cal_dev_ready(void)
     return (int)s_rtc_ready;
 }
 
+int cal_dev_set_epoch(uint32_t epoch)
+{
+    if ((s_rtc_ready == 0u) || (epoch == 0u)) {
+        return -1;
+    }
+    return (pm_rtc_set(&s_rtc, epoch) == PM_OK) ? 0 : -1;
+}
+
 uint16_t cal_dev_boot_count(void)
 {
     return s_boot;

@@ -602,6 +602,22 @@ static void test_time(void)
     CHECK(pm_time_days_in_month(2100u, 2u) == 28u);
     CHECK(pm_time_days_in_month(2026u, 13u) == 0u);
 
+    /* Leap-year rules: 400-year exception, ordinary leap, common year. */
+    CHECK(pm_time_days_in_month(2000u, 2u) == 29u);   /* divisible by 400 */
+    CHECK(pm_time_days_in_month(2400u, 2u) == 29u);   /* beyond the RTC range, same rule */
+    CHECK(pm_time_days_in_month(2028u, 2u) == 29u);   /* divisible by 4 */
+    CHECK(pm_time_days_in_month(2023u, 2u) == 28u);
+    CHECK(pm_time_days_in_month(2026u, 4u) == 30u);
+    CHECK(pm_time_days_in_month(2026u, 12u) == 31u);
+    CHECK(pm_time_days_in_month(2026u, 0u) == 0u);
+
+    /* Weekday: 2000-01-01 was Saturday, so +2 days is Monday and +8 days is
+     * Sunday. This covers the Monday-based mapping used by the OLED row. */
+    pm_time_from_epoch(2u * 86400u, &dt);
+    CHECK(dt.weekday == 0u);
+    pm_time_from_epoch(8u * 86400u, &dt);
+    CHECK(dt.weekday == 6u);
+
     dt.year = 2026u;
     dt.month = 12u;
     dt.day = 1u;

@@ -1,0 +1,169 @@
+﻿### CMD MODE 4
+TEL seq=15 up=14101 mode=0 name=IDLE now=849443845 rh10=511 t10=211 ntc=2308 pot=2450 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE exit=IDLE
+MODE enter=M4
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1986
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=16 up=15101 mode=4 name=M4 now=849443846 rh10=511 t10=211 ntc=2300 pot=2451 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+### CMD TIME
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TIME y=2026 mo=12 d=1 h=12 mi=37 s=26 wd=1 epoch=849443846 up_ms=15200 boot=15
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1940
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live screen=live
+OLED L0=MODE=M4   UP=   15S  
+OLED L1=DATE=2026-12-01      
+OLED L2=TIME=12:37:26 TUE    
+OLED L3=RTC=OK SEL=H B=15    
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+TEL seq=17 up=16101 mode=4 name=M4 now=849443847 rh10=510 t10=212 ntc=2305 pot=2451 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.3 us=1987
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 3 1
+EVENT ok
+TEL seq=18 up=17101 mode=4 name=M4 now=849447447 rh10=510 t10=212 ntc=2307 pot=2450 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=343 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1939
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD TIME
+TIME y=2026 mo=12 d=1 h=13 mi=37 s=27 wd=1 epoch=849447447 up_ms=17913 boot=15
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=19 up=18101 mode=4 name=M4 now=849447448 rh10=510 t10=212 ntc=2306 pot=2450 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1940
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 1 257
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=20 up=19101 mode=4 name=M4 now=849447449 rh10=510 t10=212 ntc=2307 pot=2450 ev=3 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1939
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 3 2
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=21 up=20101 mode=4 name=M4 now=849447569 rh10=510 t10=212 ntc=2308 pot=2450 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD TIME
+TIME y=2026 mo=12 d=1 h=13 mi=39 s=29 wd=1 epoch=849447569 up_ms=20626 boot=15
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=22 up=21101 mode=4 name=M4 now=849447570 rh10=510 t10=212 ntc=2315 pot=2463 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1985
+### CMD OLED dump
+OLED dump mode=live screen=live
+OLED L0=MODE=M4   UP=   21S  
+OLED L1=DATE=2026-12-01      
+OLED L2=TIME=13:39:30 TUE    
+OLED L3=RTC=OK SEL=M B=15    
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=23 up=22101 mode=4 name=M4 now=849447571 rh10=510 t10=211 ntc=2308 pot=2451 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=342 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1939
+### CMD TIMESET 849443696
+TIMESET ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=24 up=23101 mode=4 name=M4 now=849443696 rh10=510 t10=211 ntc=2310 pot=2450 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD TIME
+TIME y=2026 mo=12 d=1 h=12 mi=34 s=56 wd=1 epoch=849443696 up_ms=23350 boot=15
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1938
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=25 up=24101 mode=4 name=M4 now=849443697 rh10=510 t10=212 ntc=2304 pot=2451 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 3 1
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1939
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=26 up=25101 mode=4 name=M4 now=849443757 rh10=510 t10=212 ntc=2308 pot=2451 ev=5 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+### CMD TIME
+TIME y=2026 mo=12 d=1 h=12 mi=35 s=57 wd=1 epoch=849443757 up_ms=25175 boot=15
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1939
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live screen=live
+OLED L0=MODE=M4   UP=   25S  
+OLED L1=DATE=2026-12-01      
+OLED L2=TIME=12:35:58 TUE    
+OLED L3=RTC=OK SEL=M B=15    
+OLED L4=                     
+OLED L5=                     
+OLED L6=                     
+OLED L7=                     
+TEL seq=27 up=26101 mode=4 name=M4 now=849443758 rh10=510 t10=212 ntc=2305 pot=2451 ev=5 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=33.4 us=1939
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD MODE 0
+MODE exit=M4
+MODE enter=IDLE
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=28 up=27101 mode=0 name=IDLE now=849443759 rh10=510 t10=212 ntc=2305 pot=2451 ev=6 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=334 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=34.2 us=1986
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

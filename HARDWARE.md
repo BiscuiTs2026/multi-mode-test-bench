@@ -101,6 +101,7 @@
 7. **未接器件**：SPI 无实际从机；本树没有 SPI demo。
 8. **PB14 与继电器回读的复用**：PB14 只作 `TRACK` 单路循迹输入；继电器状态从 PB5 输出锁存读回，不接 PB14。若外部板把继电器触点反馈接到 PB14，必须先拆线或改跳线，不能同时启用 `TRACK` 与继电器反馈，否则同一引脚被两个功能抢用。
 9. **蜂鸣器**：PB9 由 SysTick 软件相位翻转，固定 200 Hz、占空比 20%（5 ms 周期、1 ms 高），不占 TIM3 通道或中断；`PWM buz` 的频率/占空比参数在允许范围内时实际输出仍是 200 Hz / 20%，超范围回错误。
+10. **RTC 预分频**：手写 port 只在 RTC 尚未运行时写 `PRLL=32767`；本板 backup domain 此前已在运行，`PRLL` 保持复位值 `0x8000`（分频 32769），长期走时约慢 2.6 s/天。M4 显示与校时不依赖该精度；下次 VBAT 掉电冷启动会重新写入 `0x7FFF`。长期精度未验证。
 
 ## 6. 硬件验证状态
 
@@ -108,6 +109,7 @@
 - 2026-12-01 阶段 F1 上板：`C:\Users\CHForeve\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -w build-f1-on\pm_f103_demo.hex -v -rst` 回读 `Download verified successfully`；串口与寄存器回读核对 ADC 双通道 + DMA、RGB 三路占空比、PB9 软件翻转、TIM1 捕获与 PB14 电平。证据 `evidence/20261201-f1/INDEX.md`；LED 颜色/亮度、蜂鸣器声音、继电器触点未目视/耳听。
 - 2026-12-01 阶段 G 上板：Programmer CLI 2.24.0 烧 `build-g-on/pm_f103_demo.hex`，`-v` 回读成功；M1 四路阈值分别触发 `alm=1/2/4/8`，继电器 PB5、蜂鸣器 PB9、TIM3 红 100%/0/0 与 OLED 行 3 同步；`TIM3 CCR1=0x8CA0`（36000）、`CCR2=CCR3=0`，`GPIOB ODR` 告警时含 PB5=1 且 PB9 翻转，解除后 `0x0000F810`。证据 `evidence/20261201-g/`；按键/编码器物理动作未人工操作，使用 `EVENT` 复放同一入口。蜂鸣器验证纪律见 `AGENTS.md` §8。
 - 2026-12-01 阶段 H 上板：Programmer CLI 2.24.0 烧 `build-h-on/pm_f103_demo.hex`，`-v` 回读成功；M2 下 TIM4 `CCR3=0xCC8`（45°/1000 µs）、TIM2 `CCR1=0x438`（30%）、TIM3 `CCR1=0x8CA0`（红 100%）、`GPIOB ODR=0x0000F830`（PB5=1、PB9=0）；`M2 BUZ 100` 后立即读 `buz=1`，下一次读 `buz=0`；M3 静默测距 `M3 stat dist=987 trk=0 enc=0`（98.7 cm），`TEL` 同步 `dist/trk/enc`，OLED 行 1/2/3 显示距离、`TRK/ENC` 与 `M3 D/T/E`。退出 M2 后 TIM2/TIM3 CCR=0、TIM4 `0x132D`（90°）、`GPIOB ODR=0x0000F810`。证据 `evidence/20261201-h/`；电机实际转动、舵机机械角度、LED 颜色/亮度、继电器触点/吸合声、蜂鸣器声音、编码器物理旋转与循迹遮挡未目视/耳听，`EVENT` 复放代替物理按键/旋钮。
+- 2026-12-01 阶段 I 上板：Programmer CLI 2.24.0 烧 `build-i-on/pm_f103_demo.hex`，`-v` 回读 `Download verified successfully`；M4 下 OLED 行 0 `MODE=M4 UP=15S`、行 1 `DATE=2026-12-01`、行 2 `TIME=12:37:26 TUE`、行 3 `RTC=OK SEL=H B=15`；`TIME` 回 `y=2026 mo=12 d=1 h=12 mi=34 s=56 wd=1`。`EVENT 3 1` 改时 +1、KEY2 后 `EVENT 3 2` 改分 +2，`TIMESET 849443696` 后回到 12:34:56 再 +1 分为 12:35:57。寄存器 `RCC_BDCR=0x00008103`（LSEON/LSERDY/RTCSEL=LSE/RTCEN）、`RTC CNTL 0x7BDD→0x7BE0`（3 s +3）、`PRLL=0x8000`（见 §5 第 10 条）。证据 `evidence/20261201-i/`；物理旋钮未转，`EVENT` 复放同一入口。
 - 继承自 `v1.0.0` 的六条外设链人工验收（电机、舵机、编码器、继电器、循迹、超声）以及 ADC/蜂鸣器/OLED 的旧证据，仍按原口径标注；本轮未复测这些旧链路。
 - OLED 四行页面作业已实测（98 ms/帧、200 ms 周期），但面板像素/残影未拍照；USART3 物理链路未接；BKP 断电保持未验。
 - 任何新的上板结论必须写清：日期、烧录命令与回读结果、串口原文/日志路径、验收方式（人眼/人耳/寄存器读回）。

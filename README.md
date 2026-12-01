@@ -4,7 +4,7 @@
 
 本目录是 **多模式综合实验台**，底座来自 `stm32f103-bringup v1.0.0`（`91a4f49`）全树复制；远程仓为 [`BiscuiTs2026/multi-mode-test-bench`](https://github.com/BiscuiTs2026/multi-mode-test-bench)。
 
-> **证据口径**：本树复验了交叉编译、主机单测、静态分层检查三项（见 `PLAN.md`），并于 2026-12-01 上板复验了启动 banner、USART2 命令、`TIME`/`TEL`、AHT20 读数、LSE/RTC/BKP 寄存器与 200 ms OLED 页面作业（`evidence/20261201-f/`），同日又烧 ON 镜像核对 ADC 扫描 + DMA、RGB、SysTick 蜂鸣器、TIM1 超声与 PB14（`evidence/20261201-f1/`），随后核对 M1 四阈值告警联动（`evidence/20261201-g/`），阶段 H 又上板核对 M2 执行器与 M3 感知（`evidence/20261201-h/`）。其余上板证据仍继承自 `v1.0.0`，标注为“未在本树复验”；不得当作本树已验证结论。
+> **证据口径**：本树复验了交叉编译、主机单测、静态分层检查三项（见 `PLAN.md`），并于 2026-12-01 上板复验了启动 banner、USART2 命令、`TIME`/`TEL`、AHT20 读数、LSE/RTC/BKP 寄存器与 200 ms OLED 页面作业（`evidence/20261201-f/`），同日又烧 ON 镜像核对 ADC 扫描 + DMA、RGB、SysTick 蜂鸣器、TIM1 超声与 PB14（`evidence/20261201-f1/`），随后核对 M1 四阈值告警联动（`evidence/20261201-g/`），阶段 H 又上板核对 M2 执行器与 M3 感知（`evidence/20261201-h/`），阶段 I 核对 M4 万年历与 RTC 寄存器（`evidence/20261201-i/`）。其余上板证据仍继承自 `v1.0.0`，标注为“未在本树复验”；不得当作本树已验证结论。
 `pm_*` 源码是 `BiscuiTs2026/stm32-peripheral-model` 的快照：GPIO/UART 等早期文件对应基线 **`aa342e5`**（v0.1，GPIO + UART）；
 电机链于 2026-11-20 接入模型 **`69a578d`**（v0.7.0）的 `pm_pwm` / `pm_motor` core，逐字并入 6 个文件：
 `include/pm/pm_pwm.h`、`include/pm/pm_pwm_math.h`、`include/pm/pm_motor.h`、`src/core/pm_pwm.c`、`src/core/pm_motor.c`、`src/common/pm_pwm_math.c`（按 git blob 双向核对一致）。
@@ -21,7 +21,7 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 
 一套按"接口契约优先"方式组织的 STM32F1 外设代码：上层只依赖 `include/pm/` 里的公共 API，芯片相关的一切都收敛在 port 层。目标是换板子只改一张引脚表，换芯片只换一个 port 目录，核心逻辑永远能在主机上跑单测。
 
-当前处于 **上板验证阶段**：`pm_*` 契约层覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）。原先留在 APP 胶水里的部分已在 S3–S10 拆分中下沉：USART2/USART3 共享解析与空闲帧判定在 `src/components/pm_cmd/`（`pm_linebuf` 分帧：半帧、粘包、溢出断包），`HELP`/`PING`/`STAT`/`I2C` 回包在 `src/components/sys_cmds/`，AHT20 在 `src/components/aht20_dev/`，ADC 后台采样在 `src/components/adc_dev/`，OLED 四行仪表盘在 `src/components/oled_ui/`、`oled_ch1116/`，模式层与遥测在 `src/components/mode_dev/`，M1 阈值与告警联动在 `src/components/env_mon_dev/`，M2 执行器在 `src/components/m2_dev/`，M3 感知在 `src/components/m3_dev/`，RGB 在 `src/components/rgb_dev/`，日历/BKP 在 `src/components/rtc_dev/`；测距作业在 `src/components/sonar_dev/`（默认 OFF、`DIST` 回 `disabled`；`PM_ENABLE_SONAR=ON` 时可用，见验证状态表）；`src/app/main.c` 只剩初始化、主循环与钩子绑定。
+当前处于 **上板验证阶段**：`pm_*` 契约层覆盖 GPIO、UART、PWM、输入侧、继电器、电机、RTC/BKP、日历与定时器仲裁（`pm_pwm.h`、`pm_track.h`、`pm_encoder.h`、`pm_relay.h`、`pm_motor.h`、`pm_timer.h`、`pm_rtc.h`、`pm_bkp.h`、`pm_time.h`）。原先留在 APP 胶水里的部分已在 S3–S10 拆分中下沉：USART2/USART3 共享解析与空闲帧判定在 `src/components/pm_cmd/`（`pm_linebuf` 分帧：半帧、粘包、溢出断包），`HELP`/`PING`/`STAT`/`I2C` 回包在 `src/components/sys_cmds/`，AHT20 在 `src/components/aht20_dev/`，ADC 后台采样在 `src/components/adc_dev/`，OLED 四行仪表盘在 `src/components/oled_ui/`、`oled_ch1116/`，模式层与遥测在 `src/components/mode_dev/`，M1 阈值与告警联动在 `src/components/env_mon_dev/`，M2 执行器在 `src/components/m2_dev/`，M3 感知在 `src/components/m3_dev/`，M4 万年历在 `src/components/m4_dev/`，RGB 在 `src/components/rgb_dev/`，日历/BKP 在 `src/components/rtc_dev/`；测距作业在 `src/components/sonar_dev/`（默认 OFF、`DIST` 回 `disabled`；`PM_ENABLE_SONAR=ON` 时可用，见验证状态表）；`src/app/main.c` 只剩初始化、主循环与钩子绑定。
 
 ---
 
@@ -32,9 +32,9 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | 项目 | 状态 | 证据 / 数字 |
 | --- | --- | --- |
 | 交叉编译 | 通过（本树已实测） | `arm-none-eabi-gcc 14.3.1`，`-Wall -Wextra -Wshadow`，项目代码无警告 |
-| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **49900 B / 64 KB（76.14%）**，RAM **7184 B / 20 KB（35.08%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **50852 B / 64 KB（77.59%）**，RAM **7208 B / 20 KB（35.20%）**（`evidence/20261201-h/build-off.log`、`build-on.log`，2026-12-01 阶段 H；较阶段 G 的 45516/6912 与 46372/6936 分别 +4384/+272 与 +4480/+272） |
-| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 49900 B；ON 50852 B）、`.hex`、`.map` |
-| 主机单测 | 通过（本树已实测） | 286 项断言，0 失败（MSVC 19.51，C11；`evidence/20261201-h/host-tests.log`，2026-12-01） |
+| 尺寸 | 通过（本树已实测） | **OFF（默认）**：Flash **50916 B / 64 KB（77.69%）**，RAM **7184 B / 20 KB（35.08%）**；**ON（`PM_ENABLE_SONAR=ON`）**：Flash **51868 B / 64 KB（79.14%）**，RAM **7208 B / 20 KB（35.20%）**（`evidence/20261201-i/build-off.log`、`build-on.log`，2026-12-01 阶段 I；较阶段 H 的 49900/7184 与 50852/7208 各 +1016/+0） |
+| 产物 | 已生成 | `pm_f103_demo`（ELF）、`.bin`（OFF 50916 B；ON 51868 B）、`.hex`、`.map` |
+| 主机单测 | 通过（本树已实测） | 295 项断言，0 失败（MSVC 19.51，C11；`evidence/20261201-i/host-tests.log`，2026-12-01） |
 | 动态分配 | 不存在 | `nm` 中无 `malloc` / `free` / `_sbrk` |
 | 时钟 | 72 MHz | `RCC_CFGR = 0x001D040A`（HSE+PLL×9、APB1÷2）；banner `core clock = 72000000 Hz`（§2） |
 | USART2 调试口 | 通过 | 115200 8N1 双向收发，`hb` 每秒一行（§5） |
@@ -43,7 +43,7 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | AHT20 温湿度 | 通过 | `AHT ok rh=40.8 t=20.4 raw=18 68 A7 F5 A3 11 rst=0`（§12） |
 | HC-SR04 测距 | 可选启用（默认 OFF） | 默认 `PM_ENABLE_SONAR=OFF`：`DIST` 固定回 `DIST err=disabled`。`-DPM_ENABLE_SONAR=ON` 时用 **TIM1_CH3 (PA10) 输入捕获**、1 MHz 时基（PSC=71，ARR=65535），PA11 保持 TRIG；2026-12-01 上板读回 `TIM1 CR1=0x1/DIER=0x8/CCMR2=0x1/CCER=0x100/PSC=71/ARR=0xFFFF`，`DIST cm=98.7 us=5727`，捕获路径通过；旧 DWT 实现的 `cm=5.9/6.2/7.1` 证据见 §133、决策 0020；未用尺子校距 |
 | CH1116 OLED | 通过 | 文字、`frame` 图案（col=2 下 9 条竖线、四边完整）、`live` 500 ms（§15–§19，继承证据）；本树 2026-12-01 已把 live 改为 **200 ms 四行仪表盘**，页面作业实测 98 ms/帧（`serial.log`）；live 期间的 1 Hz 自动测距在 `PM_ENABLE_SONAR=ON` 时恢复，默认 OFF 下静默跳过 |
-| 按键 | 通过（带限制） | 20 ms 消抖，6 组 pressed/released 无重复无漏（§7）。**限制：主循环每 200 ms 约 98 ms 被 OLED 整页 I2C 占住（本树实测），短于约 100 ms 的点按可能整段丢失**（M1-e、`evidence/MANUAL-CHECKS.md`、`TECH_DEBT.md` D23）。2026-12-01 起 KEY1 按下循环 IDLE→M1→M2→M3，KEY2 在 M1 选阈值、在 M2 选执行器；该路径用 `EVENT 1 256/257/512` 复放通过，物理按压未重测 |
+| 按键 | 通过（带限制） | 20 ms 消抖，6 组 pressed/released 无重复无漏（§7）。**限制：主循环每 200 ms 约 98 ms 被 OLED 整页 I2C 占住（本树实测），短于约 100 ms 的点按可能整段丢失**（M1-e、`evidence/MANUAL-CHECKS.md`、`TECH_DEBT.md` D23）。2026-12-01 起 KEY1 按下循环 IDLE→M1→M2→M3→M4，KEY2 在 M1 选阈值、在 M2 选执行器、在 M4 选时/分；该路径用 `EVENT 1 256/257/512` 复放通过，物理按压未重测 |
 | ADC1 | **部分通过（新扫描路径已上板）** | PA5 电位器静态 2124–2126（30 次极差 2 LSB）；PA4 NTC 升温 raw 2293→1792、降温回升，判定 NTC 在分压低端（§28）。**2026-12-01 改为 ADC1 双通道扫描 + DMA1_Channel1 循环搬运并上板核对**：`ADC pot=2451 pot_mv=1975 ntc=2274 ntc_mv=1833`；`ADC1 CR1=0x100`(SCAN)、`CR2=0x001E0103`(CONT+DMA)、`SQR3=0xA4`(IN4/IN5)、`DMA1 CCR1=0x25AF`、`CNDTR1=2`，DMA 缓冲 `08E6 0993` 与串口一致；电位器转动响应仍未验证（缺十字螺丝刀） |
 | USART2 命令（本树 2026-12-01） | 通过 | banner `multi-mode-test-bench`、`core clock = 72000000 Hz`；`TIME`、`TEL`、`SET tel 500`/`GET tel=500`、`SET mode 1`、`EVENT 1 7`、`ADC pot=4095 ntc=2277`、`AHT ok rh=59.5 t=20.9` 均有回包（`serial.log`） |
 | LSE / RTC（本树 2026-12-01） | 通过 | OpenOCD 读 `RCC_BDCR=0x8103`：LSEON=1、LSERDY=1、RTCSEL=LSE、RTCEN=1；RTC CNT 1.1 s 内 +1（`0x30E87607`→`0x30E87608`）；`TIME` 回 2026-01-01 且秒数递增（`openocd-lse.log`） |
@@ -52,6 +52,7 @@ RTC/BKP 于 2026-12-01 接入模型 **`9b9856b`**（v0.9.0）：逐字并入 `in
 | M1 环境监控（本树 2026-12-01） | **部分通过** | `MODE 1` 后 `GET` 见四阈值与 `sel/alm/out`；`SET temp/rh/ntc/pot` 分别触发 `alm=1/2/4/8`，`TEL` 同步 `out=1 rgb=1`，`RELAY stat pb5=1`、`PWM stat buz=200Hz/20%`、`RGB stat 100 0 0`、OLED 行 3 `M1 ALM ...`；回落后 `pb5=0`、`buz=off`、`RGB 0 100 0`，退出 M1 后 `RGB 0 0 0`。`MODE 1` 与 KEY1/KEY2/编码器事件用 `EVENT` 复放通过，**物理按键/旋钮未由人操作，LED 颜色与继电器触点未目视**。证据 `evidence/20261201-g/` |
 | M2 执行器实验室（本树 2026-12-01） | **部分通过** | `MODE 2` 后：`M2 SERVO 45` → TIM4 `CCR3=0xCC8`（1000 µs，`PSC=21/ARR=0xFFAD`）；`M2 MOTOR FWD 30` → TIM2 `CCR1=0x438`(1080)、`CCR2=0`；`M2 RGB 100 0 0` → TIM3 `CCR1=0x8CA0`、`CCR2/3=0`；`M2 RELAY ON` → `GPIOB ODR` bit5=1；`M2 BUZ 100` 回 `buz=1` 后下一次 `M2` 已 `buz=0`，单次 ≤500 ms。OLED 行 3 `M2 S45 M30 R1 C1`。`EVENT` 复放 KEY2/旋钮/编码器按键完成选择、调速、换向、换色、继电器翻转与短响；**电机是否真转、舵机机械角度、LED 颜色/亮度、继电器触点、蜂鸣器声音未目视/耳听**。退出 M2 后 TIM2/3 CCR 归零、TIM4 回 90°、PB5/PB9=0。证据 `evidence/20261201-h/` |
 | M3 感知（本树 2026-12-01） | **部分通过** | `MODE 3` 后静默测距 `M3 stat dist=987`（98.7 cm），`TEL` 同步 `dist= trk=0 enc=0`；OLED 行 1 `DIST=98.7cm`、行 2 `TRK=0 ENC=0`、行 3 `M3 D=98.7 T=0 E=0`。约 1 s 后距离随目标变化（987→973）。**编码器未物理转动、循迹未遮挡/移线，`enc=0/trk=0` 为静止值；距离未用尺子校准**。证据 `evidence/20261201-h/` |
+| M4 万年历（本树 2026-12-01） | **部分通过** | `MODE 4` 后 OLED 行 0 `MODE=M4 UP=15S`、行 1 `DATE=2026-12-01`、行 2 `TIME=12:37:26 TUE`、行 3 `RTC=OK SEL=H B=15`；`TIME` 回 `y=2026 mo=12 d=1 h=12 mi=34 s=56 wd=1`。`EVENT 3 1` 时 +1（12→13），KEY2 后 `EVENT 3 2` 分 +2；`TIMESET 849443696` 后回到 `12:34:56`，再 +1 分为 `12:35:57`。RTC 寄存器 `RCC_BDCR=0x00008103`、`CNTL 0x7BDD→0x7BE0`（3 s +3）；`PRLL` 读回复位值 `0x8000`（RTC 已运行时未重写，长期精度未验证）。**物理旋钮未转，`EVENT` 复放同一入口**。证据 `evidence/20261201-i/` |
 | USART3 分帧（本树 2026-12-01） | 通过（主机） | `pm_linebuf` 28 项断言覆盖半帧/粘包/噪声/空闲/溢出断包；USART2 实机命令走同一解析器。**USART3 物理链路本轮未接** |
 | PWM 舵机 / 蜂鸣器 | **部分通过** | PB8 五档脉宽 500/1000/1500/2000/2500 µs 与回包一致；`PWM dbg` 实测 `psc=71`、`fpwm=50.0Hz`、`CCR3` 0/180→500/2500（§32）。**舵机"有动作"已由用户目视确认；角度精度、到位抖动/回弹、带负载表现未验证；蜂鸣器已改为 SysTick 固定 200 Hz / 20%，2026-12-01 回读 `GPIOB CRH` PB9=推挽输出、8 次 `GPIOB ODR` 在 `F810/FA10` 间交替，软件相位在翻转；声音未采集**（§30.3） |
 | RGB（TIM3 PA6/PA7/PB0） | **部分通过（命令/寄存器）** | 2026-12-01 新增并上板：`RGB 30 40 50` → `TIM3 PSC=1/ARR=35999/CCER=0x111`，`CCR1/2/3=10800/14400/18000`（30%/40%/50%），`RGB off` 归零；**LED 实际颜色与亮度未目视**。上板时修正 `pwm_count` 3→6 与 `rgb_dev_init` 未传 `cfg.hw_id` 两个缺陷 |
@@ -137,7 +138,7 @@ cmake --build build-host --config Debug
 ./build-host/Debug/pm_host_tests.exe
 ```
 
-输出形如 `286 checks, 0 failure(s)`，退出码 0 表示全过（数字取自 `evidence/20261201-h/host-tests.log`，2026-12-01；新增测试时同步更新此处）。
+输出形如 `295 checks, 0 failure(s)`，退出码 0 表示全过（数字取自 `evidence/20261201-i/host-tests.log`，2026-12-01；新增测试时同步更新此处）。
 
 ---
 
@@ -194,7 +195,7 @@ USART2（115200）与 USART3（9600，蓝牙透传）跑**同一个解析器，�
 | `MODE` / `MODE <n>` | 显示或切换模式（`0=IDLE`、`1=M1` 环境监控、`2=M2` 执行器实验室、`3=M3` 感知），切换时打印 `MODE enter/exit` |
 | `M2` | M2 执行器实验室：`M2 servo <0..180>`、`M2 motor fwd\|rev\|stop [0..100]`、`M2 rgb r g b\|off\|next`、`M2 relay on\|off\|toggle`、`M2 buz [1..500]`、`M2 sel sv\|mo\|rgb\|rly\|buz`；蜂鸣器只短响，进入/退出 M2 强制安全态 |
 | `M3` | M3 感知状态：`M3 stat dist=<0.1cm> trk=<0/1> enc=<count>`；距离由 500 ms 静默测距更新，不打印 `DIST` 行 |
-| `SET <tel\|thr\|temp\|rh\|ntc\|pot\|mode> <v>` | 设置遥测周期（100–10000 ms）、当前选中阈值、四路 M1 阈值（温度 0..1250、湿度 0..1000、NTC/POT 0..4095；0=禁用）或模式（0..3）；成功后立即重判告警 |
+| `SET <tel\|thr\|temp\|rh\|ntc\|pot\|mode> <v>` | 设置遥测周期（100–10000 ms）、当前选中阈值、四路 M1 阈值（温度 0..1250、湿度 0..1000、NTC/POT 0..4095；0=禁用）或模式（0..4）；成功后立即重判告警 |
 | `GET [tel\|thr\|temp\|rh\|ntc\|pot\|mode\|sel\|alm\|out\|up]` | 读回设置、四路阈值、选中通道、告警掩码/输出状态或运行毫秒；不带参数返回一行汇总 |
 | `TEL` | 立即输出一帧 `TEL seq= up= mode= name= now= rh10= t10= ntc= pot= ev= alm= out= rgb= sel= thr_t= thr_rh= thr_ntc= thr_pot= dist= trk= enc=` |
 | `EVENT <id> [arg]` | 统一事件入口：`1=KEY`（arg 低 8 位 id，0x100 表示按下）、`3=ENC` 档数、`4=ENC_BTN`；本地按键与编码器走同一队列。KEY1 循环切模式；M1 下 KEY2 选阈值、旋钮调阈值；M2 下 KEY2 选执行器、旋钮调参数、编码器按键执行当前项 |

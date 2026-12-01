@@ -21,6 +21,10 @@ const char *cal_dev_cmd(const char *line);
 /* 0 when the RTC is not available, otherwise seconds since 2000-01-01. */
 uint32_t cal_dev_epoch(void);
 
+/* Writes a new epoch through pm_rtc_set(). 0 on success, -1 when the RTC is
+ * not ready or the model rejects the value. */
+int cal_dev_set_epoch(uint32_t epoch);
+
 int      cal_dev_ready(void);
 uint16_t cal_dev_boot_count(void);
 uint32_t cal_dev_param(void);
