@@ -1,0 +1,74 @@
+﻿### CMD MODE 2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=99.0 us=5744
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 1 512
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=57 up=55101 mode=2 name=M2 now=820548145 rh10=539 t10=213 ntc=2278 pot=2450 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=990 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 3 2
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.6 us=5721
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 4 1
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=58 up=56101 mode=2 name=M2 now=820548146 rh10=539 t10=214 ntc=2279 pot=2448 ev=6 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=986 trk=0 enc=0
+hb
+### CMD M2
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.7 us=5723
+### CMD EVENT 1 512
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 3 1
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=59 up=57101 mode=2 name=M2 now=820548147 rh10=539 t10=214 ntc=2279 pot=2450 ev=8 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=987 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 4 1
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.6 us=5721
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=60 up=58101 mode=2 name=M2 now=820548148 rh10=540 t10=214 ntc=2279 pot=2451 ev=9 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=986 trk=0 enc=0
+hb
+### CMD M2 SEL BUZ
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=B
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=57.0 us=3307
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD EVENT 4 1
+EVENT ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=B
+TEL seq=61 up=59101 mode=2 name=M2 now=820548149 rh10=540 t10=214 ntc=2279 pot=2450 ev=10 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=570 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=99.1 us=5748
+### CMD MODE 0
+MODE exit=M2
+MODE enter=IDLE
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0

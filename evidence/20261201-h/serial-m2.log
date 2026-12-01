@@ -1,0 +1,93 @@
+﻿### CMD MODE
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE n=0 name=IDLE
+TEL seq=30 up=29101 mode=0 name=IDLE now=820548119 rh10=541 t10=214 ntc=2279 pot=2451 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=999 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=99.1 us=5746
+### CMD MODE 2
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+TEL seq=31 up=30101 mode=2 name=M2 now=820548120 rh10=541 t10=214 ntc=2280 pot=2450 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=991 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.6 us=5721
+### CMD M2 SERVO 0
+M2 stat sv=0 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 SERVO 180
+M2 stat sv=1800 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=32 up=31101 mode=2 name=M2 now=820548121 rh10=541 t10=214 ntc=2280 pot=2450 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=986 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 SERVO 90
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.2 us=5694
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 MOTOR FWD 30
+M2 stat sv=900 mo=fwd:30 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=33 up=32101 mode=2 name=M2 now=820548122 rh10=541 t10=214 ntc=2284 pot=2451 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=982 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 MOTOR REV 40
+M2 stat sv=900 mo=rev:40 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=60.3 us=3497
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 MOTOR STOP
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=34 up=33101 mode=2 name=M2 now=820548123 rh10=541 t10=214 ntc=2279 pot=2450 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=603 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 RGB 100 0 0
+M2 stat sv=900 mo=stop:0 rgb=100,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=99.5 us=5773
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 RGB NEXT
+M2 stat sv=900 mo=stop:0 rgb=0,100,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 RELAY ON
+TEL seq=35 up=34101 mode=2 name=M2 now=820548124 rh10=541 t10=214 ntc=2281 pot=2451 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=995 trk=0 enc=0
+hb
+M2 stat sv=900 mo=stop:0 rgb=0,100,0 rly=1 buz=0 sel=S
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=83.6 us=4851
+### CMD M2 RELAY OFF
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=0,100,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 BUZ 100
+M2 stat sv=900 mo=stop:0 rgb=0,100,0 rly=0 buz=1 sel=S
+TEL seq=36 up=35101 mode=2 name=M2 now=820548125 rh10=541 t10=214 ntc=2280 pot=2448 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=836 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.7 us=5722
+### CMD M2
+M2 stat sv=900 mo=stop:0 rgb=0,100,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD TEL
+TEL seq=37 up=35987 mode=2 name=M2 now=820548126 rh10=541 t10=214 ntc=2279 pot=2451 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=987 trk=0 enc=0
+TEL sent=1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=38 up=36101 mode=2 name=M2 now=820548126 rh10=540 t10=214 ntc=2280 pot=2450 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=987 trk=0 enc=0

@@ -92,6 +92,19 @@ int rgb_dev_set(uint8_t r, uint8_t g, uint8_t b)
     return (s_ready != 0u) ? 0 : -1;
 }
 
+void rgb_dev_get(uint8_t *r, uint8_t *g, uint8_t *b)
+{
+    if (r != NULL) {
+        *r = s_pct[0];
+    }
+    if (g != NULL) {
+        *g = s_pct[1];
+    }
+    if (b != NULL) {
+        *b = s_pct[2];
+    }
+}
+
 const char *rgb_dev_cmd(const char *line)
 {
     const char *p;

@@ -4,7 +4,8 @@
  * Every mode implements OnEnter / Tick / OnExit (plus OnEvent). All input
  * that a mode can see is funnelled through one entry, mode_dev_post(), and
  * the main loop drains the queue from mode_dev_tick(). The scheduler is
- * deliberately tiny: a fixed queue and two built-in modes (IDLE, M1).
+ * deliberately tiny: a fixed queue and four built-in modes
+ * (IDLE, M1 environment, M2 actuators, M3 sensing).
  */
 #ifndef MODE_DEV_H
 #define MODE_DEV_H

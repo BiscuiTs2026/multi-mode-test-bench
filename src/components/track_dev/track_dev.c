@@ -98,8 +98,18 @@ void track_dev_init(void)
     s_ready = (pm_track_init(&s_track, &cfg) == PM_OK) ? 1u : 0u;
 }
 
-const char *track_dev_cmd(const char *line)
+int track_dev_raw(void)
 {
+    bool on_line = false;
+
+    if (s_ready == 0u) {
+        return -1;
+    }
+    (void)pm_track_read_raw(&s_track, &on_line);
+    return (on_line != false) ? 0 : 1;
+}
+
+const char *track_dev_cmd(const char *line){
     const char *p = skip_sp(line);
 
     if (ci_eq_n(p, "TRACK", 5u) == 0) {

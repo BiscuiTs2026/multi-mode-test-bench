@@ -8,6 +8,15 @@
 
 void motor_dev_init(void);
 
+/* Programmatic drive for M2. dir: -1 reverse, 0 stop/coast, +1 forward;
+ * duty_pct 0..100. Returns 0 on success, -1 when the driver is not ready or
+ * the duty is out of range. */
+int motor_dev_set_state(int dir, uint32_t duty_pct);
+
+/* Current state for M2 display/telemetry: dir -1/0/+1 and duty 0..100.
+ * Returns 0 on success, -1 when the driver is not ready. */
+int motor_dev_get_state(int *dir, uint32_t *duty_pct);
+
 /* Board diagnostic text for "MOTOR dbg": returns one complete reply line
  * including CRLF, or NULL when no board hook is installed. The entry layer
  * binds a board header (platform/<chip>) implementation here, so the motor

@@ -26,7 +26,7 @@
 | 传感器采样服务 | 已实测（上板） | AHT20 沿用后台读取；ADC PA4/PA5 每 200 ms 采样缓存；字段进 `TEL` |
 | USART3 分帧 | 已实测（主机） | `pm_linebuf` 64 B：半帧/粘包/溢出断包 28 项断言；两路串口共用 |
 | 按键与命令统一入口 | 已实测（编译 + `EVENT` 复放） | 按键边沿、编码器档数/按键与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()`；物理输入未重测 |
-| 业务模式 | M1 已落地 | `IDLE`/`M1`；M1 四阈值告警联动，见阶段 G |
+| 业务模式 | M1/M2/M3 已落地 | `IDLE`/`M1`/`M2`/`M3`；M1 四阈值告警联动见阶段 G，M2 执行器与 M3 感知见阶段 H |
 | CubeMX 生成物与平台层 diff | 完成 | `cubemx/PLATFORM-DIFF.md`；只吸收 LSE，其余保留手写 |
 | LSE 手写使能 | 完成 | `platform/stm32f103/pm_platform.c` 在 72 MHz 后单独开 LSE，失败不回退 |
 | 固件 banner 身份 | 完成 | `src/app/main.c` 改为 `multi-mode-test-bench` |
@@ -115,6 +115,18 @@
 - [x] Programmer CLI 2.24.0 `-v` 烧录；四路告警分别复现并回读 TIM3 CCR/GPIOB ODR；`EVENT` 复放按键/编码器路径；物理按键/旋钮未人工操作；
 - [x] 蜂鸣器验证纪律写入 `AGENTS.md` §8：默认静音、单响 ≤500 ms、测后立即 `MODE 0`/恢复阈值。
 
+### 阶段 H：M2 执行器实验室 + M3 感知（2026-12-01）
+
+- [x] `MODE 2` 进入 M2；`M2 SERVO/MOTOR/RGB/RELAY/BUZ` 控制舵机、电机双路调速、RGB、继电器、蜂鸣器；
+- [x] KEY2 选执行器，编码器旋钮调当前项，编码器按键执行当前项；全部经 `mode_dev_post()`；
+- [x] OLED 行 3 显示 `M2 S<角度> M<占空比> R<0|1> C<颜色码>`；进入/退出 M2 回安全态；
+- [x] 蜂鸣器默认静音，`M2 BUZ` 单次 ≤500 ms，到期自动关，连续音强制关闭；
+- [x] `MODE 3` 进入 M3；每 500 ms 静默测距，`M3 stat dist/trk/enc` 与 `TEL` 末尾 `dist/trk/enc` 同步；
+- [x] OLED 行 1 `DIST=..cm`、行 2 `TRK=.. ENC=..`、行 3 `M3 D/T/E`；
+- [x] OFF 49900/7184 B、ON 50852/7208 B；host 286/0；分层 0 ERROR / 4 WARN；
+- [x] Programmer CLI 2.24.0 `-v` 烧录；TIM4/TIM2/TIM3 CCR 与 `GPIOB ODR` 回读、退出安全态、M2/M3 串口与 OLED dump 留档；
+- [ ] 物理按键/旋钮、电机实际转动、舵机角度、LED 颜色、继电器触点、蜂鸣器声音、编码器旋转与循迹遮挡由人复验。
+
 ## 4. 验收标准（阶段 E）
 
 - [x] OFF/ON 构建：41000/6592、41836/6616 B；
@@ -139,5 +151,5 @@
 
 1. 上板验证 LSE 起振、`TIME` 走时、复位后计数保持、`PARAM` 掉电保持；
 2. 上板验证 F1 的 ADC 扫描 + DMA、TIM1 超声、RGB 三路、SysTick 蜂鸣器与 PB14 循迹（已完成）；
-3. M1 物理按键/旋钮、LED 颜色、继电器触点由人复验；题目细化后继续 M2/M3；
+3. M1/M2/M3 的物理按键/旋钮、电机实际转动、舵机角度、LED 颜色、继电器触点、蜂鸣器声音、编码器旋转与循迹遮挡由人复验；
 4. 新增外设先回模型仓改契约并升版本，再逐字回灌；推送按“连续两次失败即停”执行。

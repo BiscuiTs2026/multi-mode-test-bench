@@ -1,0 +1,7 @@
+MODE 3
+M3
+TEL
+OLED dump live
+M3
+TEL
+MODE 0

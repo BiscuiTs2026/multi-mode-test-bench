@@ -1,0 +1,8 @@
+﻿
+### CMD PWM stat
+PWM stat servo=45.0c pulse=1000us buz=off
+### CMD PWM dbg
+PWM dbg apb1enr=0x18260007 apb2enr=0x00000A0D cr1=0x00000081 psc=0x00000015 arr=0x0000FFAD ccmr2=0x00000068 ccer=0x0000
+0100 ccr3=0x00000CC8 cnt0=16845 cnt1=14928 dt=20ms crh=0x88888B2B mapr=0x00000000 fpwm=50.0Hz
+
+

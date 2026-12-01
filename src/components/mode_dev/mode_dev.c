@@ -13,13 +13,17 @@
 #include "aht20_dev.h"
 #include "adc_dev.h"
 #include "env_mon_dev.h"
+#include "m2_dev.h"
+#include "m3_dev.h"
+#include "encoder_dev.h"
 #include "pm_cmd.h"
 #include "pm_cmd_out.h"
 #include "pm_osal.h"
+#include "track_dev.h"
 
 #include <stddef.h>
 
-#define MODE_COUNT       2u
+#define MODE_COUNT       4u
 #define MODE_EVTQ_DEPTH  8u
 #define MODE_TEL_MS_DEF  1000u
 #define MODE_TEL_MS_MIN  100u
@@ -159,9 +163,69 @@ static void on_m1_exit(mode_dev_t *m, uint32_t now)
     log_mode("exit", "M1");
 }
 
+static void on_m2_enter(mode_dev_t *m, uint32_t now)
+{
+    PM_UNUSED(m);
+    PM_UNUSED(now);
+    m2_dev_enter();
+    log_mode("enter", "M2");
+}
+
+static void on_m2_event(mode_dev_t *m, const mode_evt_t *e, uint32_t now)
+{
+    PM_UNUSED(m);
+    PM_UNUSED(e);
+    PM_UNUSED(now);
+}
+
+static void on_m2_tick(mode_dev_t *m, uint32_t now)
+{
+    PM_UNUSED(m);
+    m2_dev_tick(now);
+}
+
+static void on_m2_exit(mode_dev_t *m, uint32_t now)
+{
+    PM_UNUSED(m);
+    PM_UNUSED(now);
+    m2_dev_exit();
+    log_mode("exit", "M2");
+}
+
+static void on_m3_enter(mode_dev_t *m, uint32_t now)
+{
+    PM_UNUSED(m);
+    PM_UNUSED(now);
+    m3_dev_enter();
+    log_mode("enter", "M3");
+}
+
+static void on_m3_event(mode_dev_t *m, const mode_evt_t *e, uint32_t now)
+{
+    PM_UNUSED(m);
+    PM_UNUSED(e);
+    PM_UNUSED(now);
+}
+
+static void on_m3_tick(mode_dev_t *m, uint32_t now)
+{
+    PM_UNUSED(m);
+    m3_dev_tick(now);
+}
+
+static void on_m3_exit(mode_dev_t *m, uint32_t now)
+{
+    PM_UNUSED(m);
+    PM_UNUSED(now);
+    m3_dev_exit();
+    log_mode("exit", "M3");
+}
+
 static const mode_ops_t s_modes[MODE_COUNT] = {
     { "IDLE", on_idle_enter, on_idle_event, on_idle_tick, on_idle_exit },
     { "M1",   on_m1_enter,   on_m1_event,   on_m1_tick,   on_m1_exit   },
+    { "M2",   on_m2_enter,   on_m2_event,   on_m2_tick,   on_m2_exit   },
+    { "M3",   on_m3_enter,   on_m3_event,   on_m3_tick,   on_m3_exit   },
 };
 
 static void mode_enter(uint8_t index, uint32_t now_ms)
@@ -195,7 +259,9 @@ static void mode_next(uint32_t now_ms)
 
 /* Keys and the encoder are mode-agnostic: they enter through the same queue as
  * MODE/SET/EVENT, but are consumed here so no business mode has to repeat the
- * navigation rules. */
+ * navigation rules. KEY1 always changes mode; KEY2/rotation follow the active
+ * mode (M1 thresholds, M2 actuators); the encoder push switches mode except
+ * inside M2, where it performs the selected actuator action. */
 static int handle_control(const mode_evt_t *e, uint32_t now_ms)
 {
     if (e->id == MODE_EVT_KEY) {
@@ -208,18 +274,30 @@ static int handle_control(const mode_evt_t *e, uint32_t now_ms)
         if (id == 0u) {
             mode_next(now_ms);
         } else if (id == 1u) {
-            env_mon_select_next();
+            if (s_dev.index == 1u) {
+                env_mon_select_next();
+            } else if (s_dev.index == 2u) {
+                m2_dev_select_next();
+            }
         }
         return 1;
     }
     if (e->id == MODE_EVT_ENC_BTN) {
         if ((e->arg & 1u) != 0u) {
-            mode_next(now_ms);
+            if (s_dev.index == 2u) {
+                m2_dev_action();
+            } else {
+                mode_next(now_ms);
+            }
         }
         return 1;
     }
     if (e->id == MODE_EVT_ENC) {
-        env_mon_adjust((int32_t)e->arg);
+        if (s_dev.index == 1u) {
+            env_mon_adjust((int32_t)e->arg);
+        } else if (s_dev.index == 2u) {
+            m2_dev_adjust((int32_t)e->arg);
+        }
         return 1;
     }
     return 0;
@@ -318,6 +396,17 @@ static void tel_emit(uint32_t now_ms)
     p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_NTC));
     p = put_s(p, " thr_pot=");
     p = pm_cmd_sput_u32(p, env_mon_threshold(ENV_MON_SEL_POT));
+    {
+        int32_t cm10 = 0;
+        int     trk = track_dev_raw();
+
+        p = put_s(p, " dist=");
+        p = (m3_dev_distance(&cm10) != 0) ? put_i32(p, cm10) : put_i32(p, -1);
+        p = put_s(p, " trk=");
+        p = put_i32(p, (int32_t)trk);
+        p = put_s(p, " enc=");
+        p = put_i32(p, encoder_dev_count());
+    }
     p = put_s(p, "\r\n");
     *p = '\0';
 
@@ -341,6 +430,8 @@ void mode_dev_init(uint32_t (*epoch_fn)(void))
     s_dev.epoch_fn = epoch_fn;
 
     env_mon_init();
+    m2_dev_init();
+    m3_dev_init();
     mode_enter(0u, now_ms);
 }
 
@@ -449,7 +540,7 @@ const char *mode_dev_cmd(const char *line)
             }
         } else if (pm_cmd_ci_equal(name, "mode")) {
             if (val >= MODE_COUNT) {
-                return "SET err=range mode=0..1\r\n";
+                return "SET err=range mode=0..3\r\n";
             }
             mode_switch((uint8_t)val, pm_osal_now_ms());
         } else {

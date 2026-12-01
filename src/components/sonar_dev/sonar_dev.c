@@ -35,6 +35,7 @@ typedef struct {
     uint32_t          t0_ms;
     uint8_t           active;
     uint8_t           auto_live;   /* this measurement was started by live mode */
+    uint8_t           silent;      /* M3: update the cache, print nothing */
 } dist_job_t;
 
 static dist_job_t s_dist;
@@ -81,14 +82,16 @@ void sonar_dev_start(cmd_port_t *c, uint8_t auto_live)
             return;                        /* live skips this period */
         }
         /* Manual DIST must not run a second HC-SR04 sequence next to the
-         * measurement live started. */
-        pm_cmd_out_tx_str(c, (s_dist.auto_live != 0u) ? "DIST err=busy live\r\n"
-                                           : "DIST err=busy\r\n");
+         * measurement live or M3 started. */
+        pm_cmd_out_tx_str(c, (s_dist.silent != 0u) ? "DIST err=busy\r\n"
+                                           : ((s_dist.auto_live != 0u) ? "DIST err=busy live\r\n"
+                                                                       : "DIST err=busy\r\n"));
         return;
     }
 
     s_dist.c         = c;
     s_dist.auto_live = auto_live;
+    s_dist.silent    = 0u;
     pm_sonar_clear_edge();
     pm_sonar_pulse();
 
@@ -98,6 +101,39 @@ void sonar_dev_start(cmd_port_t *c, uint8_t auto_live)
         oled_ui_now_row();      /* the echo window is ~20 ms, show it */
     }
 #endif /* PM_ENABLE_SONAR */
+}
+
+int sonar_dev_request_silent(void)
+{
+#if PM_ENABLE_SONAR
+    if (s_dist.active != 0u) {
+        return -1;
+    }
+    s_dist.c         = NULL;
+    s_dist.auto_live = 0u;
+    s_dist.silent    = 1u;
+    pm_sonar_clear_edge();
+    pm_sonar_pulse();
+    s_dist.t0_ms  = pm_osal_now_ms();
+    s_dist.active = 1u;
+    return 0;
+#else
+    return -1;
+#endif
+}
+
+int sonar_dev_last_distance(int32_t *cm10)
+{
+#if PM_ENABLE_SONAR
+    if ((cm10 == NULL) || (s_dist_last_ok == 0u)) {
+        return 0;
+    }
+    *cm10 = (int32_t)s_dist_last_cm10;
+    return 1;
+#else
+    (void)cm10;
+    return 0;
+#endif
 }
 
 void sonar_dev_service(uint32_t now)
@@ -120,6 +156,10 @@ void sonar_dev_service(uint32_t now)
         pm_sonar_clear_edge();
         s_dist_last_ok   = 0u;
         pm_cmd_out_last_set("DIST err=tout");
+        if (s_dist.silent != 0u) {
+            s_dist.silent = 0u;
+            return;
+        }
         if (s_dist.auto_live != 0u) {
             pm_cmd_out_tx_str(s_dist.c, "DIST live ");
             s_dist.auto_live = 0u;
@@ -137,6 +177,10 @@ void sonar_dev_service(uint32_t now)
         /* HC-SR04 holds ECHO high ~38 ms when nothing reflects the burst. */
         s_dist_last_ok = 0u;
         pm_cmd_out_last_set("DIST err=tout");
+        if (s_dist.silent != 0u) {
+            s_dist.silent = 0u;
+            return;
+        }
         if (s_dist.auto_live != 0u) {
             pm_cmd_out_tx_str(s_dist.c, "DIST live ");
             s_dist.auto_live = 0u;
@@ -151,6 +195,10 @@ void sonar_dev_service(uint32_t now)
 
     s_dist_last_cm10 = cm10;
     s_dist_last_ok   = 1u;
+    if (s_dist.silent != 0u) {
+        s_dist.silent = 0u;
+        return;
+    }
     if (s_dist.auto_live == 0u) {
         dist_last_ok(cm10);
     }

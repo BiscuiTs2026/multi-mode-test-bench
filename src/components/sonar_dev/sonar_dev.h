@@ -28,4 +28,12 @@ int sonar_dev_busy(void);
 /* Live-page hook: starts one measurement if possible. */
 void sonar_dev_live_poke(cmd_port_t *port);
 
+/* M3 hook: start one measurement without printing a DIST line. Returns 0 when
+ * accepted, -1 when disabled or another measurement is already in flight. */
+int sonar_dev_request_silent(void);
+
+/* Last good distance in 0.1 cm. Returns 1 when a fresh reading exists,
+ * 0 when the last attempt failed or none has completed yet. */
+int sonar_dev_last_distance(int32_t *cm10);
+
 #endif /* SONAR_DEV_H */

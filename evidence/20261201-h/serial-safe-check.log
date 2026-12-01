@@ -1,0 +1,20 @@
+﻿### CMD MODE
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=36.3 us=2108
+MODE n=0 name=IDLE
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD MOTOR stat
+MOTOR stat dir=stop duty=0% hz=20000 arr=3599 ccr1=0 ccr2=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD PWM stat
+PWM stat servo=90.0c pulse=1500us buz=off
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=263 up=259101 mode=0 name=IDLE now=820548349 rh10=534 t10=216 ntc=2283 pot=2450 ev=28 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=0 enc=0
+hb
+### CMD RELAY stat
+RELAY stat pb5=0
+OLED live ok ms=99 col=2 af=0 berr=0 to=0
+### CMD RGB stat
+RGB 0 0 0 hz=1000
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=36.3 us=2108

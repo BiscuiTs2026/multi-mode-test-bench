@@ -55,6 +55,7 @@ add_library(pm_core STATIC
     src/core/pm_cmd_table.c
     src/common/pm_linebuf.c
     src/common/pm_pwm_math.c
+    src/common/pm_m2_math.c
     src/common/pm_env_alarm.c
     src/common/pm_time.c
     src/common/pm_timer.c
@@ -168,6 +169,8 @@ add_library(pm_components STATIC
     src/components/rtc_dev/rtc_dev.c
     src/components/mode_dev/mode_dev.c
     src/components/env_mon_dev/env_mon_dev.c
+    src/components/m2_dev/m2_dev.c
+    src/components/m3_dev/m3_dev.c
 )
 target_include_directories(pm_components
     PUBLIC  ${PM_ROOT}/src/components/oled_ch1116
@@ -187,6 +190,8 @@ target_include_directories(pm_components
             ${PM_ROOT}/src/components/rtc_dev
             ${PM_ROOT}/src/components/mode_dev
             ${PM_ROOT}/src/components/env_mon_dev
+            ${PM_ROOT}/src/components/m2_dev
+            ${PM_ROOT}/src/components/m3_dev
             ${PM_ROOT}/include/pm
     PRIVATE ${PM_PLATFORM}
 )

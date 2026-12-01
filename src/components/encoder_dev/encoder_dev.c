@@ -203,8 +203,19 @@ void encoder_dev_service(uint32_t now)
 #endif
 }
 
-const char *encoder_dev_cmd(const char *line)
+int32_t encoder_dev_count(void)
 {
+#if PM_ENABLE_ENCODER
+    if (s_ready == 0u) {
+        return 0;
+    }
+    return pm_encoder_count(&s_encoder);
+#else
+    return 0;
+#endif
+}
+
+const char *encoder_dev_cmd(const char *line){
     const char *p = skip_sp(line);
 
     if (ci_eq_n(p, "ENC", 3u) == 0) {

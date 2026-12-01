@@ -13,6 +13,10 @@ void encoder_dev_init(void);
  * layer through the same queue as the keys and serial commands. */
 void encoder_dev_service(uint32_t now);
 
+/* Raw x4 count for M3 display/telemetry. 0 when the module is not built or
+ * not initialised. */
+int32_t encoder_dev_count(void);
+
 /* Handles lines starting with "ENC"; returns NULL for anything else.
  * The returned string is a complete reply including CRLF. */
 const char *encoder_dev_cmd(const char *line);

@@ -109,7 +109,7 @@ OLED ready (128x64, 6x8 font)
 
 | 命令 | 参数 | 成功回包 | 失败回包 | 改变状态 |
 | --- | --- | --- | --- | --- |
-| `HELP` | 无 | 24 行 `HELP ...`（OFF/ON 行数相同，`DIST` 一行内容不同）；加 `RGB` 后未重新量字节 | — | 否 |
+| `HELP` | 无 | 26 行 `HELP ...`（OFF/ON 行数相同，`DIST` 一行内容不同）；加 `M2`/`M3` 后未重新量字节 | — | 否 |
 | `PING` | 无 | `PONG` | — | 否 |
 | `STAT` | 无 | `STAT clk=72000000 up=<ms> tick=1 key1=<n> key2=<n> uart_rx=<n> uart_tx=<n>` | — | 否 |
 | `I2C` | 无 | `I2C found=0x70,0x7A`（按升序列出 8 位写地址） | `I2C found=none` | 否（只扫描） |
@@ -137,7 +137,9 @@ HELP KEYS=key press counters, clears them
 HELP TIME=calendar, uptime and boot count
 HELP TIMESET <epoch>=set seconds since 2000-01-01
 HELP PARAM[ SET n]=32-bit backup-domain parameter
-HELP MODE[ n]=show or switch (0=IDLE, 1=M1)
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3)
+HELP M2=M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=M3=sense status: dist/trk/enc
 HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
 HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
 HELP TEL=emit one telemetry frame now
@@ -148,7 +150,7 @@ HELP EVENT <id> [arg]=post one unified mode event
 
 > `PM_ENABLE_SONAR=ON` 的构建把上面 `DIST` 一行换成
 > `HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)`；OFF 构建用
-> `HELP DIST=disabled, PM_ENABLE_SONAR=OFF`。两种构建都是 **24 行**（按命令表生成；
+> `HELP DIST=disabled, PM_ENABLE_SONAR=OFF`。两种构建都是 **26 行**（按命令表生成；
 > 本轮未重新量字节）。旧版 15 行的字节数（ON 660 B / OFF 654 B）只对应旧命令集，
 > 不再代表当前输出。
 
@@ -509,14 +511,56 @@ TIM2 整颗归电机：`PSC=0`、`ARR=3599` → **20 kHz**。控制方式是一�
 
 | 输入 | 事件 | M1 行为 |
 | --- | --- | --- |
-| KEY1 按下 | `MODE_EVT_KEY id=0 pressed=1` | `IDLE ↔ M1` 切换 |
+| KEY1 按下 | `MODE_EVT_KEY id=0 pressed=1` | 切到下一模式（IDLE→M1→M2→M3→IDLE） |
 | KEY2 按下 | `MODE_EVT_KEY id=1 pressed=1` | 阈值选择 `T → RH → N → P → T` |
 | 编码器旋钮 | `MODE_EVT_ENC`，arg 为带符号档数 | 选中阈值 ±1（T/RH）或 ±32（NTC/POT） |
-| 编码器按键按下 | `MODE_EVT_ENC_BTN` | `IDLE ↔ M1` 切换 |
+| 编码器按键按下 | `MODE_EVT_ENC_BTN` | 非 M2 时切到下一模式；M2 内执行当前执行器动作 |
 
 `EVENT 1 256`（KEY1 按下）、`EVENT 1 257`（KEY2 按下）、`EVENT 4 1`（编码器按键）、
 `EVENT 3 <n>`（旋钮档数）可复放同一队列；2026-12-01 上板用 `EVENT` 复放通过，
 **物理按键/旋钮本轮未由人操作**。
+
+### 4.12 M2 执行器实验室（2026-12-01）
+
+`MODE 2` 进入 `M2`。进入与退出都强制安全态：舵机 90°、电机滑行停止、RGB 灭、
+继电器释放、蜂鸣器关。M2 激活期间蜂鸣器只允许短响，单次上限 500 ms；通用
+`PWM buz` 留下的连续音会在下一轮 M2 tick 关掉。
+
+| 命令 | 参数 | 成功回包 | 说明 |
+| --- | --- | --- | --- |
+| `M2` / `M2 stat` | 无 | `M2 stat sv=900 mo=fwd:30 rgb=100,0,0 rly=0 buz=0 sel=S` | 读实际组件状态 |
+| `M2 servo <0..180>` | 度 | `M2 stat ...` | TIM4_CH3 PB8；`sv` 是 0.1° |
+| `M2 motor fwd\|rev\|stop [0..100]` | 方向、占空比 | `M2 stat ...` | TIM2_CH1/CH2 PA0/PA1 |
+| `M2 rgb <r> <g> <b>` / `off` / `next` | 0..100 | `M2 stat ...` | TIM3 PA6/PA7/PB0 |
+| `M2 relay on\|off\|toggle` | — | `M2 stat ...` | PB5，回读 `rly=` |
+| `M2 buz [1..500]` | ms，默认 100 | `M2 stat ... buz=1` | 到期自动关；超范围参数回 `M2 err=range` |
+| `M2 sel sv\|mo\|rgb\|rly\|buz` | — | `M2 stat ... sel=` | 选择本地旋钮/按键作用对象 |
+
+本地输入走同一入口：
+
+- KEY1 切模式；KEY2 在 `S → M → C → R → B` 间选择；
+- 旋钮：舵机 ±5°、电机 ±10%、RGB 切预设（灭/红/绿/蓝/黄/白）、继电器翻转、蜂鸣器短响 100 ms；
+- 编码器按键在 M2 内：舵机回 90°、电机 `fwd→rev→stop`、RGB 下一个预设、继电器翻转、短响 100 ms。
+
+OLED 行 3 显示 `M2 S<角度> M<占空比> R<0|1> C<颜色码>`，例如 `M2 S45 M30 R1 C1`。
+证据：`evidence/20261201-h/`。
+
+### 4.13 M3 感知（2026-12-01）
+
+`MODE 3` 进入 `M3`。每 500 ms 发起一次**静默** HC-SR04 测量（不打印 `DIST` 行），
+结果缓存供 OLED 与 `TEL` 使用；同时读取 PB14 循迹原始电平与编码器计数。
+
+| 命令 | 回包 |
+| --- | --- |
+| `M3` / `M3 stat` | `M3 stat dist=<0.1cm 或 -1> trk=<0|1|-1> enc=<signed count>` |
+
+- `dist` 单位 0.1 cm；无有效回波或尚未完成时为 `-1`。
+- `trk`：0=压在线上，1=离线，-1=循迹未初始化；与 `TRACK` 命令同一口径。
+- `enc`：编码器原始 x4 计数，可正可负。
+- OLED：行 1 `DIST=98.7cm`，行 2 `TRK=0 ENC=0`，行 3 `M3 D=98.7 T=0 E=0`。
+- `TEL` 在所有模式都附带 `dist=`、`trk=`、`enc=` 三个快照字段；这些是最近一次
+  测量/读取值，不额外触发测量。
+
 
 #### 定时器占用表（pm_timer v0.8.0）
 
@@ -617,7 +661,7 @@ TIM4 CH3 = `0x24`（36，PWM，舵机）。表是 8 条静态表；`claim/releas
 ## 5. 判读陷阱（实测教训）
 
 1. **BLE 会把一条回包拆成多个气泡**。手机页面按"总字节数"判读，不要数气泡个数。
-   当前 `HELP` 是 **15 行**：ON 构建 660 B、OFF 构建 654 B，均为上板实测；含每条 CRLF。
+   当前 `HELP` 是 **26 行**（2026-12-01 本树上板实测；字节数未重测）。
 2. **`AHT err=busy` 不是驱动故障**：AHT20 在 repeated START 路径下会返回上一次的
    旧数据并置忙标志；`AHTS` 读到 `raw=98 ...`（bit7=1）属于预期语义，
    见外设模型契约 §12.3。正常读数请用 `AHT`。

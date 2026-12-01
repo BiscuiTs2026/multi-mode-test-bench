@@ -1,0 +1,24 @@
+﻿适用于 .NET Framework MSBuild 版本 18.10.1-1.26427.6+3cd27c13e
+
+  1>Checking Build System
+  Building Custom Rule D:/All the work/TRAEwork/AI-STM32F1-2/tests/host/CMakeLists.txt
+  test_main.c
+  pm_osal_host.c
+  pm_port_mock.c
+  pm_err.c
+  pm_event.c
+  pm_ringbuf.c
+  pm_gpio.c
+  pm_uart.c
+  pm_cmd.c
+  pm_cmd_table.c
+  pm_linebuf.c
+  pm_env_alarm.c
+  pm_m2_math.c
+  pm_time.c
+  pm_rtc.c
+  pm_bkp.c
+  pm_cmd_out.c
+  正在生成代码...
+  pm_host_tests.vcxproj -> D:\All the work\TRAEwork\AI-STM32F1-2\build-h-host\Debug\pm_host_tests.exe
+  Building Custom Rule D:/All the work/TRAEwork/AI-STM32F1-2/tests/host/CMakeLists.txt

@@ -1,0 +1,5 @@
+OLED dump
+MODE 0
+MODE 3
+OLED dump
+MODE 0

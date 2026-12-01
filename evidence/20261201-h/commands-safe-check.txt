@@ -1,0 +1,5 @@
+MODE
+MOTOR stat
+PWM stat
+RELAY stat
+RGB stat

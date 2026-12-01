@@ -14,8 +14,12 @@
 #include "pm_osal.h"
 #include "adc_dev.h"
 #include "aht20_dev.h"
+#include "encoder_dev.h"
 #include "env_mon_dev.h"
+#include "m2_dev.h"
+#include "m3_dev.h"
 #include "mode_dev.h"
+#include "track_dev.h"
 
 /* Pads one staged line to exactly 21 characters, then hands it to the driver.
  * Whole-line padding is what removes ghosting: every refresh rewrites all 21
@@ -73,6 +77,7 @@ void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
     uint16_t ntc  = 0u;
     uint16_t pot  = 0u;
     int      adc_ok;
+    uint8_t  mode = mode_dev_current();
 
     PM_UNUSED(v);
     if (up_s > 99999u) {
@@ -87,27 +92,68 @@ void oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v)
     *p++ = 'S';
     stage_padded(o, 0u, b, p);
 
-    /* Row 1: AHT20 temperature/humidity in tenths. */
-    p = pm_cmd_sput_s(b, "T=", 2u);
-    p = (have != 0) ? pm_cmd_sput_f1(p, t10) : pm_cmd_sput_s(p, " --.-", 5u);
-    p = pm_cmd_sput_s(p, "C RH=", 5u);
-    p = (have != 0) ? pm_cmd_sput_f1(p, rh10) : pm_cmd_sput_s(p, " --.-", 5u);
-    *p++ = '%';
+    /* Row 1: M3 shows distance; other modes show AHT20 temperature/humidity. */
+    if (mode == 3u) {
+        int32_t cm10 = 0;
+
+        p = pm_cmd_sput_s(b, "DIST=", 5u);
+        if (m3_dev_distance(&cm10) != 0) {
+            p = pm_cmd_sput_f1(p, cm10);
+        } else {
+            p = pm_cmd_sput_s(p, "---.-", 5u);
+        }
+        p = pm_cmd_sput_s(p, "cm", 2u);
+    } else {
+        p = pm_cmd_sput_s(b, "T=", 2u);
+        p = (have != 0) ? pm_cmd_sput_f1(p, t10) : pm_cmd_sput_s(p, " --.-", 5u);
+        p = pm_cmd_sput_s(p, "C RH=", 5u);
+        p = (have != 0) ? pm_cmd_sput_f1(p, rh10) : pm_cmd_sput_s(p, " --.-", 5u);
+        *p++ = '%';
+    }
     stage_padded(o, 1u, b, p);
 
-    /* Row 2: 12-bit ADC raw values from the background sampler. */
-    adc_ok = adc_dev_last(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
-    p = pm_cmd_sput_s(b, "NTC=", 4u);
-    p = (adc_ok != 0) ? pm_cmd_sput_pad(p, ntc, 4u)
-                      : pm_cmd_sput_s(p, "----", 4u);
-    p = pm_cmd_sput_s(p, " POT=", 5u);
-    p = (adc_ok != 0) ? pm_cmd_sput_pad(p, pot, 4u)
-                      : pm_cmd_sput_s(p, "----", 4u);
+    /* Row 2: M3 shows PB14 tracking and the encoder count; other modes show
+     * the 12-bit ADC raw values from the background sampler. */
+    if (mode == 3u) {
+        int32_t trk = (int32_t)track_dev_raw();
+        int32_t enc = encoder_dev_count();
+
+        p = pm_cmd_sput_s(b, "TRK=", 4u);
+        p = (trk >= 0) ? pm_cmd_sput_pad(p, (uint32_t)trk, 1u)
+                       : pm_cmd_sput_s(p, "-", 1u);
+        p = pm_cmd_sput_s(p, " ENC=", 5u);
+        if (enc < 0) {
+            *p++ = '-';
+            p = pm_cmd_sput_u32(p, (uint32_t)(-enc));
+        } else {
+            p = pm_cmd_sput_u32(p, (uint32_t)enc);
+        }
+    } else {
+        adc_ok = adc_dev_last(&ntc, &pot);   // arch-allow: component accessor, not an SPL call
+        p = pm_cmd_sput_s(b, "NTC=", 4u);
+        p = (adc_ok != 0) ? pm_cmd_sput_pad(p, ntc, 4u)
+                          : pm_cmd_sput_s(p, "----", 4u);
+        p = pm_cmd_sput_s(p, " POT=", 5u);
+        p = (adc_ok != 0) ? pm_cmd_sput_pad(p, pot, 4u)
+                          : pm_cmd_sput_s(p, "----", 4u);
+    }
     stage_padded(o, 2u, b, p);
 
-    /* Row 3: in M1 it is the alarm status line; otherwise the sensor status. */
-    if (mode_dev_current() == 1u) {
+    /* Row 3: the active mode owns it. */
+    if (mode == 1u) {
         env_mon_status(b, sizeof(b));
+        p = b;
+        while (*p != '\0') {
+            p++;
+        }
+    } else if (mode == 2u) {
+        m2_dev_status(b, sizeof(b));
+        p = b;
+        while (*p != '\0') {
+            p++;
+        }
+    } else if (mode == 3u) {
+        m3_dev_status(b, sizeof(b));
         p = b;
         while (*p != '\0') {
             p++;

@@ -22,6 +22,7 @@ add_executable(pm_host_tests
     ../../src/core/pm_cmd_table.c
     ../../src/common/pm_linebuf.c
     ../../src/common/pm_env_alarm.c
+    ../../src/common/pm_m2_math.c
     ../../src/common/pm_time.c
     ../../src/core/pm_rtc.c
     ../../src/core/pm_bkp.c

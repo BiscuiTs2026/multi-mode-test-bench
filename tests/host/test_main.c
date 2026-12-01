@@ -9,6 +9,7 @@
 
 #include "pm_err.h"
 #include "pm_env_alarm.h"
+#include "pm_m2_math.h"
 #include "pm_ringbuf.h"
 #include "pm_event.h"
 #include "pm_gpio.h"
@@ -806,6 +807,20 @@ static void test_env_alarm(void)
     CHECK(pm_env_alarm_eval(&thr, 1, -500, 700, 1, 3500u, 4000u) == 0u);
 }
 
+static void test_m2_math(void)
+{
+    CHECK(pm_m2_clamp_deg10(-1) == 0);
+    CHECK(pm_m2_clamp_deg10(900) == 900);
+    CHECK(pm_m2_clamp_deg10(1801) == 1800);
+    CHECK(pm_m2_clamp_duty(-5) == 0);
+    CHECK(pm_m2_clamp_duty(50) == 50);
+    CHECK(pm_m2_clamp_duty(101) == 100);
+    CHECK(pm_m2_preset_step(0u, 1, 6u) == 1u);
+    CHECK(pm_m2_preset_step(0u, -1, 6u) == 5u);
+    CHECK(pm_m2_preset_step(5u, 3, 6u) == 2u);
+    CHECK(pm_m2_preset_step(3u, 0, 0u) == 0u);
+}
+
 int main(void)
 {
     test_ringbuf();
@@ -820,6 +835,7 @@ int main(void)
     test_timebase();
     test_time();
     test_env_alarm();
+    test_m2_math();
     test_rtc();
     test_bkp();
     test_linebuf();

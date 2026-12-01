@@ -381,6 +381,19 @@ void pwm_dev_init(void)
     s_ready = (pm_pwm_init(&s_servo, &cfg) == PM_OK) ? 1u : 0u;
 }
 
+int pwm_dev_servo_set_deg10(int32_t deg10)
+{
+    if (s_ready == 0u) {
+        return -1;
+    }
+    return servo_set(deg10);
+}
+
+uint32_t pwm_dev_servo_deg10(void)
+{
+    return s_servo_deg10;
+}
+
 const char *pwm_dev_cmd(const char *line)
 {
     const char *p;

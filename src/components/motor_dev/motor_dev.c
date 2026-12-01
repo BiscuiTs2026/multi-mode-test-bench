@@ -443,6 +443,37 @@ void motor_dev_set_dbg(motor_dev_dbg_fn fn)
     s_dbg = fn;
 }
 
+int motor_dev_set_state(int dir, uint32_t duty_pct)
+{
+    if ((s_ready == 0u) || (duty_pct > 100u) ||
+        ((dir < -1) || (dir > 1))) {
+        return -1;
+    }
+    if ((dir == 0) || (duty_pct == 0u)) {
+        (void)pm_motor_stop(&s_motor, PM_MOTOR_STOP_COAST);
+        s_stopped = 1u;
+        return 0;
+    }
+    (void)pm_motor_set(&s_motor, (uint16_t)(duty_pct * 10u),
+                       (dir > 0) ? PM_MOTOR_DIR_FORWARD : PM_MOTOR_DIR_REVERSE);
+    s_stopped = 0u;
+    return 0;
+}
+
+int motor_dev_get_state(int *dir, uint32_t *duty_pct)
+{
+    if ((s_ready == 0u) || (dir == NULL) || (duty_pct == NULL)) {
+        return -1;
+    }
+    if (s_stopped != 0u) {
+        *dir = 0;
+    } else {
+        *dir = (pm_motor_dir(&s_motor) == PM_MOTOR_DIR_REVERSE) ? -1 : 1;
+    }
+    *duty_pct = (uint32_t)(pm_motor_duty_permille(&s_motor) / 10u);
+    return 0;
+}
+
 void motor_dev_set_force(motor_dev_force_fn fn)
 {
     s_force = fn;

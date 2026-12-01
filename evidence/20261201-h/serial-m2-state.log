@@ -1,0 +1,28 @@
+﻿### CMD MODE 2
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 SERVO 45
+M2 stat sv=450 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=175 up=171101 mode=2 name=M2 now=820548261 rh10=535 t10=214 ntc=2281 pot=2450 ev=25 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 MOTOR FWD 30
+M2 stat sv=450 mo=fwd:30 rgb=0,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=36.3 us=2108
+### CMD M2 RGB 100 0 0
+M2 stat sv=450 mo=fwd:30 rgb=100,0,0 rly=0 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2 RELAY ON
+M2 stat sv=450 mo=fwd:30 rgb=100,0,0 rly=1 buz=0 sel=S
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+### CMD M2
+M2 stat sv=450 mo=fwd:30 rgb=100,0,0 rly=1 buz=0 sel=S
+TEL seq=176 up=172101 mode=2 name=M2 now=820548262 rh10=535 t10=214 ntc=2282 pot=2451 ev=25 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=0 enc=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
