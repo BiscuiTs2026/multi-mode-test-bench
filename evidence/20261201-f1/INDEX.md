@@ -79,7 +79,7 @@ STM32_Programmer_CLI.exe -c port=SWD -w build-f1-on\pm_f103_demo.hex -v -rst
 
 | 仓库 | ref | 远端哈希 | 本地哈希 |
 | --- | --- | --- | --- |
-| multi-mode-test-bench | `refs/heads/main` | `ae661d5f6c6cfb93ba3f1cc5a51e69a648a2bd7c` | 同左 |
+| multi-mode-test-bench | `refs/heads/main` | `4415bacf14be65196653704d5fb18ad491137da9`（上板修复提交；此前推送点 `ae661d5`） | 同左 |
 | stm32-peripheral-model | `refs/heads/main` | `24839b97915029cd28f5788ce5a54e65da37f8bc` | 同左 |
 | stm32-peripheral-model | `refs/tags/v0.10.0` | `24839b97915029cd28f5788ce5a54e65da37f8bc` | 同左 |
 
