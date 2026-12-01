@@ -1,0 +1,8 @@
+﻿### CMD RGB 30 40 50
+RGB ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=55 up=54101 mode=0 name=IDLE now=820544588 rh10=516 t10=211 ntc=2267 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.4 us=5707

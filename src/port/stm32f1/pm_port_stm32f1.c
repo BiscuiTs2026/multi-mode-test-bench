@@ -414,7 +414,8 @@ static const pm_port_t s_port = {
     .uart_count     = (uint8_t)PM_F1_UART_COUNT,
     .pwm            = &pm_f1_pwm_ops,
     .pwm_ctx        = NULL,
-    .pwm_count      = 3u,
+    /* 0/1 = TIM2 motor, 2 = TIM4 servo, 3/4/5 = TIM3 RGB. */
+    .pwm_count      = 6u,
     .track          = &pm_f1_track_ops,
     .track_ctx      = NULL,
     .track_count    = 1u,

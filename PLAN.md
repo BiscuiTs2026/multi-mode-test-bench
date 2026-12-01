@@ -99,9 +99,9 @@
 - [x] TIM3_CH1/2/3（PA6/PA7/PB0）归 RGB 三路 1 kHz PWM，新增 `RGB` 命令；
 - [x] 蜂鸣器迁到 SysTick 软件相位，固定 200 Hz / 20%，不再占 TIM3；
 - [x] PB14 只作循迹、继电器回读走 PB5 输出锁存的说明写入 `HARDWARE.md` 与 `relay_dev.c`；
-- [x] 应用 OFF/ON 43024/6816、43888/6832 B；host 266/0；分层 0 ERROR / 4 WARN；
+- [x] 应用 OFF/ON 43028/6816、43892/6832 B；host 266/0；分层 0 ERROR / 4 WARN；
 - [x] 模型 host 794/0；ARM 29168/3376 B；分层 0 ERROR / 20 WARN；本地提交并打 `v0.10.0`；
-- [ ] 上板验证 ADC 扫描、RGB、蜂鸣器、TIM1 超声、PB14；
+- [x] 上板核对 ADC 扫描 + DMA、RGB、蜂鸣器、TIM1 超声、PB14（Programmer CLI 2.24.0，`-v` 回读；LED/声音/触点未目视）；
 - [x] 推送两仓并用 `ls-remote` 核对哈希（应用 `main` = `ae661d5`，模型 `main`/`v0.10.0` = `24839b9`）。
 
 ## 4. 验收标准（阶段 E）

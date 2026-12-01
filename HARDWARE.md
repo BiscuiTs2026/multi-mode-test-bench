@@ -105,6 +105,7 @@
 ## 6. 硬件验证状态
 
 - 2026-12-01 已重新上板：OpenOCD `verify` 烧录通过；串口抓到 banner、`TIME`、`TEL`、`SET`/`GET`/`MODE`/`EVENT`、`ADC`、`AHT`；OpenOCD 读回 `RCC_BDCR=0x8103`（LSEON/LSERDY/RTCEN、RTCSEL=LSE）、RTC CNT 1.1 s +1、BKP magic/layout/boot 保持。证据 `evidence/20261201-f/`。
+- 2026-12-01 阶段 F1 上板：`C:\Users\CHForeve\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -w build-f1-on\pm_f103_demo.hex -v -rst` 回读 `Download verified successfully`；串口与寄存器回读核对 ADC 双通道 + DMA、RGB 三路占空比、PB9 软件翻转、TIM1 捕获与 PB14 电平。证据 `evidence/20261201-f1/INDEX.md`；LED 颜色/亮度、蜂鸣器声音、继电器触点未目视/耳听。
 - 继承自 `v1.0.0` 的六条外设链人工验收（电机、舵机、编码器、继电器、循迹、超声）以及 ADC/蜂鸣器/OLED 的旧证据，仍按原口径标注；本轮未复测这些旧链路。
 - OLED 四行页面作业已实测（98 ms/帧、200 ms 周期），但面板像素/残影未拍照；USART3 物理链路未接；BKP 断电保持未验。
 - 任何新的上板结论必须写清：日期、烧录命令与回读结果、串口原文/日志路径、验收方式（人眼/人耳/寄存器读回）。

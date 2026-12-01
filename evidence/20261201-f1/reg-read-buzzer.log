@@ -1,0 +1,42 @@
+﻿
+### CMD PWM buz 1000 20
+PWM buz ok freq=200Hz duty=20%
+
+
+
+0x40010C0C : 0000F810
+
+
+
+0x40010C0C : 0000F810
+
+
+
+0x40010C0C : 0000F810
+
+
+
+0x40010C0C : 0000FA10
+
+
+
+0x40010C0C : 0000F810
+
+
+
+0x40010C0C : 0000F810
+
+
+
+0x40010C0C : 0000FA10
+
+
+
+0x40010C0C : 0000F810
+
+
+
+### CMD PWM buz off
+PWM buz off ok
+
+

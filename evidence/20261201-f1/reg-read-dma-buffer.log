@@ -1,0 +1,24 @@
+﻿      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.24.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 37FF71064E5734366E911343
+ST-LINK FW  : V2J48S7
+Board       : --
+Voltage     : 3.27V
+SWD freq    : 4000 KHz
+Connect mode: Hot Plug
+Reset mode  : Software reset
+Device ID   : 0x410
+Revision ID : Rev X
+Device name : STM32F101/F102/F103 Medium-density
+NVM size    : 64 KBytes
+Device type : MCU
+Device CPU  : Cortex-M3
+BL Version  : --
+
+�������������������������������������������������� 0%
+�������������������������������������������������� 100%
+
+0x2000162E : 08E6 0993
+

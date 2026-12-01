@@ -1,0 +1,205 @@
+﻿TEL seq=17 up=16101 mode=0 name=IDLE now=820544408 rh10=534 t10=211 ntc=2274 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=97.9 us=5679
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=18 up=17101 mode=0 name=IDLE now=820544409 rh10=534 t10=211 ntc=2273 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=97.9 us=5679
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=19 up=18101 mode=0 name=IDLE now=820544410 rh10=533 t10=212 ntc=2276 pot=2454 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=99.2 us=5752
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD HELP
+TEL seq=20 up=19101 mode=0 name=IDLE now=820544411 rh10=533 t10=212 ntc=2267 pot=2451 ev=0
+hb
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch mode
+HELP SET <tel|thr|mode> <v>=mode-layer setting
+HELP GET [tel|thr|mode|up]=read mode-layer setting
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+OLED live ok ms=182 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.7 us=5727
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD ADC
+ADC pot=2451 pot_mv=1975 ntc=2274 ntc_mv=1833 vref=3300
+TEL seq=21 up=20101 mode=0 name=IDLE now=820544412 rh10=533 t10=212 ntc=2273 pot=2450 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=97.9 us=5679
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD RGB 100 0 0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+RGB ok
+TEL seq=22 up=21101 mode=0 name=IDLE now=820544413 rh10=533 t10=212 ntc=2273 pot=2450 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.7 us=5726
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD RGB stat
+RGB 100 0 0 hz=1000
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=23 up=22101 mode=0 name=IDLE now=820544414 rh10=532 t10=212 ntc=2275 pot=2450 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5700
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD RGB off
+RGB off ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=24 up=23101 mode=0 name=IDLE now=820544415 rh10=532 t10=212 ntc=2272 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.7 us=5727
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD PWM buz 1000 20
+PWM buz ok freq=200Hz duty=20%
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=25 up=24101 mode=0 name=IDLE now=820544416 rh10=532 t10=212 ntc=2274 pot=2448 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5700
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD PWM stat
+PWM stat servo=90.0c pulse=1500us buz=200Hz/20%
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=26 up=25101 mode=0 name=IDLE now=820544417 rh10=532 t10=212 ntc=2274 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5700
+
+### CMD PWM buz off
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+PWM buz off ok
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=27 up=26101 mode=0 name=IDLE now=820544418 rh10=532 t10=212 ntc=2273 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5701
+
+### CMD DIST
+DIST cm=98.7 us=5727
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=28 up=27101 mode=0 name=IDLE now=820544419 rh10=532 t10=212 ntc=2273 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD TRACK
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5701
+TRACK raw=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=29 up=28101 mode=0 name=IDLE now=820544420 rh10=532 t10=212 ntc=2279 pot=2450 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD RELAY stat
+RELAY stat pb5=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=97.9 us=5678
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=30 up=29101 mode=0 name=IDLE now=820544421 rh10=532 t10=212 ntc=2273 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD RELAY on
+RELAY on ok pb5=1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5701
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=31 up=30101 mode=0 name=IDLE now=820544422 rh10=532 t10=212 ntc=2272 pot=2451 ev=0
+hb
+
+### CMD RELAY stat
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+RELAY stat pb5=1
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5701
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD RELAY off
+TEL seq=32 up=31101 mode=0 name=IDLE now=820544423 rh10=532 t10=212 ntc=2273 pot=2451 ev=0
+hb
+RELAY off ok pb5=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=97.8 us=5674
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+
+### CMD TEL
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=33 up=32035 mode=0 name=IDLE now=820544424 rh10=532 t10=212 ntc=2274 pot=2451 ev=0
+TEL sent=1
+TEL seq=34 up=32101 mode=0 name=IDLE now=820544424 rh10=531 t10=212 ntc=2273 pot=2451 ev=0
+hb
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+DIST live cm=98.3 us=5701
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+

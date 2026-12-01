@@ -71,7 +71,7 @@ void rgb_dev_init(void)
     cfg.freq_hz = RGB_FREQ_HZ;
     cfg.duty_permille = 0u;
     for (i = 0u; i < 3u; i++) {
-        s_pwm[i].hw_id = (uint8_t)(PM_PWM_HW_RGB_R + i);
+        cfg.hw_id = (uint8_t)(PM_PWM_HW_RGB_R + i);
         if (pm_pwm_init(&s_pwm[i], &cfg) != PM_OK) {
             ok = 0u;
         }

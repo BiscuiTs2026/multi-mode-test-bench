@@ -1,0 +1,7 @@
+﻿### CMD PWM buz 1000 20
+PWM buz ok freq=200Hz duty=20%
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+OLED live ok ms=98 col=2 af=0 berr=0 to=0
+TEL seq=105 up=104101 mode=0 name=IDLE now=820544638 rh10=515 t10=212 ntc=2275 pot=2450 ev=0
+hb
