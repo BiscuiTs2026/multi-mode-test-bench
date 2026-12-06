@@ -1,0 +1,13 @@
+Model remote main fetched directly: 29fd9fca885429781692e9b5c94a839d1be98b03.
+Existing upstream optimization commits include 1db57d9 feat(stm32f1): improve peripheral stability and board integration, merged by 29fd9fc PR #5. This work used those existing optimizations; it did not create or push a new model commit.
+
+Application git blob == model origin/main blob:
+include/pm/pm_config.h  231714e3df4d24b43df8a511fe36565b4783b4c0
+include/pm/pm_event.h   e6aed818981d0de0206d51bca4acb0888b2c38e4
+include/pm/pm_timer.h   6ad0f19fba43e657f604694b89be623163d1420f
+src/common/pm_timer.c   7bb003d068f62224923ee75e7dd9d8a600331946
+src/core/pm_uart.c      bc332a337415fc71bab30fead0c073948cf2a214
+
+Intentional application adaptation:
+include/pm/pm_osal.h application=aa1d6897f3b6c700da5ac80f540a06d8680aaec6 model=5bc84e74e1ba3945c1007b05c16b98b1910121b2
+Difference retains layering-friendly declarations and adds application task start/sleep contracts; it is not claimed as an upstream model change.

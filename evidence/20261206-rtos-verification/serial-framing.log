@@ -1,0 +1,90 @@
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+### baseline MODE 0 + PING
+MODE ok
+PONG
+TEL seq=79 up=80009 mode=0 name=IDLE now=849875942 rh10=555 t10=
+214 ntc=2298 pot=2896 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=42 trk=1 enc=0
+hb
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.2 us=246
+
+### fragments MOD + 50 ms + E 1
+MODE exit=IDLE
+MODE enter=M1
+MODE ok
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+MODE exit=M1
+MODE enter=IDLE
+MODE ok
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+TEL seq=80 up=81009 mode=0 name=IDLE now=849875943 rh10=555 t10=214 ntc=2298 pot=2897 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=42 trk=1 enc=0
+hb
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+### fragments P + 20 ms + I + 20 ms + NG
+PONG
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.3 us=247
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+### two commands in one write
+PONG
+PONG
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+### overlong line then recovery
+CMD drop=overflow
+
+TEL seq=81 up=82009 mode=0 name=IDLE now=849875944 rh10=555 t10=214 ntc=2298 pot=2896 ev=4 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=43 trk=1 enc=0
+hb
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+PONG
+DIST live cm=4
+.2 us=246
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+### no newline; 100 ms idle executes
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+TEL seq=82 up=83009 mode=2 name=M2 now=849875945 rh10=555 t10=214 ntc=2297 pot=2895 ev=5 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_r
+h=700 thr_ntc=3500 thr_pot=4000 dist=42 trk=1 enc=0
+hb
+
+MODE exit=M2
+MODE enter=IDLE
+MODE ok
+PONG
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.3 us=
+247

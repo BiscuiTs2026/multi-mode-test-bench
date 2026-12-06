@@ -1,12 +1,12 @@
 ﻿# PLAN.md — 多模式综合实验台
 
-更新时间：2026-12-05。状态只写“已实测 / 未验证 / 未开始”。
+更新时间：2026-12-06。状态只写“已实测 / 未验证 / 未开始”；本轮只验正常功能和稳定性，不验精度。
 
 ## 1. 项目目标
 
 在 `stm32f103-bringup v1.0.0` 的四层底座上，做一个可演示、可复现的“多模式综合实验台”；同时把 `firmware-four-layer-architecture` 与 `stm32-peripheral-model` 的规则在真实工程里再实践一遍。
 
-本轮只做规矩与基线，不写业务代码，不推远端。
+当前已实现 FreeRTOS 静态双任务、五模式、八行 OLED、启动恢复、串口/蓝牙和执行器联动；应用仓已提交并推送。
 
 ## 2. 当前状态
 
@@ -15,26 +15,26 @@
 | 底座复制 | 完成 | `stm32f103-bringup v1.0.0`（`91a4f49`）457 个跟踪文件，四层结构保留 |
 | CubeMX `.ioc` | 完成 | `cubemx/multi_mode_test_bench.ioc`；两轮重载/重生成，应用文件哈希一致 |
 | CubeMX 生成参考 | 完成 | `cubemx/generated/multi_mode_test_bench/`（Src/Inc、CMake、启动/链接；Drivers 已剔除） |
-| 交叉编译（默认 OFF） | 已实测 | FreeRTOS 静态双任务；Flash 56480 B / 86.18%，RAM 10848 B / 52.97%（`evidence/20261205-freertos/build-off.log`） |
-| 完整特性版（ON） | 已实测 | FreeRTOS 静态双任务；Flash 57428 B / 87.63%，RAM 10872 B / 53.09%（`evidence/20261205-freertos/build-on.log`） |
-| 主机单测 | 已实测 | 556 + 69 = 625 checks，0 failure（`evidence/20261205-freertos/host-tests.log`） |
+| 交叉编译（默认 OFF） | 已实测 | Flash 56876 B / 86.79%，RAM 10856 B / 53.01%（`evidence/20261206-rgb-map/build-off.log`） |
+| 完整特性版（ON） | 已实测 | Flash 57812 B / 88.21%，RAM 10880 B / 53.13%（`evidence/20261206-rgb-map/build-on.log`） |
+| 主机单测 | 已实测 | 717 + 69 = 786 checks，0 failure（`evidence/20261206-rgb-map/host-tests.log`、`rtos-host-tests.log`） |
 | 分层检查 | 已实测 | 3.4.1，0 ERROR / 4 既有 ISR WARN，glue 上限 86（`evidence/20261205-freertos/layering.log`） |
-| FreeRTOS 实装 | 已实测（编译/上板）；长期稳定性未验证 | 官方 V10.6.2，input/worker 静态任务、静态 UART 信号量唤醒；烧录、五模式、压力与 IDLE 安全态见 `evidence/20261205-freertos/INDEX.md` |
+| FreeRTOS 实装 | 已实测（编译/上板） | 官方 V10.6.2，静态双任务和 UART 唤醒；物理输入、OLED、分帧与栈余量已复验，压力 soak 见 `evidence/20261206-rtos-verification/INDEX.md` |
 | 模型仓升级 | 已实测（模型仓本地） | `v0.9.0` / `9b9856b`（+ RSF 修正）；主机 772 checks、0 ERROR / 20 WARN、FLASH 29156 B（`evidence/20261201-d/model-*.log`） |
 | RTC/BKP 闭环 | 已实测（主机） | `pm_rtc`/`pm_bkp`/`pm_time` 回灌；`TIME`/`TIMESET`/`PARAM` 命令；LSE 日历与启动计数未上板 |
 | 模式层骨架 | 已实测（主机/编译/上板） | `mode_dev` OnEnter/OnEvent/Tick/OnExit、统一 `mode_dev_post()`、`TEL` 帧；2026-12-01 上板通过 |
-| OLED 八行仪表盘 | 已实测（主机/上板串口）；视觉未验证 | 200 ms 刷新八页；M1/M2/M4 选中值约 400 ms 局部反白闪烁；`evidence/20261205-oled/` |
+| OLED 八行仪表盘 | 已实测（主机/上板/人工） | 五模式、局部反白、无残影、冷启动恢复与约 2 s 动画均经用户确认；`evidence/20261206-oled-boot/INDEX.md` |
 | 传感器采样服务 | 已实测（上板） | AHT20 沿用后台读取；ADC PA4/PA5 每 200 ms 采样缓存；字段进 `TEL` |
 | USART3 分帧 | 已实测（主机） | `pm_linebuf` 64 B：半帧/粘包/溢出断包 28 项断言；两路串口共用 |
-| 按键与命令统一入口 | 已实测（编译 + `EVENT` 复放） | 按键边沿、编码器档数/按键与 `MODE`/`SET`/`GET` 都进 `mode_dev_post()`；物理输入未重测 |
+| 按键与命令统一入口 | 已实测（编译/主机/人工） | 按键边沿、编码器档数/按键与串口统一入队；KEY1/KEY2、编码器旋转/按压均已人工复验 |
 | 业务模式 | M1/M2/M3/M4 已落地 | `IDLE`/`M1`/`M2`/`M3`/`M4`；M1 告警联动见阶段 G，M2 执行器与 M3 感知见阶段 H，M4 万年历见阶段 I |
 | CubeMX 生成物与平台层 diff | 完成 | `cubemx/PLATFORM-DIFF.md`；只吸收 LSE，其余保留手写 |
 | LSE 手写使能 | 完成 | `platform/stm32f103/pm_platform.c` 在 72 MHz 后单独开 LSE，失败不回退 |
 | 固件 banner 身份 | 完成 | `src/app/main.c` 改为 `multi-mode-test-bench` |
 | 继承证据标注 | 完成 | README 顶部总口径 + 交叉编译/单测/尺寸逐项标注 |
-| git 基线提交 | 完成 | `d64d90e`（本地 main；远端已配置，未推送） |
-| 业务模式 | 未开始 | 题目细化后另立任务卡 |
-| 远端推送 | 阻塞 | 2026-12-01 两次尝试 `github.com:443` 超时/连接重置；本地提交 `786e964` 与模型 `v0.9.0` 标签已就绪 |
+| 当前应用提交 | 完成 | `5fe4395`，包含 FreeRTOS、OLED 启动恢复、RGB 修正与人工证据 |
+| 业务模式 | 完成 | IDLE/M1/M2/M3/M4 均已上板并人工验收正常功能 |
+| 远端推送 | 完成 | 应用 `main=5fe4395`；模型 `main=29fd9fca8854`，本次使用其已有优化，无新增模型提交 |
 
 ## 3. 阶段
 
@@ -88,9 +88,9 @@
 
 ### 阶段 F：上板与发布（进行中）
 
-- [ ] STM32_Programmer_CLI 下载并 `-v` 回读校验；
-- [ ] 串口抓 banner、`TIME`、`TEL`、`LSE` 状态；
-- [ ] 能实测的项改口径并登记 `evidence/`。
+- [x] STM32_Programmer_CLI 下载并 `-v` 回读校验；
+- [x] 串口抓 banner、`TIME`、`TEL`、`LSE` 状态；
+- [x] 能实测的项改口径并登记 `evidence/`。
 
 ### 阶段 F1：四处资源冲突收口（代码与门禁完成，2026-12-01）
 
@@ -126,7 +126,7 @@
 - [x] OLED 行 1 `DIST=..cm`、行 2 `TRK=.. ENC=..`、行 3 `M3 D/T/E`；
 - [x] OFF 49900/7184 B、ON 50852/7208 B；host 286/0；分层 0 ERROR / 4 WARN；
 - [x] Programmer CLI 2.24.0 `-v` 烧录；TIM4/TIM2/TIM3 CCR 与 `GPIOB ODR` 回读、退出安全态、M2/M3 串口与 OLED dump 留档；
-- [ ] 物理按键/旋钮、电机实际转动、舵机角度、LED 颜色、继电器触点、蜂鸣器声音、编码器旋转与循迹遮挡由人复验。
+- [x] 物理按键/旋钮、电机、舵机、RGB、继电器、蜂鸣器、编码器与循迹均由人复验正常功能；精度不验收。
 
 ### 阶段 I：M4 万年历（2026-12-01）
 
@@ -167,7 +167,7 @@
 - [x] 退役 NOW 单行抢写；M2 页面改读只读 snapshot，不复制设备控制状态；
 - [x] 门禁：OFF 51644/7232 B、ON 52588/7256 B、556 checks、0 ERROR / 4 既有 WARN、glue 86 行；
 - [x] ON 镜像烧录回读成功；五模式 dump、选择路径、I2C 无错误与结束 IDLE 安全电平均留档：`evidence/20261205-oled/`；
-- [ ] 真实面板的布局美感、反白闪烁、标签稳定与无残影/黑屏由用户目视确认；当前不以 dump 代替视觉验收。
+- [x] 真实面板布局、反白、标签稳定与无残影/黑屏已由用户目视确认。
 
 ### 阶段 M：FreeRTOS 实装（2026-12-05）
 
@@ -177,7 +177,8 @@
 - [x] mode 事件队列和按键计数使用短临界区；按键日志由 worker 输出；新增 69 项并发边界主机检查；
 - [x] 门禁：OFF 56480/10848 B、ON 57428/10872 B、556 + 69 = 625 checks、0 ERROR / 4 既有 ISR WARN、glue 上限 86；无 `malloc/free/_sbrk`；
 - [x] ON 镜像烧录回读；启动/AHT/OLED、五模式与选择复放、UART 连续命令压力、任务切换采样与结束 IDLE 安全电平均留档：`evidence/20261205-freertos/INDEX.md`；
-- [ ] 长期调度稳定性与 stack high-water mark 未验证；压力中一次 OLED 整帧 1351 ms，不据此宣称实时性上界。物理输入和 OLED 视觉已在 2026-12-06 人工验收。
+- [x] 2026-12-06 已复验 stack high-water mark、串口分帧、300 s soak 与 OFF/ON 上板回归；压力后 worker/input 最小已观测栈余量 1576/384 B，零命令错误、溢出和 I2C 故障，结束 ON + IDLE + PB5/PB9 低：`evidence/20261206-rtos-verification/INDEX.md`；
+- [ ] 更长时间调度稳定性与实时性上界未验证；本次 300 s 内 OLED 整帧最大 510 ms，只记录样本，不外推长期结论。物理输入和 OLED 视觉已在 2026-12-06 人工验收。
 
 ### 阶段 N：OLED 启动动画与冷启动恢复（2026-12-06）
 
@@ -209,8 +210,7 @@
 
 ## 6. 下一步
 
-1. 补 FreeRTOS stack high-water mark、更长调度 soak 与压力延迟统计；
-3. 补 RTC 24 h 精度；舵机/电机/继电器/蜂鸣器基本人工动作已确认，精度、带载和触点测量按需补；
-4. 3.3 V/5 V 供电输出与外扩 I2C 只在具备接线/模块条件时验证；无设备记 NA；
-5. AHTS 真 repeated START、SPI/WS2812 等未实现功能不列作人工验收，先另立开发任务；
+1. 当前只验正常功能与稳定性；RTC 漂移、测距、电位器、舵机/电机等精度不列验收；
+2. 3.3 V/5 V 供电输出与外扩 I2C 只在具备接线/模块条件时验证；无设备记 NA；
+3. AHTS 真 repeated START、SPI/WS2812 等未实现功能不列作人工验收，先另立开发任务；
 6. 新增外设先回模型仓改契约并升版本，再逐字回灌；推送按“连续两次失败即停”执行。

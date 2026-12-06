@@ -22,11 +22,15 @@ v0.8.0 claim 表与最终固件的构建/烧录/诊断取证；第 146 项是文
 
 ## 2026-12-05 FreeRTOS 实装
 
-官方 FreeRTOS-Kernel V10.6.2 已在本树静态运行 input/worker 双任务。构建、625 项主机检查、RTOS 符号、ON 烧录、五模式、任务切换、连续命令压力与 IDLE 安全电平证据统一见 [`20261205-freertos/INDEX.md`](20261205-freertos/INDEX.md)。物理输入、长期调度稳定性、stack watermark 与 OLED 视觉仍未闭环。
+官方 FreeRTOS-Kernel V10.6.2 已在本树静态运行 input/worker 双任务。构建、625 项主机检查、RTOS 符号、ON 烧录、五模式、任务切换、连续命令压力与 IDLE 安全电平证据统一见 [`20261205-freertos/INDEX.md`](20261205-freertos/INDEX.md)。物理输入和 OLED 视觉已于 2026-12-06 人工闭环；stack watermark 与短时运行复验见下节，长期稳定性仍未闭环。
 
 ## 2026-12-06 OLED 启动动画与冷启动恢复
 
 CH1116 冷启动完整初始化有界重试、ON/SHOW 方向恢复和项目名 + 进度条动画已实现。786 项主机检查、OFF/ON 构建、ON 烧录、暖启动、用户 5 次冷上电与 IDLE 安全状态见 [`20261206-oled-boot/INDEX.md`](20261206-oled-boot/INDEX.md)。随后 RGB R/B 映射已修正，M2 黄/红/绿/蓝、M1 报警红与 IDLE 蓝均经人工复验，见 [`20261206-rgb-map/INDEX.md`](20261206-rgb-map/INDEX.md)。
+
+## 2026-12-06 FreeRTOS 运行复验
+
+任务栈余量、串口分帧、300 s 串口/OLED 压力、OFF 五模式回归与 ON 安全恢复均已实测，见 [`20261206-rtos-verification/INDEX.md`](20261206-rtos-verification/INDEX.md)。压力后 worker/input 最小已观测栈余量为 1576/384 B；soak 零命令错误、溢出和 I2C 故障。本轮不验精度，也不把 300 s 结果外推为长期稳定性或实时性上界。
 
 ## 怎么读这些日志
 

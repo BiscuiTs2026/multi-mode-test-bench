@@ -1,0 +1,110 @@
+### CMD PING
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=47 up=48009 mode=0 name=IDLE now=849875836 rh10=554 t10=213 ntc=2297 pot=2896 ev=6 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+PONG
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD STAT
+STAT clk=72000000 up=48588 tick=1 key1=0 key2=0 uart_rx=121 uart_tx=19906
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=48 up=49009 mode=0 name=IDLE now=849875837 rh10=554 t10=213 ntc=2299 pot=2896 ev=6 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD DIST
+DIST err=disabled
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD I2C
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+I2C found=0x70,0x7A
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=49 up=50009 mode=0 name=IDLE now=849875838 rh10=554 t10=213 ntc=2298 pot=2896 ev=6 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD MODE 1
+MODE exit=IDLE
+MODE enter=M1
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD GET
+GET tel=1000 mode=1 name=M1 up=50861 ev=7 sel=T thr=300 temp=300 rh=700 ntc=3500 pot=4000 alm=0 out=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=50 up=51009 mode=1 name=M1 now=849875839 rh10=554 t10=213 ntc=2299 pot=2896 ev=8 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD MODE 2
+MODE exit=M1
+MODE enter=M2
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD M2 stat
+M2 stat sv=900 mo=stop:0 rgb=100,100,0 rly=0 buz=0 sel=S
+TEL seq=51 up=52009 mode=2 name=M2 now=849875840 rh10=554 t10=213 ntc=2297 pot=2897 ev=9 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD MODE 3
+MODE exit=M2
+MODE enter=M3
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=52 up=53009 mode=3 name=M3 now=849875841 rh10=554 t10=213 ntc=2297 pot=2896 ev=10 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+### CMD M3 stat
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+M3 stat dist=-1 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD MODE 4
+MODE exit=M3
+MODE enter=M4
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=53 up=54009 mode=4 name=M4 now=849875842 rh10=554 t10=213 ntc=2299 pot=2896 ev=11 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD TIME
+TIME y=2026 mo=12 d=6 h=12 mi=37 s=22 wd=6 epoch=849875842 up_ms=54261 boot=20
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD MODE 0
+MODE exit=M4
+MODE enter=IDLE
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=54 up=55009 mode=0 name=IDLE now=849875843 rh10=554 t10=213 ntc=2300 pot=2896 ev=12 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP    55s
+OLED L1=T  21.3 C   RH  55.4%
+OLED L2=NTC 2300   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          1
+OLED L5=EVENTS            12
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD PING
+PONG
+TEL seq=55 up=56009 mode=0 name=IDLE now=849875844 rh10=554 t10=213 ntc=2307 pot=2896 ev=12 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

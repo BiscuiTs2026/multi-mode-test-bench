@@ -1,0 +1,10 @@
+pong= 61
+help= 40
+mode_ok= 27
+overflow= 0
+error_lines= 0
+i2c_faults= 0
+oled_samples= 1481 min_ms= 104 max_ms= 510
+oled_common= [(104, 1442), (117, 30), (105, 6), (510, 1), (490, 1), (495, 1)]
+last_stat= STAT clk=72000000 up=586846 tick=1 key1=0 key2=0 uart_rx=1828 uart_tx=309426
+last_i2c= I2C found=0x70,0x7A

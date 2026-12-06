@@ -1,0 +1,10 @@
+Stack high-water method: hotplug single SWD connection; scan from each static stack base for the first word != 0xA5A5A5A5. Raw data: stacks-hotplug.log; symbols: rtos-symbols.log.
+
+worker: base=0x200019B0 size=2048 bytes first_non_fill=0x20002060 high_water=1712 bytes (428 words) max_used=336 bytes (84 words)
+input:  base=0x200021B0 size=512 bytes  first_non_fill=0x20002330 high_water=384 bytes (96 words) max_used=128 bytes (32 words)
+TCBs in same capture name the tasks "work"/"input" and point to the matching stack bases. Both tasks therefore have positive measured headroom; no stack overflow observed.
+
+After the 300 s soak (stacks-after-soak.log):
+worker first_non_fill=0x20001FD8 high_water=1576 bytes (394 words) max_used=472 bytes (118 words)
+input first_non_fill=0x20002330 high_water=384 bytes (96 words) max_used=128 bytes (32 words)
+The minimum observed worker headroom is therefore 1576 bytes; input is unchanged.
