@@ -1,7 +1,7 @@
 # .arch-roles — 本仓真实分层（两层 + 厂商底座），供 tools/check_layering.py 使用
 #
 # 依赖方向（自下而上）：third_party → platform / src/port (bsp) → src/osal → src/core、src/components → src/app
-# 本仓没有独立的 OSAL 层：src/osal 只有 Cortex-M3 时基与临界区实现，按 osal 角色登记；
+# src/osal 提供 Cortex-M3/FreeRTOS 时基、临界区、任务启动与 UART 等待唤醒，按 osal 角色登记；
 # src/core 是与硬件无关的模型（可在主机编译），按 components 角色登记。
 
 # 扫描范围（检查器 3.2.0 的 ignore 指令）：厂商 HAL/CMSIS 与构建目录不参与扫描。
@@ -17,7 +17,7 @@ ignore = cubemx/generated/
 platform/*           = bsp
 # 端口层：HAL 后端、UART ISR、pm_port_get()
 src/port/*           = bsp
-# Cortex-M3 时基与临界区
+# Cortex-M3/FreeRTOS 时基、临界区、任务启动与 UART 等待唤醒
 src/osal/*           = osal
 # 硬件无关模型（GPIO/UART/环形缓冲/事件）
 src/core/*           = components
@@ -31,6 +31,8 @@ include/pm/*         = common
 # 命令表与命令适配器在 src/app/app_wiring.c，按 app 角色判定，不计入胶水行数。
 # 胶水行数闸门在 .github/workflows/layering.yml，按实测值只降不升，理由见 PATCHES.md §37。
 src/app/main.c       = glue
+# FreeRTOS 的任务入口、周期让出和组件调用顺序同属入口胶水；内核类型仍只在 OSAL。
+src/app/app_runtime.c = glue
 
 # 第 28 项 feature_gate：sonar 在本仓真实停用（CMake 默认 PM_ENABLE_SONAR=OFF，
 # main.c 不调用 pm_sonar_init()，sonar_dev 的脉冲/快照调用都在 #if PM_ENABLE_SONAR 内）。

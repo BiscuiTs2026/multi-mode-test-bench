@@ -1,0 +1,18 @@
+﻿### CMD OLED ON
+OLED live ok ms=104 col=2 af=1 berr=0 to=0
+OLED on ok display=on live=on af=1 berr=0 to=0
+OLED live ok ms=104 col=2 af=1 berr=0 to=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=1 berr=0 to=0
+TEL seq=101 up=100001 mode=0 name=IDLE now=849870848 rh10=548 t10=210 ntc=2325 pot=2896 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=1 berr=0 to=0
+OLED live ok ms=104 col=2 af=1 berr=0 to=0
+### CMD OLED SHOW
+OLED show ok ms=103 col=2 live=on hold=3000ms af=1 berr=0 to=0
+TEL seq=102 up=101001 mode=0 name=IDLE now=849870849 rh10=548 t10=209 ntc=2325 pot=2896 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb
+### CMD I2C
+I2C found=0x70,0x7A
+TEL seq=103 up=102001 mode=0 name=IDLE now=849870850 rh10=548 t10=209 ntc=2322 pot=2894 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb

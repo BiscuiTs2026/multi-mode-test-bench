@@ -1,0 +1,226 @@
+﻿### CMD MODE 2
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2629 up=2628790 mode=2 name=M2 now=820543426 rh10=535 t10=211 ntc=2325 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2630 up=2629790 mode=2 name=M2 now=820543427 rh10=535 t10=211 ntc=2321 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD M2 sel rgb
+M2 stat sv=900 mo=stop:0 rgb=100,100,0 rly=0 buz=0 sel=C
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2631 up=2630790 mode=2 name=M2 now=820543428 rh10=535 t10=211 ntc=2320 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2632 up=2631790 mode=2 name=M2 now=820543429 rh10=534 t10=211 ntc=2322 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD M2 RGB 100 0 0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=100,0,0 rly=0 buz=0 sel=C
+TEL seq=2633 up=2632790 mode=2 name=M2 now=820543430 rh10=534 t10=211 ntc=2318 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2634 up=2633790 mode=2 name=M2 now=820543431 rh10=534 t10=211 ntc=2324 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD RGB stat
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+RGB 100 0 0 hz=1000
+TEL seq=2635 up=2634790 mode=2 name=M2 now=820543432 rh10=534 t10=211 ntc=2307 pot=2892 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2636 up=2635790 mode=2 name=M2 now=820543433 rh10=534 t10=211 ntc=2320 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD M2 RGB 0 100 0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=0,100,0 rly=0 buz=0 sel=C
+TEL seq=2637 up=2636790 mode=2 name=M2 now=820543434 rh10=534 t10=211 ntc=2320 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2638 up=2637790 mode=2 name=M2 now=820543435 rh10=534 t10=211 ntc=2319 pot=2895 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD RGB stat
+TEL seq=2639 up=2638790 mode=2 name=M2 now=820543436 rh10=534 t10=211 ntc=2321 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+RGB 0 100 0 hz=1000
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2640 up=2639790 mode=2 name=M2 now=820543437 rh10=533 t10=211 ntc=2318 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2641 up=2640790 mode=2 name=M2 now=820543438 rh10=533 t1
+### CMD M2 RGB 0 0 100
+0=211 ntc=2320 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+M2 stat sv=900 mo=stop:0 rgb=0,0,100 rly=0 buz=0 sel=C
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2642 up=2641790 mode=2 name=M2 now=820543439 rh10=533 t10=211 ntc=2320 pot=2911 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2643 up=2642790 mode=2 name=M2 now=820543440 rh10=533 t10=211 ntc=2331 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST
+### CMD RGB stat
+live cm=2.3 us=135
+RGB 0 0 100 hz=1000
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2644 up=2643790 mode=2 name=M2 now=820543441 rh10=532 t10=211 ntc=2317 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=136
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2645 up=2644790 mode=2 name=M2 now=820543442 rh10=532 t10=211 ntc=2320 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+### CMD M2 RGB 100 100 100
+M2 stat sv=900 mo=stop:0 rgb=100,100,100 rly=0 buz=0 sel=C
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2646 up=2645790 mode=2 name=M2 now=820543443 rh10=533 t10=211 ntc=2320 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2647 up=2646790 mode=2 name=M2 now=820543444 rh10=533 t10=211 ntc=2313 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+### CMD RGB stat
+RGB 100 100 100 hz=1000
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2648 up=2647790 mode=2 name=M2 now=820543445 rh10=533 t10=211 ntc=2323 pot=2895 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2649 up=2648790 mode=2 name=M2 now=820543446 rh10=533 t10=211 ntc=2321 pot=2896 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+### CMD M2 RGB 0 0 0
+M2 stat sv=900 mo=stop:0 rgb=0,0,0 rly=0 buz=0 sel=C
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2650 up=2649790 mode=2 name=M2 now=820543447 rh10=532 t10=211 ntc=2322 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2651 up=2650790 mode=2 name=M2 now=820543448 rh10=532 t10=211 ntc=2319 pot=2897 ev=622 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=136
+### CMD MODE 0
+MODE exit=M2
+MODE enter=IDLE
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2652 up=2651790 mode=0 name=IDLE now=820543449 rh10=533 t10=211 ntc=2319 pot=2896 ev=623 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2653 up=2652790 mode=0 name=IDLE now=820543450 rh10=533 t10=211 ntc=2322 pot=2896 ev=623 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135

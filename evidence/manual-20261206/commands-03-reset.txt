@@ -1,0 +1,8 @@
+SET temp 300
+SET rh 700
+SET ntc 3500
+SET pot 4000
+EVENT 1 257
+EVENT 1 257
+GET
+OLED dump

@@ -9,6 +9,7 @@
 #include "keypad_dev.h"
 
 #include "mode_dev.h"
+#include "pm_osal.h"
 
 #define KEY_DEBOUNCE_MS 20u
 
@@ -33,7 +34,6 @@ static const pm_gpio_cfg_t s_key_cfg = {
 typedef struct {
     pm_gpio_pin_t key;
     pm_gpio_pin_t led;
-    const char   *name;
     uint8_t       stable;      /* 1 = pressed */
     uint8_t       raw;
     uint32_t      raw_since;
@@ -60,7 +60,6 @@ int keypad_dev_init(const pm_keypad_map_t *map, size_t n)
         }
         s_keys[i].key  = map[i].key;
         s_keys[i].led  = map[i].led;
-        s_keys[i].name = map[i].name;
     }
     s_count = n;
     return 0;
@@ -87,8 +86,11 @@ void keypad_dev_service(uint32_t now)
                    ((uint32_t)(now - k->raw_since) >= KEY_DEBOUNCE_MS)) {
             k->stable = pressed;
             if (pressed != 0u) {
+                pm_irq_state_t irq = pm_osal_critical_enter();
+
                 s_press[i]++;
                 s_last = (int)i;
+                pm_osal_critical_exit(irq);
             }
             /* Local keys enter the mode layer through the same queue as the
              * MODE/SET/GET commands; no mode-specific code lives in the keypad. */
@@ -97,28 +99,39 @@ void keypad_dev_service(uint32_t now)
             (void)pm_gpio_write(k->led,
                                 (pressed != 0u) ? PM_GPIO_LEVEL_HIGH
                                                 : PM_GPIO_LEVEL_LOW);
-            pm_cmd_out_uart_write_str(k->name);
-            pm_cmd_out_uart_write_str((pressed != 0u) ? " pressed\r\n" : " released\r\n");
         }
     }
 }
 
 void keypad_dev_cmd(cmd_port_t *c)
 {
-    pm_cmd_out_tx_str(c, "KEYS k1=");
-    pm_cmd_out_tx_u32(c, s_press[0]);
-    pm_cmd_out_tx_str(c, " k2=");
-    pm_cmd_out_tx_u32(c, s_press[1]);
-    pm_cmd_out_tx_str(c, " last=");
-    pm_cmd_out_tx_str(c, (s_last == 0) ? "k1" : (s_last == 1) ? "k2" : "none");
-    pm_cmd_out_tx_str(c, "\r\n");
+    uint32_t k1;
+    uint32_t k2;
+    int last;
+    pm_irq_state_t irq = pm_osal_critical_enter();
+
+    k1 = s_press[0];
+    k2 = s_press[1];
+    last = s_last;
     s_press[0] = 0u;
     s_press[1] = 0u;
     s_last = -1;
+    pm_osal_critical_exit(irq);
+
+    pm_cmd_out_tx_str(c, "KEYS k1=");
+    pm_cmd_out_tx_u32(c, k1);
+    pm_cmd_out_tx_str(c, " k2=");
+    pm_cmd_out_tx_u32(c, k2);
+    pm_cmd_out_tx_str(c, " last=");
+    pm_cmd_out_tx_str(c, (last == 0) ? "k1" : (last == 1) ? "k2" : "none");
+    pm_cmd_out_tx_str(c, "\r\n");
 }
 
 void keypad_dev_counts(uint32_t *k1, uint32_t *k2)
 {
+    pm_irq_state_t irq = pm_osal_critical_enter();
+
     *k1 = (s_count > 0u) ? s_press[0] : 0u;
     *k2 = (s_count > 1u) ? s_press[1] : 0u;
+    pm_osal_critical_exit(irq);
 }

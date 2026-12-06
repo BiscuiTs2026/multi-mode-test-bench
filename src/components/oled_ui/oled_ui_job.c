@@ -24,6 +24,11 @@
 #include "oled_ui_page.h"
 
 #define OLED_LIVE_PERIOD_MS 200u
+#define OLED_BOOT_ATTEMPTS   3u
+#define OLED_BOOT_RETRY_MS   100u
+#define OLED_BOOT_STEP_MS    200u
+#define OLED_BOOT_BAR_PAGE   6u
+#define OLED_BOOT_STEPS      10u
 
 /* Live is the default after boot. A static screen holds the panel for this long
  * by pushing the two next-due timestamps forward; `OLED off` clears live. */
@@ -34,6 +39,7 @@
 #define DIST_LIVE_PERIOD_MS 1000u
 
 static oled_ch1116_t s_oled;
+static uint8_t       s_oled_ready;
 
 /* The port a multi-page job replies on; NULL = no job running. */
 static cmd_port_t *s_oled_req;
@@ -52,7 +58,6 @@ static cmd_port_t *s_oled_live_port;   /* where live refresh replies go */
 static uint32_t    s_oled_live_next;   /* ms of the next refresh */
 static uint32_t    s_oled_hold_until;  /* non-zero: a static page holds the panel */
 static uint32_t    s_oled_last_ms;     /* duration of the last whole-frame push */
-static uint8_t     s_oled_silent;      /* one-page NOW repaint: do not reply */
 
 /* The 1 Hz distance measurement is scheduled here because the OLED live mode is
  * what drives it; the actual trigger stays in the entry layer until S6. */
@@ -77,21 +82,6 @@ static void oled_err_reply(cmd_port_t *c, const char *why)
     pm_cmd_out_tx_str(c, why);
     oled_tx_counters(c);
     pm_cmd_out_tx_str(c, "\r\n");
-}
-
-/* The background job that is running right now, for the NOW row. */
-static const char *now_job(void)
-{
-    if (s_oled_req != NULL) {
-        return "OLED PUSH";
-    }
-    if (aht20_busy() != 0) {
-        return "AHT READ";
-    }
-    if ((s_hooks->dist_busy != NULL) && (s_hooks->dist_busy() != 0)) {
-        return "DIST MEAS";
-    }
-    return "IDLE";
 }
 
 /* Every screen command paints all 8 pages, so the result never depends on what
@@ -124,41 +114,9 @@ static const char *oled_screen_name(oled_screen_t s)
 /* The live/static values the page functions read. */
 static void oled_view(oled_ui_view_t *v)
 {
-    v->job        = now_job();
     v->live       = s_oled_live;
     v->hold_until = s_oled_hold_until;
     v->last_ms    = s_oled_last_ms;
-}
-
-/* A DIST echo window (~20 ms) or an AHT conversion (80 ms) is far shorter than
- * the 200 ms page period, so a normal frame would almost never show it. Repaint
- * row 3 alone at job start: one page is one I2C transaction (~12 ms), so it
- * still finishes well before the AHT read. Never called from the refresh tick
- * and never in the middle of another panel job. */
-void oled_ui_now_row(void)
-{
-    oled_ui_view_t v;
-    uint32_t now = pm_osal_now_ms();
-
-    if ((s_oled_live == 0u) || (s_oled_req != NULL)) {
-        return;
-    }
-    if (s_oled_last != OLED_SCREEN_LIVE) {
-        return;                        /* a static page owns the panel */
-    }
-    if ((s_oled_hold_until != 0u) && ((int32_t)(s_oled_hold_until - now) > 0)) {
-        return;
-    }
-    oled_view(&v);
-    oled_ui_page_now_row(&s_oled, &v);
-    if (oled_ch1116_start_text(&s_oled, 3u, 1u) != 0) {
-        return;
-    }
-    s_oled_req      = s_oled_live_port;
-    s_oled_name     = "now";
-    s_oled_t0       = now;
-    s_oled_live_job = 1u;
-    s_oled_silent   = 1u;
 }
 
 /* Starts a full-screen job; pages 3..7 of a show are written blank. */
@@ -219,6 +177,22 @@ void oled_ui_cmd(cmd_port_t *c, const char *arg)
     oled_screen_t s = OLED_SCREEN_NONE;
     const char   *rest = NULL;
 
+    if ((s_oled_ready == 0u) && !pm_cmd_ci_equal(arg, "DUMP")) {
+        if (!pm_cmd_ci_equal(arg, "ON") && !pm_cmd_ci_equal(arg, "SHOW")) {
+            oled_err_reply(c, "not-ready");
+            return;
+        }
+        if (aht20_busy() != 0) {
+            pm_cmd_out_tx_str(c, "OLED err=busy i2c\r\n");
+            return;
+        }
+        if (oled_ch1116_reinit(&s_oled) != 0) {
+            oled_err_reply(c, "io");
+            return;
+        }
+        s_oled_ready = 1u;
+    }
+
     /* A pattern command, `show`, `on`/`off` or `live off` takes the panel back
      * even in the middle of a live refresh. Command handling and oled_ui_service()
      * both run in the main loop, so this always lands on a page boundary and no
@@ -234,7 +208,6 @@ void oled_ui_cmd(cmd_port_t *c, const char *arg)
             oled_ch1116_abort(&s_oled);
             s_oled_req      = NULL;
             s_oled_live_job = 0u;
-            s_oled_silent   = 0u;
         }
     }
 
@@ -396,13 +369,6 @@ void oled_ui_service(void)
     s_oled_live_job = 0u;
     ms          = (uint32_t)(pm_osal_now_ms() - s_oled_t0);
 
-    if (s_oled_silent != 0u) {
-        s_oled_silent = 0u;
-        if (oled_ch1116_err(&s_oled) != 0) {
-            oled_ch1116_abort(&s_oled);
-        }
-        return;                        /* internal NOW repaint, not a reply */
-    }
     if (oled_ch1116_err(&s_oled) != 0) {
         oled_err_reply(c, "io");
         return;
@@ -513,37 +479,76 @@ const char *oled_ui_arg(const char *line)
     return p;
 }
 
-/* One-shot bring-up: init sequence, then a synchronous clear so the panel
- * starts from a known state. 8 pages, ~100 ms, once at boot. */
-void oled_ui_boot(const oled_ui_hooks_t *h, cmd_port_t *live_port)
+/* Boot runs before the scheduler starts. A full first frame clears old pixels;
+ * later frames rewrite only the progress page. No RTOS object or heap is used. */
+static int oled_boot_job(uint8_t first_page, uint8_t count)
 {
     uint8_t guard = 0u;
 
-    s_hooks = h;
-    if (oled_ch1116_init(&s_oled, pm_i2c1_ops()->write, NULL) != 0) {
-        pm_cmd_out_uart_write_str("OLED CH1116 addr=7A init FAILED\r\n");
-    } else {
-        pm_cmd_out_uart_write_str("OLED CH1116 addr=7A init ok, col=");
-        pm_cmd_out_uart_write_u32((uint32_t)oled_ch1116_col_offset(&s_oled));
-        pm_cmd_out_uart_write_str(", clearing\r\n");
-        (void)oled_ch1116_start_pattern(&s_oled, 0x00u);
-        while ((oled_ch1116_service(&s_oled) != 0) &&
-               (guard < (uint8_t)OLED_CH1116_PAGES)) {
-            guard++;
-        }
-        (void)oled_ch1116_display(&s_oled, 1);
+    if (oled_ch1116_start_text(&s_oled, first_page, count) != 0) {
+        return -1;
+    }
+    while (guard < count) {
+        int more = oled_ch1116_service(&s_oled);
+
+        guard++;
         if (oled_ch1116_err(&s_oled) != 0) {
-            pm_cmd_out_uart_write_str("OLED clear FAILED\r\n");
-        } else {
-            /* The boot clear is a real screen state: `OLED col n` repaints it
-             * so an A/B before the first pattern command still shows a redraw. */
-            s_oled_last = OLED_SCREEN_CLEAR;
-            pm_cmd_out_uart_write_str("OLED ready (128x64, 6x8 font)\r\n");
+            return -1;
+        }
+        if (more == 0) {
+            return (guard == count) ? 0 : -1;
         }
     }
+    return -1;
+}
 
-    /* Boot default: live. Armed only after the init sequence and the
-     * synchronous clear, so the first refresh cannot race the clear. One
-     * period of delay leaves the boot messages on screen briefly. */
-    oled_live_arm(live_port, pm_osal_now_ms() + OLED_LIVE_PERIOD_MS);
+static int oled_boot_splash(void)
+{
+    uint8_t step;
+
+    for (step = 0u; step < OLED_BOOT_STEPS; step++) {
+        oled_ui_page_boot(&s_oled, step);
+        if (oled_boot_job((step == 0u) ? 0u : OLED_BOOT_BAR_PAGE,
+                          (step == 0u) ? (uint8_t)OLED_CH1116_PAGES : 1u) != 0) {
+            return -1;
+        }
+        if (step + 1u < OLED_BOOT_STEPS) {
+            pm_osal_delay_ms(OLED_BOOT_STEP_MS);
+        }
+    }
+    return 0;
+}
+
+void oled_ui_boot(const oled_ui_hooks_t *h, cmd_port_t *live_port)
+{
+    uint8_t attempt;
+
+    s_hooks = h;
+    s_oled_ready = 0u;
+    s_oled_live = 0u;
+    s_oled_req = NULL;
+    for (attempt = 0u; attempt < OLED_BOOT_ATTEMPTS; attempt++) {
+        int rc = (attempt == 0u)
+               ? oled_ch1116_init(&s_oled, pm_i2c1_ops()->write, NULL)
+               : oled_ch1116_reinit(&s_oled);
+
+        if (rc == 0) {
+            rc = oled_boot_splash();
+        }
+        if (rc == 0) {
+            s_oled_ready = 1u;
+            pm_cmd_out_uart_write_str("OLED CH1116 addr=7A init ok, col=");
+            pm_cmd_out_uart_write_u32((uint32_t)oled_ch1116_col_offset(&s_oled));
+            pm_cmd_out_uart_write_str("\r\nOLED ready (128x64, 6x8 font)\r\n");
+            oled_live_arm(live_port, pm_osal_now_ms() + OLED_LIVE_PERIOD_MS);
+            return;
+        }
+        pm_cmd_out_uart_write_str("OLED boot attempt=");
+        pm_cmd_out_uart_write_u32((uint32_t)attempt + 1u);
+        pm_cmd_out_uart_write_str(" FAILED\r\n");
+        if (attempt + 1u < OLED_BOOT_ATTEMPTS) {
+            pm_osal_delay_ms(OLED_BOOT_RETRY_MS);
+        }
+    }
+    pm_cmd_out_uart_write_str("OLED boot FAILED; live remains off\r\n");
 }

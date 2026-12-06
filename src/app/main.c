@@ -37,16 +37,15 @@
 #include "mode_dev.h"
 #include "heartbeat_dev.h"
 #include "app_wiring.h"
+#include "app_runtime.h"
 
 /* Console transport (UARTs, framing) lives in src/components/pm_cmd; the entry
  * layer installs the executor from src/app/app_wiring.c here. */
 static pm_cmd_console_t s_console;
 
-/* The AHT20 job lives in src/components/aht20_dev; these two hooks are the
- * only things it needs from the entry layer. */
+/* The AHT20 job only needs to know whether the OLED owns the shared bus. */
 static const aht20_hooks_t s_aht_hooks = {
-    .ui_busy    = oled_ui_busy,
-    .ui_now_row = oled_ui_now_row,
+    .ui_busy = oled_ui_busy,
 };
 
 static void error_loop(void)
@@ -89,7 +88,6 @@ int main(void)
 {
     const pm_keypad_map_t *key_map;
     size_t   key_count;
-    uint32_t next_hb_ms;
 
     pm_platform_init();
     (void)pm_osal_init();   /* the 1 ms tick belongs to the entry layer, not to the board */
@@ -121,32 +119,5 @@ int main(void)
     track_dev_init(); encoder_dev_init(); relay_dev_init(); motor_dev_init(); motor_dev_set_dbg(pm_platform_motor_dbg); motor_dev_set_force(pm_platform_motor_force); cal_dev_init(); rgb_dev_init(); mode_dev_init(cal_dev_epoch);
     heartbeat_dev_init((pm_gpio_pin_t){ .id = BOARD_GPIO_HEARTBEAT });
 
-    next_hb_ms = pm_osal_now_ms();
-
-    for (;;) {
-        uint32_t now = pm_osal_now_ms();
-        uint32_t t;
-
-        pm_cmd_console_service_debug();
-        keypad_dev_service(now);
-        encoder_dev_service(now);
-        pm_cmd_console_service_bt();
-
-        /* Fresh timestamp: the console feed stamps last_ms and aht20_start()
-         * stamps t0 *after* `now` was sampled. Comparing against the stale
-         * `now` makes (now - last_ms) wrap to a huge value, which fired the
-         * idle flush and the AHT window immediately. */
-        t = pm_osal_now_ms();
-        pm_cmd_console_flush_idle(t);
-        aht20_bg_tick(t); aht20_service(t); adc_dev_service(t);
-        sonar_dev_service(t);
-        oled_ui_service(); mode_dev_tick(now);
-        heartbeat_dev_service(now);
-        oled_ui_live_tick(pm_osal_now_ms());
-
-        if ((uint32_t)(now - next_hb_ms) >= 1000u) {
-            next_hb_ms += 1000u;
-            pm_cmd_out_uart_write_str("hb\r\n");
-        }
-    }
+    app_runtime_start();
 }

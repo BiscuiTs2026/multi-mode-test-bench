@@ -1,0 +1,11 @@
+﻿### CMD MODE 1
+### CMD SET temp 300
+### trigger alarm; clear after 500 ms
+### CMD SET temp 15
+### CMD TEL
+### CMD SET temp 300
+### CMD MODE 0
+### CMD RELAY stat
+### CMD PWM stat
+### CMD RGB stat
+### alarm window end

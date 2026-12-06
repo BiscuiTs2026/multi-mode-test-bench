@@ -204,6 +204,21 @@ int m2_dev_active(void)
     return (s_active != 0u) ? 1 : 0;
 }
 
+void m2_dev_snapshot(m2_dev_snapshot_t *snap)
+{
+    if (snap == 0) {
+        return;
+    }
+    snap->selected    = s_sel;
+    snap->servo_deg10 = pwm_dev_servo_deg10();
+    snap->motor_dir   = 0;
+    snap->motor_duty  = 0u;
+    (void)motor_dev_get_state(&snap->motor_dir, &snap->motor_duty);
+    rgb_dev_get(&snap->r, &snap->g, &snap->b);
+    snap->relay_on = relay_dev_is_on();
+    snap->beep_on  = (s_beep_on != 0u) ? 1 : 0;
+}
+
 void m2_dev_select_next(void)
 {
     s_sel = (uint8_t)((s_sel + 1u) % 5u);

@@ -20,6 +20,14 @@
 v0.8.0 claim 表与最终固件的构建/烧录/诊断取证；第 146 项是文档对齐任务新建的 HEAD OFF 构建（构建核算，见文末），第 147 项是同一 OFF 构建的
 上板烧录与 `HELP` 串口实测（结清 `TECH_DEBT.md` D26）；第 148 项是 `MOTOR force` 运行中注入与 `err=precond`/`err=restore` 的板端取证（后两条未能构造）。
 
+## 2026-12-05 FreeRTOS 实装
+
+官方 FreeRTOS-Kernel V10.6.2 已在本树静态运行 input/worker 双任务。构建、625 项主机检查、RTOS 符号、ON 烧录、五模式、任务切换、连续命令压力与 IDLE 安全电平证据统一见 [`20261205-freertos/INDEX.md`](20261205-freertos/INDEX.md)。物理输入、长期调度稳定性、stack watermark 与 OLED 视觉仍未闭环。
+
+## 2026-12-06 OLED 启动动画与冷启动恢复
+
+CH1116 冷启动完整初始化有界重试、ON/SHOW 方向恢复和项目名 + 进度条动画已实现。786 项主机检查、OFF/ON 构建、ON 烧录、暖启动、用户 5 次冷上电与 IDLE 安全状态见 [`20261206-oled-boot/INDEX.md`](20261206-oled-boot/INDEX.md)。随后 RGB R/B 映射已修正，M2 黄/红/绿/蓝、M1 报警红与 IDLE 蓝均经人工复验，见 [`20261206-rgb-map/INDEX.md`](20261206-rgb-map/INDEX.md)。
+
 ## 怎么读这些日志
 
 - 全部抓在 **USART2（115200，PA2/PA3，CH343P）**，PC 侧串口工具记录；蓝牙侧数据靠固件自己

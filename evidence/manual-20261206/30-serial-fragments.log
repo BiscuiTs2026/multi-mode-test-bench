@@ -1,0 +1,4 @@
+﻿### MODE 2 without CRLF; must not execute
+### fragmented MODE 3: MOD, delay, E 3 + CRLF
+### PING after fragmented command
+### fragment test end

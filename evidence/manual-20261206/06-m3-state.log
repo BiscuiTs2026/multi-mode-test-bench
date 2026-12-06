@@ -1,0 +1,26 @@
+﻿### CMD M3
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+M3 stat dist=33 trk=1 enc=-540
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=1073 up=1072120 mode=3 name=M3 now=820541872 rh10=540 t10=209 ntc=2298 pot=2449 ev=591 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=33 trk=1 enc=-540
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=3.3 us=190
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live
+screen=live
+OLED L0=MODE M3     UP  1072s
+OLED L1=T  20.9 C   RH  54.0%
+OLED L2=NTC 2299   POT 2446
+OLED L3=DISTANCE      3.3 cm
+OLED L4=TRACK      HIGH
+OLED L5=ENCODER    -540
+OLED L6=---------------------
+OLED L7=LIVE SENSING   500 ms
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=1074 up=1073120 mode=3 name=M3 now=820541873 rh10=540 t10=209 ntc=2301 pot=2448 ev=591 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=33 trk=1 enc=-540
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

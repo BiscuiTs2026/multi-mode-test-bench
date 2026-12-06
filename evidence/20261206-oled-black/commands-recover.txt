@@ -1,0 +1,4 @@
+MODE 0
+OLED on
+OLED live on
+OLED dump

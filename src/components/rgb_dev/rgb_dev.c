@@ -55,11 +55,10 @@ static int parse_pct(const char **pp, uint32_t *out)
 
 static void apply(void)
 {
-    uint8_t i;
-
-    for (i = 0u; i < 3u; i++) {
-        (void)pm_pwm_set_duty(&s_pwm[i], (uint16_t)((uint16_t)s_pct[i] * 10u));
-    }
+    /* Board wiring: PA6/CH1 blue, PA7/CH2 green, PB0/CH3 red. */
+    (void)pm_pwm_set_duty(&s_pwm[0], (uint16_t)((uint16_t)s_pct[2] * 10u));
+    (void)pm_pwm_set_duty(&s_pwm[1], (uint16_t)((uint16_t)s_pct[1] * 10u));
+    (void)pm_pwm_set_duty(&s_pwm[2], (uint16_t)((uint16_t)s_pct[0] * 10u));
 }
 
 void rgb_dev_init(void)

@@ -1,0 +1,43 @@
+﻿### CMD MODE 2
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2839 up=2837790 mode=0 name=IDLE now=820543635 rh10=539 t10=210 ntc=2322 pot=2896 ev=630 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+MODE exit=IDLE
+MODE enter=M2
+MODE ok
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD M2 RGB 0 0 100
+M2 stat sv=900 mo=stop:0 rgb=0,0,100 rly=0 buz=0 sel=S
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2840 up=2838790 mode=2 name=M2 now=820543636 rh10=539 t10=210 ntc=2323 pot=2892 ev=631 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD RGB stat
+RGB 0 0 100 hz=1000
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=2841 up=2839790 mode=2 name=M2 now=820543637 rh10=539 t10=210 ntc=2321 pot=2897 ev=631 alm=0 out=0 rgb=0 sel=P thr_t=300
+### CMD OLED dump
+thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED dump mode=live
+screen=live
+OLED L0=MODE M2     UP  2839s
+OLED L1=T  21.0 C   RH  53.9%
+OLED L2=NTC 2323   POT 2896
+OLED L3=>SERVO   90.0 deg
+OLED L4= MOTOR  STOP   0%
+OLED L5= RGB      0,  0,100
+OLED L6= RELAY  OFF
+OLED L7= BUZZER READY
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

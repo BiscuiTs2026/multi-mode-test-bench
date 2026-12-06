@@ -1,0 +1,167 @@
+﻿### capture start; perform the requested physical action now
+[     136ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     360ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=52.2 us=3025
+[     577ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     686ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     794ms] hb
+[     902ms] TEL seq=2172 up=2171188 mode=0 name=IDLE now=820542969 rh10=530 t10=212 ntc=2301 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=522 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1120ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1350ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=53.4 us=3097
+[    1566ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1782ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    1891ms] TEL seq=2173 up=2172188 mode=0 name=IDLE now=820542970 rh10=530 t10=212 ntc=2285 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=534 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2107ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2326ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=52.2 us=3025
+[    2544ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2760ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    2871ms] TEL seq=2174 up=2173188 mode=0 name=IDLE now=820542971 rh10=530 t10=212 ntc=2304 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=522 trk=1 enc=0
+[    2979ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3088ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3320ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2975
+[    3536ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3754ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    3863ms] TEL seq=2175 up=2174188 mode=0 name=IDLE now=820542972 rh10=530 t10=212 ntc=2303 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+[    3971ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4186ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4293ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2975
+[    4525ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4756ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    4867ms] TEL seq=2176 up=2175188 mode=0 name=IDLE now=820542973 rh10=530 t10=212 ntc=2306 pot=2895 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+[    4976ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5084ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5302ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[    5520ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5738ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    5846ms] TEL seq=2177 up=2176188 mode=0 name=IDLE now=820542974 rh10=530 t10=212 ntc=2302 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+[    5954ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6174ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6392ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[    6500ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6718ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6825ms] hb
+[    6932ms] TEL seq=2178 up=2177188 mode=0 name=IDLE now=820542975 rh10=530 t10=212 ntc=2300 pot=2894 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7165ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7385ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[    7509ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7727ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7837ms] hb
+TEL seq=2179 up=2178188 mode=0 name=IDLE now=820542976 rh10=530 t10=212 ntc=2307 pot=2897 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=3
+[    7946ms] 00 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8180ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8289ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[    8506ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8725ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8835ms] hb
+TEL seq=2180 up=2179188 mode=0 name=IDLE now=820542977 rh10=530
+[    8943ms] t10=212 ntc=2301 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9157ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9377ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[    9486ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9705ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9815ms] hb
+[    9923ms] TEL seq=2181 up=2180188 mode=0 name=IDLE now=820542978 rh10=530 t10=213 ntc=2304 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10137ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10356ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[   10574ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10683ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10792ms] hb
+[   10901ms] TEL seq=2182 up=2181188 mode=0 name=IDLE now=820542979 rh10=530 t10=213 ntc=2299 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11134ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11351ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2975
+[   11570ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11786ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   11897ms] TEL seq=2183 up=2182188 mode=0 name=IDLE now=820542980 rh10=529 t10=212 ntc=2304 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12114ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12332ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2975
+[   12550ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12766ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   12875ms] TEL seq=2184 up=2183188 mode=0 name=IDLE now=820542981 rh10=529 t10=212 ntc=2304 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+[   12983ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13092ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13310ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=50.4 us=2926
+[   13527ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13745ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   13854ms] TEL seq=2185 up=2184188 mode=0 name=IDLE now=820542982 rh10=530 t10=212 ntc=2305 pot=2898 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=504 trk=1 enc=0
+[   13978ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14102ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14320ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2975
+[   14538ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14754ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   14863ms] TEL seq=2186 up=2185188 mode=0 name=IDLE now=820542983 rh10=530 t10=212 ntc=2305 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+[   14972ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15188ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15296ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[   15515ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15735ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   15843ms] TEL seq=2187 up=2186188 mode=0 name=IDLE now=820542984 rh10=530 t10=212 ntc=2300 pot=2897 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+[   15952ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16171ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16392ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=50.4 us=2925
+[   16499ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16716ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16826ms] hb
+[   16934ms] TEL seq=2188 up=2187188 mode=0 name=IDLE now=820542985 rh10=530 t10=212 ntc=2307 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=504 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17156ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17371ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2975
+[   17481ms] O
+[   17591ms] LED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17699ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17808ms] hb
+[   17917ms] TEL seq=2189 up=2188188 mode=0 name=IDLE now=820542986 rh10=530 t10=212 ntc=2301 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18153ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18391ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=51.3 us=2976
+[   18497ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18725ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18833ms] hb
+TEL seq=2190 up=2189188 mode=0 name=IDLE now=820542987 rh10=530
+[   18941ms] t10=212 ntc=2306 pot=2897 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=513 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19157ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19375ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=52.2 us=3025
+[   19484ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19711ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19846ms] hb
+TEL seq=2191 up=2190188 mode=0 name=IDLE now=820542988 rh10=530 t10=212 ntc=2305 pot=2896 ev=619 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=522 trk=1 enc=0
+[   19975ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   20115ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### capture end

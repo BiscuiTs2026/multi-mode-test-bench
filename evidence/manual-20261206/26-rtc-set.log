@@ -1,0 +1,31 @@
+﻿### CMD TIMESET 849870555
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TIMESET ok
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD TIME
+TIME y=2026 mo=12 d=6 h=11 mi=9 s=15 wd=6 epoch=849870555 up_ms=3065710 boot=1
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=3067 up=3065790 mode=4 name=M4 now=849870555 rh10=541 t10=210 ntc=2328 pot=2896 ev=633 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live
+screen=live
+OLED L0=MODE M4     UP  3066s
+OLED L1=T  21.0 C   RH  54.1%
+OLED L2=NTC 2328   POT 2896
+OLED L3=DATE     2026-12-06
+OLED L4=TIME     11:09:16
+OLED L5=WEEK     SUN
+OLED L6=KEY2 SEL   ENC SET
+OLED L7=EDIT     HOUR
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=3068 up=3066790 mode=4 name=M4 now=849870556 rh10=541 t10=210 ntc=2328 pot=2896 ev=633 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+DIST live cm=2.3 us=136

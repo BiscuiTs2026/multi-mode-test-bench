@@ -16,7 +16,6 @@
 #include "pm_sonar.h"
 #include "pm_osal.h"
 #include "pm_cmd.h"
-#include "oled_ui.h"
 
 #define DIST_TIMEOUT_MS  60u
 #define DIST_MIN_US      100u      /* < 2 cm: noise */
@@ -97,9 +96,6 @@ void sonar_dev_start(cmd_port_t *c, uint8_t auto_live)
 
     s_dist.t0_ms  = pm_osal_now_ms();
     s_dist.active = 1u;
-    if (auto_live == 0u) {
-        oled_ui_now_row();      /* the echo window is ~20 ms, show it */
-    }
 #endif /* PM_ENABLE_SONAR */
 }
 

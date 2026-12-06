@@ -1,0 +1,120 @@
+﻿-- The C compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: C:/Users/CHforeve/.local/toolchain/gcc/bin/arm-none-eabi-gcc.exe
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Users/CHforeve/.local/toolchain/gcc/bin/arm-none-eabi-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (1.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: D:/All the work/TRAEwork/AI-STM32F1-2/build-20261205-freertos-on
+[1/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal.c.obj
+[2/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_cortex.c.obj
+[3/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_adc.c.obj
+[4/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_adc_ex.c.obj
+[5/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_dma.c.obj
+[6/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_flash.c.obj
+[7/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_flash_ex.c.obj
+[8/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_gpio.c.obj
+[9/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_gpio_ex.c.obj
+[10/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_pwr.c.obj
+[11/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_rcc.c.obj
+[12/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_rcc_ex.c.obj
+[13/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_spi.c.obj
+[14/91] Building C object CMakeFiles/pm_hal.dir/third_party/stm32f1xx_hal/src/stm32f1xx_hal_uart.c.obj
+[15/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_err.c.obj
+[16/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_event.c.obj
+[17/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_ringbuf.c.obj
+[18/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_gpio.c.obj
+[19/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_uart.c.obj
+[20/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_cmd.c.obj
+[21/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_cmd_table.c.obj
+[22/91] Building C object CMakeFiles/pm_core.dir/src/common/pm_linebuf.c.obj
+[23/91] Building C object CMakeFiles/pm_core.dir/src/common/pm_pwm_math.c.obj
+[24/91] Building C object CMakeFiles/pm_core.dir/src/common/pm_m2_math.c.obj
+[25/91] Building C object CMakeFiles/pm_core.dir/src/common/pm_env_alarm.c.obj
+[26/91] Building C object CMakeFiles/pm_core.dir/src/common/pm_time.c.obj
+[27/91] Building C object CMakeFiles/pm_core.dir/src/common/pm_timer.c.obj
+[28/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_pwm.c.obj
+[29/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_motor.c.obj
+[30/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_encoder.c.obj
+[31/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_relay.c.obj
+[32/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_track.c.obj
+[33/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_rtc.c.obj
+[34/91] Building C object CMakeFiles/pm_core.dir/src/core/pm_bkp.c.obj
+[35/91] Building C object CMakeFiles/pm_osal.dir/src/osal/pm_osal_port_cm3.c.obj
+[36/91] Building C object CMakeFiles/pm_osal.dir/src/osal/pm_osal_freertos.c.obj
+[37/91] Building C object CMakeFiles/freertos_kernel.dir/third_party/FreeRTOS-Kernel/tasks.c.obj
+[38/91] Building C object CMakeFiles/freertos_kernel.dir/third_party/FreeRTOS-Kernel/queue.c.obj
+[39/91] Building C object CMakeFiles/freertos_kernel.dir/third_party/FreeRTOS-Kernel/list.c.obj
+[40/91] Building C object CMakeFiles/freertos_kernel.dir/third_party/FreeRTOS-Kernel/portable/GCC/ARM_CM3/port.c.obj
+[41/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_port_stm32f1.c.obj
+[42/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_pwm_stm32f1.c.obj
+[43/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_pwm_tim2_stm32f1.c.obj
+[44/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_pwm_tim4_stm32f1.c.obj
+[45/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_pwm_tim3_stm32f1.c.obj
+[46/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_track_stm32f1.c.obj
+[47/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_timer_stm32f1.c.obj
+[48/91] Linking C static library libpm_hal.a
+[49/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_i2c1_stm32f1.c.obj
+[50/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_adc1_stm32f1.c.obj
+[51/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_keypad_stm32f1.c.obj
+[52/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_rtc_stm32f1.c.obj
+[53/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_bkp_stm32f1.c.obj
+[54/91] Building C object CMakeFiles/pm_port_stm32f1.dir/platform/stm32f103/board_f103c8.c.obj
+[55/91] Building C object CMakeFiles/pm_port_stm32f1.dir/platform/stm32f103/pm_platform.c.obj
+[56/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_encoder_stm32f1.c.obj
+[57/91] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_sonar_stm32f1.c.obj
+[58/91] Building C object CMakeFiles/pm_components.dir/src/components/oled_ch1116/oled_ch1116.c.obj
+[59/91] Building C object CMakeFiles/pm_components.dir/src/components/oled_ui/oled_ui_page.c.obj
+[60/91] Building C object CMakeFiles/pm_components.dir/src/components/oled_ui/oled_ui_job.c.obj
+[61/91] Building C object CMakeFiles/pm_components.dir/src/components/aht20_dev/aht20_dev.c.obj
+[62/91] Building C object CMakeFiles/pm_components.dir/src/components/adc_dev/adc_dev.c.obj
+[63/91] Building C object CMakeFiles/pm_components.dir/src/components/keypad_dev/keypad_dev.c.obj
+[64/91] Building C object CMakeFiles/pm_components.dir/src/components/pm_cmd/pm_cmd_out.c.obj
+[65/91] Building C object CMakeFiles/pm_components.dir/src/components/pm_cmd/pm_cmd_console.c.obj
+[66/91] Building C object CMakeFiles/pm_components.dir/src/components/pwm_dev/pwm_dev.c.obj
+[67/91] Building C object CMakeFiles/pm_components.dir/src/components/rgb_dev/rgb_dev.c.obj
+[68/91] Linking C static library libpm_core.a
+[69/91] Building C object CMakeFiles/pm_components.dir/src/components/track_dev/track_dev.c.obj
+[70/91] Linking C static library libpm_osal.a
+[71/91] Building C object CMakeFiles/pm_components.dir/src/components/encoder_dev/encoder_dev.c.obj
+[72/91] Building C object CMakeFiles/pm_components.dir/src/components/relay_dev/relay_dev.c.obj
+[73/91] Building C object CMakeFiles/pm_components.dir/src/components/sonar_dev/sonar_dev.c.obj
+[74/91] Building C object CMakeFiles/pm_components.dir/src/components/sys_cmds/sys_cmds.c.obj
+[75/91] Building C object CMakeFiles/pm_components.dir/src/components/rtc_dev/rtc_dev.c.obj
+[76/91] Building ASM object CMakeFiles/pm_f103_demo.dir/platform/stm32f103/startup_stm32f103xb.s.obj
+[77/91] Linking C static library libfreertos_kernel.a
+[78/91] Building C object CMakeFiles/pm_components.dir/src/components/env_mon_dev/env_mon_dev.c.obj
+[79/91] Building C object CMakeFiles/pm_components.dir/src/components/heartbeat_dev/heartbeat_dev.c.obj
+[80/91] Building C object CMakeFiles/pm_components.dir/src/components/m3_dev/m3_dev.c.obj
+[81/91] Building C object CMakeFiles/pm_components.dir/src/components/motor_dev/motor_dev.c.obj
+[82/91] Building C object CMakeFiles/pm_components.dir/src/components/m4_dev/m4_dev.c.obj
+[83/91] Building C object CMakeFiles/pm_f103_demo.dir/src/app/main.c.obj
+[84/91] Building C object CMakeFiles/pm_components.dir/src/components/m2_dev/m2_dev.c.obj
+[85/91] Building C object CMakeFiles/pm_f103_demo.dir/src/app/app_runtime.c.obj
+[86/91] Building C object CMakeFiles/pm_f103_demo.dir/src/app/app_wiring.c.obj
+[87/91] Building C object CMakeFiles/pm_components.dir/src/components/mode_dev/mode_dev.c.obj
+[88/91] Linking C static library libpm_port_stm32f1.a
+[89/91] Building C object CMakeFiles/pm_f103_demo.dir/third_party/cmsis/device/source/system_stm32f1xx.c.obj
+[90/91] Linking C static library libpm_components.a
+[91/91] Linking C executable pm_f103_demo; Generating .bin/.hex and reporting size
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: warning: pm_f103_demo has a LOAD segment with RWX permissions
+Memory region         Used Size  Region Size  %age Used
+           FLASH:       57428 B        64 KB     87.63%
+             RAM:       10872 B        20 KB     53.09%
+   text	   data	    bss	    dec	    hex	filename
+  56944	    480	  10400	  67824	  108f0	D:/All the work/TRAEwork/AI-STM32F1-2/build-20261205-freertos-on/pm_f103_demo

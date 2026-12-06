@@ -53,6 +53,8 @@ typedef struct {
     oled_ch1116_bus_fn bus;
     void              *ctx;
     char      line[OLED_CH1116_PAGES][OLED_CH1116_LINE_CHARS + 1u];
+    uint8_t   rev_first[OLED_CH1116_PAGES];
+    uint8_t   rev_len[OLED_CH1116_PAGES];
     uint8_t   job;
     uint8_t   next_page;
     uint8_t   end_page;
@@ -65,11 +67,18 @@ typedef struct {
  * 100 kHz, about 2.2 ms. */
 int oled_ch1116_init(oled_ch1116_t *o, oled_ch1116_bus_fn bus, void *ctx);
 
+/* Re-sends the complete controller sequence on an already bound object. This
+ * restores charge pump, contrast and A1/C8 orientation after a cold-boot NACK. */
+int oled_ch1116_reinit(oled_ch1116_t *o);
+
 /* 0xAF / 0xAE. One 2-byte I2C frame, about 0.2 ms. */
 int oled_ch1116_display(oled_ch1116_t *o, int on);
 
-/* Copies up to 21 characters into the staging buffer for one page. No I2C. */
+/* Copies up to 21 characters into the staging buffer for one page. No I2C.
+ * The _ex form also marks a character range for reverse-video rendering. */
 void oled_ch1116_stage_line(oled_ch1116_t *o, uint8_t page, const char *text);
+void oled_ch1116_stage_line_ex(oled_ch1116_t *o, uint8_t page, const char *text,
+                               uint8_t rev_first, uint8_t rev_len);
 
 /* Start an async job. Returns 0 when started, -1 when one is already running
  * or the arguments are out of range. Nothing is transferred until

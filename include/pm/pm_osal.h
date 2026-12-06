@@ -29,11 +29,29 @@ uint32_t pm_osal_now_ms(void);
 /* Busy-wait delay. Not allowed in an ISR. */
 void pm_osal_delay_ms(uint32_t ms);
 
+/* Periodic task sleep; yields under an RTOS and falls back to delay before
+ * scheduler startup. Not allowed in an ISR. */
+void pm_osal_task_sleep_ms(uint32_t ms);
+
 /* Nestable critical section. Not allowed in an ISR. */
 pm_irq_state_t pm_osal_critical_enter(void);
 void           pm_osal_critical_exit(pm_irq_state_t state);
 
 /* Called by the platform tick ISR exactly once per millisecond. */
 void pm_osal_tick_inc(void);
+
+/* A blocking operation registers a waiter for a peripheral object before
+ * checking its status, and finishes before returning. The completion/error
+ * ISR signals the object key. Wait falls back to a one-ms delay if needed. */
+typedef void *pm_osal_wait_t;
+pm_osal_wait_t pm_osal_wait_prepare(const void *key);
+void pm_osal_wait_finish(pm_osal_wait_t wait);
+void pm_osal_wait_event(pm_osal_wait_t wait, uint32_t remaining_ms);
+void pm_osal_signal_from_isr(const void *key);
+
+/* Start the two application tasks with statically allocated RTOS storage.
+ * Neither entry may return; FreeRTOS types are intentionally not exposed. */
+typedef void (*pm_osal_task_fn_t)(void);
+void pm_osal_start_tasks(pm_osal_task_fn_t input, pm_osal_task_fn_t worker);
 
 #endif /* PM_OSAL_H */

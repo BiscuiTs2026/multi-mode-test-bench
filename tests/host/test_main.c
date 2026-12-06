@@ -25,6 +25,7 @@
 
 void host_time_advance(uint32_t ms);
 void host_time_reset(void);
+unsigned test_oled_suite(int *failures);
 
 static int s_failures;
 static int s_checks;
@@ -855,6 +856,7 @@ int main(void)
     test_rtc();
     test_bkp();
     test_linebuf();
+    s_checks += (int)test_oled_suite(&s_failures);
 
     printf("\n%d checks, %d failure(s)\n", s_checks, s_failures);
     return (s_failures == 0) ? 0 : 1;

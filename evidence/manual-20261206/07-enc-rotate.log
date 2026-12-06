@@ -1,0 +1,245 @@
+﻿### capture start; perform the requested physical action now
+[     145ms] hb
+TEL seq=1140 up=1139120 mode=3 name=M3 now=820541939 rh10=538 t10=209 ntc=2308 pot=2448 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     273ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     491ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     711ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[     929ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1038ms] hb
+TEL seq=1141 up=1140120 mode=3 name=M3 now=820541940 rh10=538 t10=209 ntc=2310 pot=2448 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[    1145ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1254ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1472ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1692ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    1909ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2018ms] hb
+TEL seq=1142 up=1141120 mode=3 name=M3 now=820541941 rh10=538 t10=209 ntc=2306 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[    2128ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2346ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2454ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2672ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2890ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    2998ms] hb
+TEL seq=1143 up=1142120 mode=3 name=M3 now=820541942 rh10=538 t10=209 ntc=2304 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[    3106ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3324ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3432ms] DIST live cm=2.0 us=116
+[    3541ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3665ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3882ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    3992ms] hb
+TEL seq=1144 up=1143120 mode=3 name=M3 now=820541943 rh10=538 t10=209 ntc=2307 pot=2448 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[    4103ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4318ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4425ms] DIST live cm=2.0 us=116
+[    4535ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4753ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4861ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    4971ms] hb
+[    5081ms] TEL seq=1145 up=1144120 mode=3 name=M3 now=820541944 rh10=537 t10=209 ntc=2310 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5300ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5516ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5734ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    5952ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    6061ms] TEL seq=1146 up=1145120 mode=3 name=M3 now=820541945 rh10=537 t10=209 ntc=2306 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6277ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6497ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6713ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    6944ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[    7053ms] TEL seq=1147 up=1146120 mode=3 name=M3 now=820541946 rh10=537 t10=209 ntc=2304 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7271ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7488ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7706ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    7922ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8031ms] hb
+TEL seq=1148 up=1147120 mode=3 name=M3 now=820541947 rh10=537 t10=209 ntc=2306 pot=2450 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[    8140ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8249ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8467ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8684ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    8902ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9012ms] hb
+TEL seq=1149 up=1148120 mode=3 name=M3 now=820541948 rh10=536 t10=209 ntc=2309 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[    9120ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9338ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9460ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9675ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[    9894ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10002ms] hb
+TEL seq=1150 up=1149120 mode=3 name=M3 now=820541949 rh10=536 t10=209 ntc=2306 pot=2444 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   10111ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10327ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10437ms] DIST live cm=2.0 us=117
+[   10545ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10654ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10871ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   10994ms] hb
+TEL seq=1151 up=1150120 mode=3 name=M3 now=820541950 rh10=536 t10=209 ntc=2307 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   11118ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11335ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11445ms] DIST live cm=2.0 us=117
+[   11554ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11663ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11882ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   11990ms] hb
+TEL seq=1152 up=1151120 mode=3 name=M3 now=820541951 rh10=536 t10=209 ntc=2307 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   12098ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12315ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12422ms] DIST live cm=2.0 us=116
+[   12531ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12749ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12858ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   12966ms] hb
+[   13076ms] TEL seq=1153 up=1152120 mode=3 name=M3 now=820541952 rh10=536 t10=209 ntc=2311 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13295ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13513ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13731ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   13949ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   14058ms] TEL seq=1154 up=1153120 mode=3 name=M3 now=820541953 rh10=536 t10=209 ntc=2308 pot=2444 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14276ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14495ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14727ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   14944ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   15054ms] TEL seq=1155 up=1154120 mode=3 name=M3 now=820541954 rh10=535 t10=209 ntc=2309 pot=2450 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15270ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15488ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15708ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   15927ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16037ms] hb
+TEL seq=1156 up=1155120 mode=3 name=M3 now=820541955 rh10=535 t10=209 ntc=2309 pot=2449 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   16147ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16257ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16474ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16693ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   16911ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17018ms] hb
+TEL seq=1157 up=1156120 mode=3 name=M3 now=820541956 rh10=535 t10=209 ntc=2309 pot=2448 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   17127ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17346ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17455ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17672ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17890ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   17999ms] hb
+TEL seq=1158 up=1157120 mode=3 name=M3 now=820541957 rh10=535 t10=209 ntc=2310 pot=2448 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   18108ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18327ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18436ms] DIST live cm=2.0 us=117
+[   18545ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18655ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18875ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   18985ms] hb
+TEL seq=1159 up=1158120 mode=3 name=M3 now=820541958 rh10=536 t10=209 ntc=2300 pot=2448 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+[   19094ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19313ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19422ms] DIST live cm=2.0 us=116
+[   19531ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19748ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19860ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   19967ms] hb
+[   20077ms] TEL seq=1160 up=1159120 mode=3 name=M3 now=820541959 rh10=536 t10=209 ntc=2311 pot=2450 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   20295ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   20513ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   20732ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   20951ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   21058ms] TEL seq=1161 up=1160120 mode=3 name=M3 now=820541960 rh10=537 t10=209 ntc=2311 pot=2448 ev=593 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=4
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   21278ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   21509ms] DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   21726ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   21944ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   22052ms] TEL seq=1162 up=1161120 mode=3 name=M3 now=820541961 rh10=537 t10=209 ntc=2306 pot=2449 ev=594 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=10
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   22271ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   22490ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   22707ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   22924ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   23034ms] hb
+TEL seq=1163 up=1162120 mode=3 name=M3 now=820541962 rh10=538 t10=209 ntc=2308 pot=2448 ev=596 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=16
+[   23142ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   23250ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   23468ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   23686ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   23903ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   24014ms] hb
+TEL seq=1164 up=1163120 mode=3 name=M3 now=820541963 rh10=538 t10=209 ntc=2304 pot=2448 ev=597 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=20
+[   24123ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   24341ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   24449ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   24679ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   24900ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   25025ms] hb
+TEL seq=1165 up=1164120 mode=3 name=M3 now=820541964 rh10=539 t10=209 ntc=2310 pot=2449 ev=597 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=20
+[   25133ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   25352ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   25461ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   25679ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   25898ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   26007ms] hb
+TEL seq=1166 up=1165120 mode=3 name=M3 now=820541965 rh10=539 t10=209 ntc=2309 pot=2448 ev=597 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=20
+[   26116ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   26334ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   26444ms] DIST live cm=2.0 us=117
+[   26553ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   26663ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   26883ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   26989ms] hb
+TEL seq=1167 up=1166120 mode=3 name=M3 now=820541966 rh10=538 t10=210 ntc=2305 pot=2449 ev=598 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=16
+[   27097ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   27316ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   27423ms] DIST live cm=2.0 us=117
+[   27531ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   27751ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   27859ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   27969ms] hb
+[   28078ms] TEL seq=1168 up=1167120 mode=3 name=M3 now=820541967 rh10=538 t10=210 ntc=2310 pot=2449 ev=599 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=12
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   28295ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   28515ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   28737ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   28955ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   29067ms] TEL seq=1169 up=1168120 mode=3 name=M3 now=820541968 rh10=538 t10=210 ntc=2312 pot=2449 ev=600 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=7
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   29286ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   29507ms] DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   29725ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+[   29943ms] OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+[   30053ms] TEL seq=1170 up=1169120 mode=3 name=M3 now=820541969 rh10=538 t10=210 ntc=2314 pot=2449 ev=601 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=4
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### capture end

@@ -1,0 +1,175 @@
+﻿### t=0.3s
+multi-mode-test-bench
+core clock = 72000000 Hz
+USART2 115200 8N1, command channel ready
+BT USART3 9600 8N1, command channel ready
+ADC1 PA4=IN4 ntc, PA5=IN5 pot, scan+DMA
+OLED CH1116 addr=7A init ok, col=2, clearing
+OLED ready (128x64, 6x8 font)
+MODE enter=IDLE
+TEL seq=1 up=102 mode=0 name=IDLE now=849870625 rh10=-1 t10=-1 ntc=2326 pot=2895 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=-1 trk=1 enc=0
+OLED dump mode=live
+screen=live
+OLED L0=
+OLED L1=
+OLED L2=
+OLED L3=
+OLED L4=
+OLED L5=
+OLED L6=
+OLED L7=
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=2.3 us=135
+### t=0.7s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     0s
+OLED L1=T  --.- C   RH  --.-%
+OLED L2=NTC 2333   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          2
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+### t=1s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     0s
+OLED L1=T  --.- C   RH  --.-%
+OLED L2=NTC 2324   POT 2908
+OLED L3=---------------------
+OLED L4=HEARTBEAT          2
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+TEL seq=2 up=1102 mode=0 name=IDLE now=849870626 rh10=-1 t10=-1 ntc=2326 pot=2896 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb
+### t=1.3s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=2.3 us=136
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     1s
+OLED L1=T  --.- C   RH  --.-%
+OLED L2=NTC 2326   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          3
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+### t=1.6s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     1s
+OLED L1=T  --.- C   RH  --.-%
+OLED L2=NTC 2339   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          4
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+### t=2s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=3 up=2102 mode=0 name=IDLE now=849870627 rh10=548 t10=210 ntc=2327 pot=2896 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     2s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2325   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          5
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+### t=2.3s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=2.3 us=135
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     2s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2323   POT 2895
+OLED L3=---------------------
+OLED L4=HEARTBEAT          5
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+### t=2.6s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     2s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2325   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          6
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+### t=3s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=4 up=3102 mode=0 name=IDLE now=849870628 rh10=548 t10=210 ntc=2327 pot=2896 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     3s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2327   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          7
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+### t=3.3s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=2.3 us=135
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     3s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2332   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          7
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+### t=3.6s
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     3s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2330   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          8
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+### t=4s
+TEL seq=5 up=4102 mode=0 name=IDLE now=849870629 rh10=548 t10=210 ntc=2329 pot=2896 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=23 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP     4s
+OLED L1=T  21.0 C   RH  54.8%
+OLED L2=NTC 2329   POT 2896
+OLED L3=---------------------
+OLED L4=HEARTBEAT          9
+OLED L5=EVENTS             0
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+DIST live cm=2.3 us=135

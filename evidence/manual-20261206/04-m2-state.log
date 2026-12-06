@@ -1,0 +1,26 @@
+﻿### CMD M2
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+M2 stat sv=900 mo=stop:0 rgb=100,100,0 rly=0 buz=0 sel=S
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=901 up=900120 mode=2 name=M2 now=820541700 rh10=538 t10=210 ntc=2309 pot=2449 ev=364 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=42 trk=1 enc=-660
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.3 us=247
+### CMD OLED dump
+OLED dump mode=live
+screen=live
+OLED L0=MODE M2     UP   900s
+OLED L1=T  21.0 C   RH  53.8%
+OLED L2=NTC 2316   POT 2449
+OLED L3=>SERVO   90.0 deg
+OLED L4= MOTOR  STOP   0%
+OLED L5= RGB    100,100,  0
+OLED L6= RELAY  OFF
+OLED L7= BUZZER READY
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=902 up=901120 mode=2 name=M2 now=820541701 rh10=538 t10=210 ntc=2313 pot=2448 ev=364 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=43 trk=1 enc=-660
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

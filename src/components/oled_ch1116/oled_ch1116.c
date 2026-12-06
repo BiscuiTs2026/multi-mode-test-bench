@@ -131,8 +131,9 @@ static const uint8_t s_font5x7[96][5] = {
     { 0x00, 0x00, 0x00, 0x00, 0x00 }  /* DEL */
 };
 
-static void build_text_page(const char *src, uint8_t *out)
+static void build_text_page(const oled_ch1116_t *o, uint8_t page, uint8_t *out)
 {
+    const char *src = o->line[page];
     size_t i;
     size_t n = strlen(src);
 
@@ -154,6 +155,14 @@ static void build_text_page(const char *src, uint8_t *out)
         out[i * 6u + 3u] = g[3];
         out[i * 6u + 4u] = g[4];
         /* column i*6+5 stays 0: the inter-character gap */
+    }
+    for (i = o->rev_first[page];
+         i < (size_t)(o->rev_first[page] + o->rev_len[page]); i++) {
+        uint8_t col;
+
+        for (col = 0u; col < 6u; col++) {
+            out[i * 6u + col] = (uint8_t)~out[i * 6u + col];
+        }
     }
 }
 
@@ -197,18 +206,22 @@ static void build_frame_page(uint8_t page, uint8_t *out)
     }
 }
 
+int oled_ch1116_reinit(oled_ch1116_t *o)
+{
+    int rc = o->bus(o->ctx, OLED_CH1116_CTRL_CMD, s_init_seq,
+                    (uint16_t)sizeof(s_init_seq));
+
+    o->err = rc;
+    return rc;
+}
+
 int oled_ch1116_init(oled_ch1116_t *o, oled_ch1116_bus_fn bus, void *ctx)
 {
-    int rc;
-
     memset(o, 0, sizeof(*o));
     o->bus = bus;
     o->ctx = ctx;
     o->col_offset = (uint8_t)OLED_CH1116_COL_OFFSET;
-    rc = bus(ctx, OLED_CH1116_CTRL_CMD, s_init_seq,
-             (uint16_t)sizeof(s_init_seq));
-    o->err = rc;
-    return rc;
+    return oled_ch1116_reinit(o);
 }
 
 int oled_ch1116_display(oled_ch1116_t *o, int on)
@@ -224,6 +237,12 @@ int oled_ch1116_display(oled_ch1116_t *o, int on)
 
 void oled_ch1116_stage_line(oled_ch1116_t *o, uint8_t page, const char *text)
 {
+    oled_ch1116_stage_line_ex(o, page, text, 0u, 0u);
+}
+
+void oled_ch1116_stage_line_ex(oled_ch1116_t *o, uint8_t page, const char *text,
+                               uint8_t rev_first, uint8_t rev_len)
+{
     size_t i = 0u;
 
     if (page >= OLED_CH1116_PAGES) {
@@ -234,6 +253,13 @@ void oled_ch1116_stage_line(oled_ch1116_t *o, uint8_t page, const char *text)
         i++;
     }
     o->line[page][i] = '\0';
+    if (rev_first >= OLED_CH1116_LINE_CHARS) {
+        rev_len = 0u;
+    } else if (rev_len > (uint8_t)(OLED_CH1116_LINE_CHARS - rev_first)) {
+        rev_len = (uint8_t)(OLED_CH1116_LINE_CHARS - rev_first);
+    }
+    o->rev_first[page] = rev_first;
+    o->rev_len[page]   = rev_len;
 }
 
 int oled_ch1116_start_pattern(oled_ch1116_t *o, uint8_t pattern)
@@ -344,7 +370,7 @@ int oled_ch1116_service(oled_ch1116_t *o)
         } else if (o->job == (uint8_t)OLED_CH1116_JOB_FRAME) {
             build_frame_page(o->next_page, page_buf);
         } else {
-            build_text_page(o->line[o->next_page], page_buf);
+            build_text_page(o, o->next_page, page_buf);
         }
         rc = o->bus(o->ctx, OLED_CH1116_CTRL_DATA, page_buf,
                     (uint16_t)sizeof(page_buf));

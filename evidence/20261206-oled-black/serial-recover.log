@@ -1,0 +1,37 @@
+﻿### CMD MODE 0
+TEL seq=128 up=127102 mode=0 name=IDLE now=820540927 rh10=559 t10=203 ntc=2320 pot=2448 ev=0 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+hb
+MODE ok
+### CMD OLED on
+OLED on ok display=on live=on af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+TEL seq=129 up=128102 mode=0 name=IDLE now=820540928 rh10=559 t10=203 ntc=2312 pot=2449 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED live on
+OLED live=on period=200ms
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=130 up=129104 mode=0 name=IDLE now=820540929 rh10=559 t10=203 ntc=2315 pot=2448 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP   129s
+OLED L1=T  20.3 C   RH  55.9%
+OLED L2=NTC 2315   POT 2448
+OLED L3=---------------------
+OLED L4=HEARTBEAT        259
+OLED L5=EVENTS             1
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

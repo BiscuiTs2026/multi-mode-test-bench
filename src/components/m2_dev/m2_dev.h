@@ -18,6 +18,20 @@ void m2_dev_exit(void);
 void m2_dev_tick(uint32_t now_ms);
 
 int  m2_dev_active(void);
+
+typedef struct {
+    uint8_t  selected;       /* 0 servo, 1 motor, 2 RGB, 3 relay, 4 buzzer */
+    int32_t  servo_deg10;
+    int      motor_dir;
+    uint32_t motor_duty;
+    uint8_t  r;
+    uint8_t  g;
+    uint8_t  b;
+    int      relay_on;
+    int      beep_on;
+} m2_dev_snapshot_t;
+
+void m2_dev_snapshot(m2_dev_snapshot_t *snap);
 void m2_dev_select_next(void);
 void m2_dev_adjust(int32_t steps);   /* encoder detents */
 void m2_dev_action(void);            /* encoder push button */

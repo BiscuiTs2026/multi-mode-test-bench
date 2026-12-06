@@ -19,7 +19,7 @@ typedef struct {
     void (*dist_live_poke)(cmd_port_t *port); /* start one live measurement */
 } oled_ui_hooks_t;
 
-/* Init sequence, synchronous clear, then arms the default live refresh. */
+/* Bounded full-init retry, synchronous splash, then arms the default live refresh. */
 void oled_ui_boot(const oled_ui_hooks_t *h, cmd_port_t *live_port);
 
 /* At most one page per call; call once per main loop iteration. */
@@ -30,9 +30,6 @@ void oled_ui_live_tick(uint32_t now);
 
 /* 1 while a multi-page job owns the panel (used by the AHT20 job to back off). */
 int oled_ui_busy(void);
-
-/* Repaint the NOW row for a short job; safe outside a panel job. */
-void oled_ui_now_row(void);
 
 /* Command table hooks: arg matcher and the OLED sub-command handler. */
 const char *oled_ui_arg(const char *line);

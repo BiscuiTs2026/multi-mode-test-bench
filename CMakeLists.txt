@@ -1,6 +1,11 @@
 ﻿cmake_minimum_required(VERSION 3.20)
 project(peripheral_model C ASM)
 
+# The firmware always runs the real FreeRTOS kernel; host tests use their own
+# deterministic OSAL backend and do not include this top-level project.
+add_compile_definitions(PM_OSAL_FREERTOS=1)
+set(PM_FREERTOS ${CMAKE_CURRENT_SOURCE_DIR}/third_party/FreeRTOS-Kernel)
+
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -71,14 +76,33 @@ target_include_directories(pm_core PUBLIC ${PM_ROOT}/include/pm ${PM_ROOT}/inclu
 target_compile_options(pm_core PRIVATE
     ${PM_CPU_FLAGS} ${PM_WARN_FLAGS} ${PM_OPT_FLAGS})
 
+# ------------------------------------------------------------- FreeRTOS kernel
+add_library(freertos_kernel STATIC
+    ${PM_FREERTOS}/tasks.c
+    ${PM_FREERTOS}/queue.c
+    ${PM_FREERTOS}/list.c
+    ${PM_FREERTOS}/portable/GCC/ARM_CM3/port.c
+)
+target_include_directories(freertos_kernel
+    PUBLIC  ${PM_FREERTOS}/include
+            ${PM_FREERTOS}/portable/GCC/ARM_CM3
+    PRIVATE ${PM_PLATFORM}
+)
+target_compile_options(freertos_kernel PRIVATE
+    ${PM_CPU_FLAGS} -Os -g3 -ffunction-sections -fdata-sections -w)
+
 # ---------------------------------------------------------------------- OSAL
 add_library(pm_osal STATIC
     src/osal/pm_osal_port_cm3.c
+    src/osal/pm_osal_freertos.c
 )
 target_include_directories(pm_osal
     PUBLIC  ${PM_ROOT}/include/pm ${PM_ROOT}/include
     PRIVATE ${PM_ROOT}/third_party/cmsis/device/include
             ${PM_ROOT}/third_party/cmsis/include
+            ${PM_FREERTOS}/include
+            ${PM_FREERTOS}/portable/GCC/ARM_CM3
+            ${PM_PLATFORM}
 )
 target_compile_definitions(pm_osal PRIVATE
     STM32F103xB
@@ -207,6 +231,7 @@ target_compile_definitions(pm_components PRIVATE
 add_executable(pm_f103_demo
     src/app/main.c
     src/app/app_wiring.c
+    src/app/app_runtime.c
     platform/stm32f103/startup_stm32f103xb.s
     third_party/cmsis/device/source/system_stm32f1xx.c
 )
@@ -239,6 +264,7 @@ target_link_libraries(pm_f103_demo PRIVATE
     pm_core
     pm_osal
     pm_hal
+    freertos_kernel
     -Wl,--end-group
 )
 

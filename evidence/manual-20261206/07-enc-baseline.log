@@ -1,0 +1,13 @@
+﻿### CMD ENC clear
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+ENC clear ok count=0
+DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD ENC
+ENC count=0 dir=idle a=1 b=1 btn=1
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=1130 up=1129120 mode=3 name=M3 now=820541929 rh10=539 t10=209 ntc=2309 pot=2446 ev=592 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

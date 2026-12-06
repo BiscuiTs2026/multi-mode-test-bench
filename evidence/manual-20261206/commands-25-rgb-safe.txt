@@ -1,0 +1,4 @@
+M2 RGB 0 0 0
+MODE 0
+RGB stat
+PWM stat

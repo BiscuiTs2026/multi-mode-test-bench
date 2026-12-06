@@ -1,0 +1,2 @@
+M2 RGB 0 100 0
+RGB stat

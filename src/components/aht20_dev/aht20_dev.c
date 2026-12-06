@@ -129,11 +129,6 @@ void aht20_start(cmd_port_t *c, int repeated)
     s_aht.attempt  = 0u;
     s_aht.t0       = pm_osal_now_ms();
     s_aht.active   = 1u;
-    /* 80 ms is too short for a 500 ms refresh to catch; paint the NOW row once
-     * (one page, ~12 ms) while the sensor waits, well before the read. */
-    if (s_hooks.ui_now_row != NULL) {
-        s_hooks.ui_now_row();
-    }
 }
 
 void aht20_service(uint32_t now)
@@ -202,8 +197,7 @@ void aht20_bg_tick(uint32_t now)
 void aht20_init(const aht20_hooks_t *h)
 {
     if (h == NULL) {
-        s_hooks.ui_busy    = NULL;
-        s_hooks.ui_now_row = NULL;
+        s_hooks.ui_busy = NULL;
         return;
     }
     s_hooks = *h;

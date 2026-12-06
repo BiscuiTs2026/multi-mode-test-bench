@@ -1,0 +1,12 @@
+﻿适用于 .NET Framework MSBuild 版本 18.10.1-1.26427.6+3cd27c13e
+
+  oled_ui_page.c
+  pm_uart.c
+  pm_osal_host.c
+  正在生成代码...
+  pm_host_tests.vcxproj -> D:\All the work\TRAEwork\AI-STM32F1-2\build-20261205-freertos-host\Debug\pm_host_tests.exe
+  keypad_dev.c
+  mode_dev.c
+  test_rtos.c
+  正在生成代码...
+  pm_rtos_host_tests.vcxproj -> D:\All the work\TRAEwork\AI-STM32F1-2\build-20261205-freertos-host\Debug\pm_rtos_host_tests.exe

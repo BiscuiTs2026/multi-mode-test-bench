@@ -16,14 +16,13 @@
 /* Temporary view built by the entry layer in S9a: the now-job tag plus the
  * three live/static values the page needs. S9b removes it from the glue. */
 typedef struct {
-    const char *job;        /* now_job(): OLED PUSH / AHT READ / DIST MEAS / IDLE */
     uint8_t     live;
     uint32_t    hold_until;
     uint32_t    last_ms;
 } oled_ui_view_t;
 
 const char *oled_ui_page_mode_name(oled_ch1116_t *o, const oled_ui_view_t *v, uint32_t now);
-void        oled_ui_page_now_row(oled_ch1116_t *o, const oled_ui_view_t *v);
+void        oled_ui_page_boot(oled_ch1116_t *o, uint8_t step);
 void        oled_ui_page_live(oled_ch1116_t *o, const oled_ui_view_t *v);
 void        oled_ui_page_dump(cmd_port_t *c, oled_ch1116_t *o, const oled_ui_view_t *v,
                               const char *screen, int with_lines);

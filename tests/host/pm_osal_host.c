@@ -24,6 +24,11 @@ void pm_osal_delay_ms(uint32_t ms)
     s_ms += ms;
 }
 
+void pm_osal_task_sleep_ms(uint32_t ms)
+{
+    s_ms += ms;
+}
+
 pm_irq_state_t pm_osal_critical_enter(void)
 {
     return 0u;                         /* single-threaded host: nothing to mask */
@@ -37,6 +42,29 @@ void pm_osal_critical_exit(pm_irq_state_t state)
 void pm_osal_tick_inc(void)
 {
     s_ms++;
+}
+
+pm_osal_wait_t pm_osal_wait_prepare(const void *key)
+{
+    PM_UNUSED(key);
+    return NULL;
+}
+
+void pm_osal_wait_finish(pm_osal_wait_t wait)
+{
+    PM_UNUSED(wait);
+}
+
+void pm_osal_wait_event(pm_osal_wait_t wait, uint32_t remaining_ms)
+{
+    PM_UNUSED(wait);
+    PM_UNUSED(remaining_ms);
+    pm_osal_delay_ms(1u);
+}
+
+void pm_osal_signal_from_isr(const void *key)
+{
+    PM_UNUSED(key);
 }
 
 /* Test-only helpers. */

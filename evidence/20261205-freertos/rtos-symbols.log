@@ -1,0 +1,25 @@
+﻿
+200025dc B pxCurrentTCB
+0800a2c0 t pxCurrentTCBConst
+0800a210 t pxCurrentTCBConst2
+200017a8 b s_worker_task
+08009758 T vTaskStartScheduler
+0800a2c4 T xPortSysTickHandler
+08009570 T xTaskCreateStatic
+20002540 b xTickCount
+
+
+
+200025dc B pxCurrentTCB
+0800a2c0 t pxCurrentTCBConst
+0800a210 t pxCurrentTCBConst2
+20002470 b s_input_fn
+200021ac b s_input_stack
+2000242c b s_input_tcb
+2000246c b s_worker_fn
+200019ac b s_worker_stack
+200017a8 b s_worker_task
+200023ec b s_worker_tcb
+2000253c b uxTopReadyPriority
+08009f0c T xQueueGiveFromISR
+20002540 b xTickCount

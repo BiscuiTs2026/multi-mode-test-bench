@@ -1,0 +1,384 @@
+﻿### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX HELP
+### TX PING
+### TX STAT
+### TX MODE 0
+TEL seq=114 up=113102 mode=0 name=IDLE now=820553996 rh10=526 t10=217 ntc=2272 pot=2448 ev=16 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=1 enc=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10,
+cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA
+10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw
+and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz
+HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..
+100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b
+0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=r
+aw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b
+, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir,
+a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+HELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+HELP HELP=list commands
+HELP PING=reply PONG
+HELP STAT=clk/up/tick/keys/uart counters
+HELP I2C=scan I2C1 bus, list 8-bit addresses
+HELP AHT=read AHT20, rh and t in 0.1 units
+HELP AHTS=same but read via repeated START
+HELP DIST=HC-SR04 PA11/PA10, cm/us (TIM1 capture)
+HELP ADC=pot PA5 and NTC PA4, raw and mV
+HELP OLED=on/off/clear/test/show/frame/col/live/dump
+HELP PWM=servo N / buz HZ [duty] / buz off / sweep / dbg / stat
+HELP RGB r g b 0..100 / off / stat, TIM3 CH1/2/3 PA6/PA7/PB0
+HELP TRACK=raw level of PB14 line sensor
+HELP ENC=count/clear, dir, a/b, button PB15
+HELP RELAY=on/off/stat, PB5 relay coil
+H
+ELP MOTOR=fwd/rev/stop/brake/duty/stat, PA0/PA1 TIM2 PWM
+HELP KEYS=key press counters, clears them
+HELP TIME=calendar, uptime and boot count
+HELP TIMESET <epoch>=set seconds since 2000-01-01
+HELP PARAM[ SET n]=32-bit backup-domain parameter
+HELP MODE[ n]=show or switch (0=IDLE, 1=M1, 2=M2, 3=M3, 4=M4)
+HELP M2 servo/motor/rgb/relay/buz/sel, short beep <=500ms
+HELP M3=sense status: dist/trk/enc
+HELP SET <tel|thr|temp|rh|ntc|pot|mode> <v>
+HELP GET [tel|thr|temp|rh|ntc|pot|mode|sel|alm|out|up]
+HELP TEL=emit one telemetry frame now
+HELP EVENT <id> [arg]=post one unified mode event
+PONG
+STAT clk=72000000 up=114562 tick=1 key1=0 key2=0 uart_rx=460 uart_tx=69470
+MODE ok
+TEL seq=115 up=114575 mode=0 name=IDLE now=820553998 rh10=526 t10=217 ntc=2275 pot=2448 ev=17 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=1 enc=0
+hb
+DIST live cm=36.3 us=2107
+OLED live ok ms=1351 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=116 up=115575 mode=0 name=IDLE now=820553999 rh10=526 t10=217 ntc=2278 pot=2449 ev=17 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=1 enc=0
+DIST live cm=36.3 us=2107
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=117 up=116575 mode=0 name=IDLE now=820554000 rh10=526 t10=217 ntc=2272 pot=2449 ev=17 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=1 enc=0
+DIST live cm=36.3 us=2108
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=118 up=117575 mode=0 name=IDLE now=820554001 rh10=527 t10=217 ntc=2274 pot=2456 ev=17 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=1 enc=0
+DIST live cm=36.3 us=2107
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=119 up=118575 mode=0 name=IDLE now=820554002 rh10=527 t10=217 ntc=2273 pot=2449 ev=17 alm=0 out=0 rgb=0 sel=T thr_t=300
+thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=363 trk=1 enc=0
+DIST live cm=36.3 us=2107
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

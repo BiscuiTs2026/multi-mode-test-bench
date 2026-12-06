@@ -1,0 +1,26 @@
+﻿### CMD TIME
+thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TIME y=2026 mo=1 d=1 h=0 mi=24 s=12 wd=3 epoch=820542252 up_ms=1452372 boot=1
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=2.0 us=117
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED dump
+OLED dump mode=live
+screen=live
+OLED L0=MODE M4     UP  1452s
+OLED L1=T  20.9 C   RH  53.8%
+OLED L2=NTC 2317   POT 2449
+OLED L3=DATE     2026-01-01
+OLED L4=TIME     00:24:12
+OLED L5=WEEK     THU
+OLED L6=KEY2 SEL   ENC SET
+OLED L7=EDIT     HOUR
+hb
+TEL seq=1454 up=1453120 mode=4 name=M4 now=820542253 rh10=538 t10=209 ntc=2317 pot=2449 ev=611 alm=0 out=0 rgb=0 sel=P thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=20 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=2.0 us=116
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

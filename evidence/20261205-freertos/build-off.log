@@ -1,0 +1,42 @@
+﻿[1/24] Building C object CMakeFiles/pm_core.dir/src/core/pm_uart.c.obj
+[2/24] Building C object CMakeFiles/pm_osal.dir/src/osal/pm_osal_port_cm3.c.obj
+[3/24] Building C object CMakeFiles/pm_osal.dir/src/osal/pm_osal_freertos.c.obj
+[4/24] Building C object CMakeFiles/pm_components.dir/src/components/aht20_dev/aht20_dev.c.obj
+[5/24] Building C object CMakeFiles/pm_components.dir/src/components/keypad_dev/keypad_dev.c.obj
+[6/24] Building C object CMakeFiles/pm_components.dir/src/components/sonar_dev/sonar_dev.c.obj
+[7/24] Building C object CMakeFiles/pm_components.dir/src/components/oled_ui/oled_ui_job.c.obj
+[8/24] Building C object CMakeFiles/pm_port_stm32f1.dir/platform/stm32f103/pm_platform.c.obj
+[9/24] Building C object CMakeFiles/pm_components.dir/src/components/oled_ui/oled_ui_page.c.obj
+[10/24] Building C object CMakeFiles/pm_components.dir/src/components/pm_cmd/pm_cmd_console.c.obj
+[11/24] Building C object CMakeFiles/pm_components.dir/src/components/sys_cmds/sys_cmds.c.obj
+[12/24] Building C object CMakeFiles/pm_port_stm32f1.dir/src/port/stm32f1/pm_port_stm32f1.c.obj
+[13/24] Building C object CMakeFiles/pm_components.dir/src/components/pwm_dev/pwm_dev.c.obj
+[14/24] Building C object CMakeFiles/pm_components.dir/src/components/heartbeat_dev/heartbeat_dev.c.obj
+[15/24] Building C object CMakeFiles/pm_components.dir/src/components/rtc_dev/rtc_dev.c.obj
+[16/24] Linking C static library libpm_osal.a
+[17/24] Linking C static library libpm_core.a
+[18/24] Building C object CMakeFiles/pm_f103_demo.dir/src/app/main.c.obj
+[19/24] Building C object CMakeFiles/pm_f103_demo.dir/src/app/app_runtime.c.obj
+[20/24] Building C object CMakeFiles/pm_components.dir/src/components/m2_dev/m2_dev.c.obj
+[21/24] Building C object CMakeFiles/pm_components.dir/src/components/mode_dev/mode_dev.c.obj
+[22/24] Linking C static library libpm_port_stm32f1.a
+[23/24] Linking C static library libpm_components.a
+[24/24] Linking C executable pm_f103_demo; Generating .bin/.hex and reporting size
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-closer.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-lseekr.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-readr.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-writer.o): note: the message above does not take linker garbage collection into account
+C:/Users/CHforeve/.local/toolchain/gcc/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: warning: pm_f103_demo has a LOAD segment with RWX permissions
+Memory region         Used Size  Region Size  %age Used
+           FLASH:       56480 B        64 KB     86.18%
+             RAM:       10848 B        20 KB     52.97%
+   text	   data	    bss	    dec	    hex	filename
+  55996	    480	  10376	  66852	  10524	D:/All the work/TRAEwork/AI-STM32F1-2/build-20261205-freertos-off/pm_f103_demo

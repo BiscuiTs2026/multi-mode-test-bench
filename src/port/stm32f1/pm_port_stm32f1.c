@@ -268,7 +268,7 @@ static pm_err_t f1_uart_open(void *ctx, pm_uart_t *u, const pm_uart_cfg_t *cfg)
         return PM_ERR_IO;
     }
 
-    HAL_NVIC_SetPriority(h->irqn, 1u, 0u);
+    HAL_NVIC_SetPriority(h->irqn, PM_F1_UART_IRQ_PRIORITY, 0u);
     HAL_NVIC_EnableIRQ(h->irqn);
 
     h->owner  = u;

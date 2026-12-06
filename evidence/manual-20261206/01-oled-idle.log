@@ -1,0 +1,49 @@
+﻿### CMD MODE 0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+TEL seq=302 up=301108 mode=0 name=IDLE now=820541101 rh10=544 t10=205 ntc=2315 pot=2449 ev=1 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+hb
+MODE ok
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+### CMD OLED on
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED on ok display=on live=on af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=303 up=302108 mode=0 name=IDLE now=820541102 rh10=544 t10=205 ntc=2322 pot=2448 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD OLED live on
+OLED live=on period=200ms
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+### CMD OLED dump
+TEL seq=304 up=303118 mode=0 name=IDLE now=820541103 rh10=544 t10=205 ntc=2315 pot=2449 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+OLED dump mode=live
+screen=live
+OLED L0=MODE IDLE   UP   303s
+OLED L1=T  20.5 C   RH  54.4%
+OLED L2=NTC 2317   POT 2449
+OLED L3=---------------------
+OLED L4=HEARTBEAT        606
+OLED L5=EVENTS             2
+OLED L6=KEY1       NEXT MODE
+OLED L7=ENC PUSH   NEXT MODE
+OLED live ok ms=105 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+DIST live cm=4.9 us=284
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+### CMD I2C
+I2C found=0x70,0x7A
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+hb
+TEL seq=305 up=304120 mode=0 name=IDLE now=820541104 rh10=544 t10=205 ntc=2313 pot=2450 ev=2 alm=0 out=0 rgb=0 sel=T thr_t=300 thr_rh=700 thr_ntc=3500 thr_pot=4000 dist=49 trk=1 enc=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0
+OLED live ok ms=104 col=2 af=0 berr=0 to=0

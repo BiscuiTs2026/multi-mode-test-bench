@@ -122,6 +122,15 @@ static void log_mode(const char *what, const char *name)
     pm_cmd_out_uart_write_str("\r\n");
 }
 
+static void log_key_event(const mode_evt_t *e)
+{
+    uint8_t id = (uint8_t)(e->arg & 0xFFu);
+
+    pm_cmd_out_uart_write_str((id == 0u) ? "KEY1" : "KEY2");
+    pm_cmd_out_uart_write_str(((e->arg & 0x100u) != 0u) ? " pressed\r\n"
+                                                         : " released\r\n");
+}
+
 static void on_idle_enter(mode_dev_t *m, uint32_t now)
 {
     PM_UNUSED(m);
@@ -367,6 +376,9 @@ static void dispatch(const mode_evt_t *e, uint32_t now_ms)
     const mode_ops_t *op;
 
     s_dev.events++;
+    if (e->id == MODE_EVT_KEY) {
+        log_key_event(e); /* Worker is the only UART writer. */
+    }
     if (handle_control(e, now_ms) != 0) {
         return;
     }
@@ -498,32 +510,42 @@ void mode_dev_init(uint32_t (*epoch_fn)(void))
 int mode_dev_post(mode_evt_id_t id, uint32_t arg)
 {
     uint8_t next;
+    pm_irq_state_t irq = pm_osal_critical_enter();
 
     if (s_dev.count == 0u) {
+        pm_osal_critical_exit(irq);
         return -2;
     }
     next = (uint8_t)((s_dev.head + 1u) % MODE_EVTQ_DEPTH);
     if (next == s_dev.tail) {
         s_dev.dropped++;
+        pm_osal_critical_exit(irq);
         return -1;
     }
     s_queue[s_dev.head].id = id;
     s_queue[s_dev.head].arg = arg;
     s_dev.head = next;
+    pm_osal_critical_exit(irq);
     return 0;
 }
 
 void mode_dev_tick(uint32_t now_ms)
 {
-    mode_evt_t e;
-
     if (s_dev.count == 0u) {
         return;
     }
 
-    while (s_dev.tail != s_dev.head) {
+    for (;;) {
+        mode_evt_t e;
+        pm_irq_state_t irq = pm_osal_critical_enter();
+
+        if (s_dev.tail == s_dev.head) {
+            pm_osal_critical_exit(irq);
+            break;
+        }
         e = s_queue[s_dev.tail];
         s_dev.tail = (uint8_t)((s_dev.tail + 1u) % MODE_EVTQ_DEPTH);
+        pm_osal_critical_exit(irq);
         dispatch(&e, now_ms);
     }
 

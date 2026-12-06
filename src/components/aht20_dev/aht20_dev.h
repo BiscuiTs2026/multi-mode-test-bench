@@ -16,12 +16,10 @@
 
 #include "pm_cmd_out.h"
 
-/* Entry-layer hooks. ui_busy returns non-zero while the screen owns the bus
- * for a multi-page push; ui_now_row repaints the NOW row while the sensor
- * converts and may be NULL. */
+/* Entry-layer hook. ui_busy returns non-zero while the screen owns the bus
+ * for a multi-page push. */
 typedef struct {
-    int  (*ui_busy)(void);
-    void (*ui_now_row)(void);
+    int (*ui_busy)(void);
 } aht20_hooks_t;
 
 void aht20_init(const aht20_hooks_t *h);

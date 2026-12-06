@@ -1,0 +1,8 @@
+PING
+TIME
+PARAM
+MODE
+I2C
+AHT
+OLED dump
+PWM stat

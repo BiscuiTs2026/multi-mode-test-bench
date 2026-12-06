@@ -26,20 +26,20 @@
 
 | 目录 | 角色 | 允许依赖 |
 | --- | --- | --- |
-| `src/app/main.c` | glue | 初始化顺序、主循环、钩子绑定；行数闸门 86，只降不升 |
+| `src/app/main.c`、`src/app/app_runtime.c` | glue | 初始化顺序、input/worker 任务与钩子绑定；`main.c` 行数闸门 86，只降不升 |
 | `src/app/app_wiring.c` | app | 命令表与命令适配器 |
 | `src/components/` | components | 器件/业务组件，不直接碰 HAL |
 | `src/core/` | components | 与硬件无关的模型，可在主机编译 |
-| `src/osal/` | osal | 时基与临界区 |
+| `src/osal/` | osal | 时基、临界区、FreeRTOS 任务启动与 UART 等待/唤醒 |
 | `src/port/stm32f1/`、`platform/stm32f103/` | bsp | HAL、引脚表、启动/链接、板级初始化 |
 | `include/pm/` | common | 纯类型、常量、原型；任何层可包含 |
-| `third_party/` | 厂商底座 | 不反调上层；检查器 `ignore` |
+| `third_party/` | 厂商/内核底座 | 不反调上层；检查器 `ignore`；FreeRTOS API 仅由 OSAL 调用 |
 
 边界：
 
 - 上层只 include `include/pm/`；
-- 厂商类型、寄存器、引脚宏只能出现在 bsp；
-- 回调/钩子只在主循环执行，ISR 只做入队或置标志；
+- 芯片厂商类型、寄存器、引脚宏只能出现在 bsp；FreeRTOS 类型与 API 只能出现在 OSAL；
+- 回调/钩子只在任务上下文执行，ISR 只做入队、置标志或 OSAL 唤醒；
 - 发现真实越层，先下沉或改契约，不加 `arch-allow` 掩盖。
 
 ## 3. 版本锁与继承关系
@@ -47,7 +47,8 @@
 | 组件 | 版本 / 提交 | 说明 |
 | --- | --- | --- |
 | 分层检查器 | 3.4.1 / `d62c226` | `tools/CHECKER.lock` 三项自校验 |
-| 外设模型 | `v0.10.0` / `24839b9` | 阶段 F1 新增 `pm_adc_scan`；v0.9.0 的 RTC/BKP/日历一并继承；模型仓本地提交未推送 |
+| RTOS 内核 | FreeRTOS-Kernel V10.6.2 / `18ed8886fe3eed9dbe433a82cdc62ce5dc0315eb` | 官方源码原样 vendor；1 kHz，input/worker/idle 静态分配，无 heap；实测证据 `evidence/20261205-freertos/` |
+| 外设模型 | 开发快照 `29fd9fca8854`（2026-12-05） | 选择性同步本树使用的 `pm_config`、事件、定时器、UART 与 OSAL 等待；5 个同步文件按上游 blob 核对一致，`pm_osal.h` 保留分层适配；v0.10.0 的 ADC 与 v0.9.0 的 RTC/BKP/日历继续继承 |
 | 板块底座 | `v1.0.0` / `91a4f49` | 只作来源说明；本树未重新上板 |
 
 升级检查器或模型：先回上游仓取原文/发布版，再改锁文件与 changelog，最后重跑基线；禁止在新项目里拷私有分支或局部改检查器。

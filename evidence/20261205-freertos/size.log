@@ -1,0 +1,3 @@
+﻿   text	   data	    bss	    dec	    hex	filename
+  55996	    480	  10376	  66852	  10524	build-20261205-freertos-off\pm_f103_demo
+  56944	    480	  10400	  67824	  108f0	build-20261205-freertos-on\pm_f103_demo

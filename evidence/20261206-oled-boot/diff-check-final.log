@@ -1,0 +1,52 @@
+﻿git : warning: in the working copy of '.arch-roles', LF will be replaced by CRLF the next time Git touches it
+所在位置 行:15 字符: 4284
++ ... 6-oled-boot\rtos-host-tests-final.log"; git diff --check 2>&1 | Tee-O ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CMakeLists.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'coordination/resources/LOCKS.md', LF will be replaced by CRLF the next time Git touche
+s it
+warning: in the working copy of 'evidence/INDEX.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'include/pm/pm_event.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'include/pm/pm_osal.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'include/pm/pm_timer.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/main.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/common/pm_timer.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/aht20_dev/aht20_dev.c', LF will be replaced by CRLF the next time Git t
+ouches it
+warning: in the working copy of 'src/components/aht20_dev/aht20_dev.h', LF will be replaced by CRLF the next time Git t
+ouches it
+warning: in the working copy of 'src/components/keypad_dev/keypad_dev.c', LF will be replaced by CRLF the next time Git
+ touches it
+warning: in the working copy of 'src/components/m2_dev/m2_dev.c', LF will be replaced by CRLF the next time Git touches
+ it
+warning: in the working copy of 'src/components/m2_dev/m2_dev.h', LF will be replaced by CRLF the next time Git touches
+ it
+warning: in the working copy of 'src/components/mode_dev/mode_dev.c', LF will be replaced by CRLF the next time Git tou
+ches it
+warning: in the working copy of 'src/components/oled_ch1116/oled_ch1116.c', LF will be replaced by CRLF the next time G
+it touches it
+warning: in the working copy of 'src/components/oled_ch1116/oled_ch1116.h', LF will be replaced by CRLF the next time G
+it touches it
+warning: in the working copy of 'src/components/oled_ui/oled_ui.h', LF will be replaced by CRLF the next time Git touch
+es it
+warning: in the working copy of 'src/components/oled_ui/oled_ui_job.c', LF will be replaced by CRLF the next time Git t
+ouches it
+warning: in the working copy of 'src/components/oled_ui/oled_ui_page.c', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/components/oled_ui/oled_ui_page.h', LF will be replaced by CRLF the next time Git
+touches it
+warning: in the working copy of 'src/components/sonar_dev/sonar_dev.c', LF will be replaced by CRLF the next time Git t
+ouches it
+warning: in the working copy of 'src/core/pm_uart.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/osal/pm_osal_port_cm3.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/port/stm32f1/pm_port_stm32f1.c', LF will be replaced by CRLF the next time Git tou
+ches it
+warning: in the working copy of 'tests/host/CMakeLists.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/host/pm_osal_host.c', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/host/test_main.c', LF will be replaced by CRLF the next time Git touches it
